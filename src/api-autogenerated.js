@@ -1,25 +1,20 @@
 // @ts-nocheck
 // This file is auto-generated. Type checking is disabled because the generated
 // code does not carry type annotations. Hand-written code lives in index.js.
-
 /*
  * SPDX-FileCopyrightText: Copyright Corsinvest Srl
  * SPDX-License-Identifier: MIT
  */
-
 const { PveClientBase, Result, ResponseType } = require("./index.js");
-
 //////////////////////////////////////
 ///////// API auto generated /////////
 //////////////////////////////////////
-
 /**
  * Proxmox VE Client Api
  */
 class PveClient extends PveClientBase {
   /** @type {PveClient} */
   #client;
-
   /**
    * Constructor
    *
@@ -30,7 +25,6 @@ class PveClient extends PveClientBase {
     super(hostname, port);
     this.#client = this;
   }
-
   /**
    * Add index parameter to parameters
    * @param {object} parameters Parameters
@@ -41,12 +35,18 @@ class PveClient extends PveClientBase {
     if (values === null || values === undefined) {
       return;
     }
-
     for (const [key, value] of Object.entries(values)) {
       parameters[name + key] = value;
     }
   }
-
+  #access;
+  /**
+   * Get Access
+   * @returns {PVEAccess}
+   */
+  get access() {
+    return this.#access == null ? (this.#access = new PVEAccess(this.#client)) : this.#access;
+  }
   #cluster;
   /**
    * Get Cluster
@@ -63,21 +63,13 @@ class PveClient extends PveClientBase {
   get nodes() {
     return this.#nodes == null ? (this.#nodes = new PVENodes(this.#client)) : this.#nodes;
   }
-  #storage;
+  #plugins;
   /**
-   * Get Storage
-   * @returns {PVEStorage}
+   * Get Plugins
+   * @returns {PVEPlugins}
    */
-  get storage() {
-    return this.#storage == null ? (this.#storage = new PVEStorage(this.#client)) : this.#storage;
-  }
-  #access;
-  /**
-   * Get Access
-   * @returns {PVEAccess}
-   */
-  get access() {
-    return this.#access == null ? (this.#access = new PVEAccess(this.#client)) : this.#access;
+  get plugins() {
+    return this.#plugins == null ? (this.#plugins = new PVEPlugins(this.#client)) : this.#plugins;
   }
   #pools;
   /**
@@ -86,6 +78,14 @@ class PveClient extends PveClientBase {
    */
   get pools() {
     return this.#pools == null ? (this.#pools = new PVEPools(this.#client)) : this.#pools;
+  }
+  #storage;
+  /**
+   * Get Storage
+   * @returns {PVEStorage}
+   */
+  get storage() {
+    return this.#storage == null ? (this.#storage = new PVEStorage(this.#client)) : this.#storage;
   }
   #version;
   /**
@@ -96,6 +96,1392 @@ class PveClient extends PveClientBase {
     return this.#version == null ? (this.#version = new PVEVersion(this.#client)) : this.#version;
   }
 }
+/**
+ * Class PVEAccess
+ */
+class PVEAccess {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  #users;
+  /**
+   * Get AccessUsers
+   * @returns {PVEAccessUsers}
+   */
+  get users() {
+    return this.#users == null ? (this.#users = new PVEAccessUsers(this.#client)) : this.#users;
+  }
+  #groups;
+  /**
+   * Get AccessGroups
+   * @returns {PVEAccessGroups}
+   */
+  get groups() {
+    return this.#groups == null ? (this.#groups = new PVEAccessGroups(this.#client)) : this.#groups;
+  }
+  #roles;
+  /**
+   * Get AccessRoles
+   * @returns {PVEAccessRoles}
+   */
+  get roles() {
+    return this.#roles == null ? (this.#roles = new PVEAccessRoles(this.#client)) : this.#roles;
+  }
+  #acl;
+  /**
+   * Get AccessAcl
+   * @returns {PVEAccessAcl}
+   */
+  get acl() {
+    return this.#acl == null ? (this.#acl = new PVEAccessAcl(this.#client)) : this.#acl;
+  }
+  #domains;
+  /**
+   * Get AccessDomains
+   * @returns {PVEAccessDomains}
+   */
+  get domains() {
+    return this.#domains == null
+      ? (this.#domains = new PVEAccessDomains(this.#client))
+      : this.#domains;
+  }
+  #openid;
+  /**
+   * Get AccessOpenid
+   * @returns {PVEAccessOpenid}
+   */
+  get openid() {
+    return this.#openid == null ? (this.#openid = new PVEAccessOpenid(this.#client)) : this.#openid;
+  }
+  #tfa;
+  /**
+   * Get AccessTfa
+   * @returns {PVEAccessTfa}
+   */
+  get tfa() {
+    return this.#tfa == null ? (this.#tfa = new PVEAccessTfa(this.#client)) : this.#tfa;
+  }
+  #ticket;
+  /**
+   * Get AccessTicket
+   * @returns {PVEAccessTicket}
+   */
+  get ticket() {
+    return this.#ticket == null ? (this.#ticket = new PVEAccessTicket(this.#client)) : this.#ticket;
+  }
+  #vncticket;
+  /**
+   * Get AccessVncticket
+   * @returns {PVEAccessVncticket}
+   */
+  get vncticket() {
+    return this.#vncticket == null
+      ? (this.#vncticket = new PVEAccessVncticket(this.#client))
+      : this.#vncticket;
+  }
+  #password;
+  /**
+   * Get AccessPassword
+   * @returns {PVEAccessPassword}
+   */
+  get password() {
+    return this.#password == null
+      ? (this.#password = new PVEAccessPassword(this.#client))
+      : this.#password;
+  }
+  #permissions;
+  /**
+   * Get AccessPermissions
+   * @returns {PVEAccessPermissions}
+   */
+  get permissions() {
+    return this.#permissions == null
+      ? (this.#permissions = new PVEAccessPermissions(this.#client))
+      : this.#permissions;
+  }
+
+  /**
+   * Directory index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/access`);
+  }
+}
+/**
+ * Class PVEAccessUsers
+ */
+class PVEAccessUsers {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get ItemUsersAccessUserid
+   * @param userid
+   * @returns {PVEItemUsersAccessUserid}
+   */
+  get(userid) {
+    return new PVEItemUsersAccessUserid(this.#client, userid);
+  }
+
+  /**
+   * User index.
+   * @param {boolean} [enabled] Optional filter for enable property.
+   * @param {boolean} [full] Include group and token information.
+   * @returns {Promise<Result>}
+   */
+  async index(enabled, full) {
+    const parameters = {
+      enabled: enabled,
+      full: full,
+    };
+    return await this.#client.get(`/access/users`, parameters);
+  }
+  /**
+   * Create new user.
+   * @param {string} userid Full User ID, in the `name@realm` format.
+   * @param {string} [comment]
+   * @param {string} [email]
+   * @param {boolean} [enable] Enable the account (default). You can set this to '0' to disable the account
+   * @param {number} [expire] Account expiration date (seconds since epoch). '0' means no expiration date.
+   * @param {string} [firstname]
+   * @param {string} [groups]
+   * @param {string} [keys] Keys for two factor auth (yubico).
+   * @param {string} [lastname]
+   * @param {string} [password] Initial password.
+   * @returns {Promise<Result>}
+   */
+  async createUser(
+    userid,
+    comment,
+    email,
+    enable,
+    expire,
+    firstname,
+    groups,
+    keys,
+    lastname,
+    password
+  ) {
+    const parameters = {
+      userid: userid,
+      comment: comment,
+      email: email,
+      enable: enable,
+      expire: expire,
+      firstname: firstname,
+      groups: groups,
+      keys: keys,
+      lastname: lastname,
+      password: password,
+    };
+    return await this.#client.create(`/access/users`, parameters);
+  }
+}
+/**
+ * Class PVEItemUsersAccessUserid
+ */
+class PVEItemUsersAccessUserid {
+  #userid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, userid) {
+    this.#client = client;
+    this.#userid = userid;
+  }
+
+  #tfa;
+  /**
+   * Get UseridUsersAccessTfa
+   * @returns {PVEUseridUsersAccessTfa}
+   */
+  get tfa() {
+    return this.#tfa == null
+      ? (this.#tfa = new PVEUseridUsersAccessTfa(this.#client, this.#userid))
+      : this.#tfa;
+  }
+  #unlockTfa;
+  /**
+   * Get UseridUsersAccessUnlockTfa
+   * @returns {PVEUseridUsersAccessUnlockTfa}
+   */
+  get unlockTfa() {
+    return this.#unlockTfa == null
+      ? (this.#unlockTfa = new PVEUseridUsersAccessUnlockTfa(this.#client, this.#userid))
+      : this.#unlockTfa;
+  }
+  #token;
+  /**
+   * Get UseridUsersAccessToken
+   * @returns {PVEUseridUsersAccessToken}
+   */
+  get token() {
+    return this.#token == null
+      ? (this.#token = new PVEUseridUsersAccessToken(this.#client, this.#userid))
+      : this.#token;
+  }
+
+  /**
+   * Delete user.
+   * @returns {Promise<Result>}
+   */
+  async deleteUser() {
+    return await this.#client.delete(`/access/users/${encodeURIComponent(this.#userid)}`);
+  }
+  /**
+   * Get user configuration.
+   * @returns {Promise<Result>}
+   */
+  async readUser() {
+    return await this.#client.get(`/access/users/${encodeURIComponent(this.#userid)}`);
+  }
+  /**
+   * Update user configuration.
+   * @param {boolean} [append]
+   * @param {string} [comment]
+   * @param {string} [email]
+   * @param {boolean} [enable] Enable the account (default). You can set this to '0' to disable the account
+   * @param {number} [expire] Account expiration date (seconds since epoch). '0' means no expiration date.
+   * @param {string} [firstname]
+   * @param {string} [groups]
+   * @param {string} [keys] Keys for two factor auth (yubico).
+   * @param {string} [lastname]
+   * @returns {Promise<Result>}
+   */
+  async updateUser(append, comment, email, enable, expire, firstname, groups, keys, lastname) {
+    const parameters = {
+      append: append,
+      comment: comment,
+      email: email,
+      enable: enable,
+      expire: expire,
+      firstname: firstname,
+      groups: groups,
+      keys: keys,
+      lastname: lastname,
+    };
+    return await this.#client.set(`/access/users/${encodeURIComponent(this.#userid)}`, parameters);
+  }
+}
+/**
+ * Class PVEUseridUsersAccessTfa
+ */
+class PVEUseridUsersAccessTfa {
+  #userid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, userid) {
+    this.#client = client;
+    this.#userid = userid;
+  }
+
+  /**
+   * Get user TFA types (Personal and Realm).
+   * @param {boolean} [multiple] Request all entries as an array.
+   * @returns {Promise<Result>}
+   */
+  async readUserTfaType(multiple) {
+    const parameters = { multiple: multiple };
+    return await this.#client.get(
+      `/access/users/${encodeURIComponent(this.#userid)}/tfa`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEUseridUsersAccessUnlockTfa
+ */
+class PVEUseridUsersAccessUnlockTfa {
+  #userid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, userid) {
+    this.#client = client;
+    this.#userid = userid;
+  }
+
+  /**
+   * Unlock a user's TFA authentication.
+   * @returns {Promise<Result>}
+   */
+  async unlockTfa() {
+    return await this.#client.set(`/access/users/${encodeURIComponent(this.#userid)}/unlock-tfa`);
+  }
+}
+
+/**
+ * Class PVEUseridUsersAccessToken
+ */
+class PVEUseridUsersAccessToken {
+  #userid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, userid) {
+    this.#client = client;
+    this.#userid = userid;
+  }
+
+  /**
+   * Get ItemTokenUseridUsersAccessTokenid
+   * @param tokenid
+   * @returns {PVEItemTokenUseridUsersAccessTokenid}
+   */
+  get(tokenid) {
+    return new PVEItemTokenUseridUsersAccessTokenid(this.#client, this.#userid, tokenid);
+  }
+
+  /**
+   * Get user API tokens.
+   * @returns {Promise<Result>}
+   */
+  async tokenIndex() {
+    return await this.#client.get(`/access/users/${encodeURIComponent(this.#userid)}/token`);
+  }
+}
+/**
+ * Class PVEItemTokenUseridUsersAccessTokenid
+ */
+class PVEItemTokenUseridUsersAccessTokenid {
+  #userid;
+  #tokenid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, userid, tokenid) {
+    this.#client = client;
+    this.#userid = userid;
+    this.#tokenid = tokenid;
+  }
+
+  /**
+   * Remove API token for a specific user.
+   * @returns {Promise<Result>}
+   */
+  async removeToken() {
+    return await this.#client.delete(
+      `/access/users/${encodeURIComponent(this.#userid)}/token/${encodeURIComponent(this.#tokenid)}`
+    );
+  }
+  /**
+   * Get specific API token information.
+   * @returns {Promise<Result>}
+   */
+  async readToken() {
+    return await this.#client.get(
+      `/access/users/${encodeURIComponent(this.#userid)}/token/${encodeURIComponent(this.#tokenid)}`
+    );
+  }
+  /**
+   * Generate a new API token for a specific user. NOTE: returns API token value, which needs to be stored as it cannot be retrieved afterwards!
+   * @param {string} [comment]
+   * @param {number} [expire] API token expiration date (seconds since epoch). '0' means no expiration date, or the maximum lifetime if the datacenter token policy sets 'default-to-max-lifetime'.
+   * @param {boolean} [privsep] Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
+   * @returns {Promise<Result>}
+   */
+  async generateToken(comment, expire, privsep) {
+    const parameters = {
+      comment: comment,
+      expire: expire,
+      privsep: privsep,
+    };
+    return await this.#client.create(
+      `/access/users/${encodeURIComponent(this.#userid)}/token/${encodeURIComponent(this.#tokenid)}`,
+      parameters
+    );
+  }
+  /**
+   * Update API token for a specific user. NOTE: when 'regenerate' is set, the returned token value needs to be stored as it cannot be retrieved afterwards!
+   * @param {string} [comment]
+   * @param {string} [delete_] A list of settings you want to delete.
+   * @param {number} [expire] API token expiration date (seconds since epoch). '0' means no expiration date.
+   * @param {boolean} [privsep] Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
+   * @param {boolean} [regenerate] Regenerate the token's secret value. All users of the previous secret will lose access after this operation.
+   * @returns {Promise<Result>}
+   */
+  async updateTokenInfo(comment, delete_, expire, privsep, regenerate) {
+    const parameters = {
+      comment: comment,
+      delete: delete_,
+      expire: expire,
+      privsep: privsep,
+      regenerate: regenerate,
+    };
+    return await this.#client.set(
+      `/access/users/${encodeURIComponent(this.#userid)}/token/${encodeURIComponent(this.#tokenid)}`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEAccessGroups
+ */
+class PVEAccessGroups {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get ItemGroupsAccessGroupid
+   * @param groupid
+   * @returns {PVEItemGroupsAccessGroupid}
+   */
+  get(groupid) {
+    return new PVEItemGroupsAccessGroupid(this.#client, groupid);
+  }
+
+  /**
+   * Group index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/access/groups`);
+  }
+  /**
+   * Create new group.
+   * @param {string} groupid
+   * @param {string} [comment]
+   * @returns {Promise<Result>}
+   */
+  async createGroup(groupid, comment) {
+    const parameters = {
+      groupid: groupid,
+      comment: comment,
+    };
+    return await this.#client.create(`/access/groups`, parameters);
+  }
+}
+/**
+ * Class PVEItemGroupsAccessGroupid
+ */
+class PVEItemGroupsAccessGroupid {
+  #groupid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, groupid) {
+    this.#client = client;
+    this.#groupid = groupid;
+  }
+
+  /**
+   * Delete group.
+   * @returns {Promise<Result>}
+   */
+  async deleteGroup() {
+    return await this.#client.delete(`/access/groups/${encodeURIComponent(this.#groupid)}`);
+  }
+  /**
+   * Get group configuration.
+   * @returns {Promise<Result>}
+   */
+  async readGroup() {
+    return await this.#client.get(`/access/groups/${encodeURIComponent(this.#groupid)}`);
+  }
+  /**
+   * Update group data.
+   * @param {string} [comment]
+   * @returns {Promise<Result>}
+   */
+  async updateGroup(comment) {
+    const parameters = { comment: comment };
+    return await this.#client.set(
+      `/access/groups/${encodeURIComponent(this.#groupid)}`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEAccessRoles
+ */
+class PVEAccessRoles {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get ItemRolesAccessRoleid
+   * @param roleid
+   * @returns {PVEItemRolesAccessRoleid}
+   */
+  get(roleid) {
+    return new PVEItemRolesAccessRoleid(this.#client, roleid);
+  }
+
+  /**
+   * Role index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/access/roles`);
+  }
+  /**
+   * Create new role.
+   * @param {string} roleid
+   * @param {string} [privs]
+   * @returns {Promise<Result>}
+   */
+  async createRole(roleid, privs) {
+    const parameters = {
+      roleid: roleid,
+      privs: privs,
+    };
+    return await this.#client.create(`/access/roles`, parameters);
+  }
+}
+/**
+ * Class PVEItemRolesAccessRoleid
+ */
+class PVEItemRolesAccessRoleid {
+  #roleid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, roleid) {
+    this.#client = client;
+    this.#roleid = roleid;
+  }
+
+  /**
+   * Delete role.
+   * @returns {Promise<Result>}
+   */
+  async deleteRole() {
+    return await this.#client.delete(`/access/roles/${encodeURIComponent(this.#roleid)}`);
+  }
+  /**
+   * Get role configuration.
+   * @returns {Promise<Result>}
+   */
+  async readRole() {
+    return await this.#client.get(`/access/roles/${encodeURIComponent(this.#roleid)}`);
+  }
+  /**
+   * Update an existing role.
+   * @param {boolean} [append]
+   * @param {string} [privs]
+   * @returns {Promise<Result>}
+   */
+  async updateRole(append, privs) {
+    const parameters = {
+      append: append,
+      privs: privs,
+    };
+    return await this.#client.set(`/access/roles/${encodeURIComponent(this.#roleid)}`, parameters);
+  }
+}
+
+/**
+ * Class PVEAccessAcl
+ */
+class PVEAccessAcl {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get Access Control List (ACLs).
+   * @returns {Promise<Result>}
+   */
+  async readAcl() {
+    return await this.#client.get(`/access/acl`);
+  }
+  /**
+   * Update Access Control List (add or remove permissions).
+   * @param {string} path Access control path
+   * @param {string} roles List of roles.
+   * @param {boolean} [delete_] Remove permissions (instead of adding it).
+   * @param {string} [groups] List of groups.
+   * @param {boolean} [propagate] Allow to propagate (inherit) permissions.
+   * @param {string} [tokens] List of API tokens.
+   * @param {string} [users] List of users.
+   * @returns {Promise<Result>}
+   */
+  async updateAcl(path, roles, delete_, groups, propagate, tokens, users) {
+    const parameters = {
+      path: path,
+      roles: roles,
+      delete: delete_,
+      groups: groups,
+      propagate: propagate,
+      tokens: tokens,
+      users: users,
+    };
+    return await this.#client.set(`/access/acl`, parameters);
+  }
+}
+
+/**
+ * Class PVEAccessDomains
+ */
+class PVEAccessDomains {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get ItemDomainsAccessRealm
+   * @param realm
+   * @returns {PVEItemDomainsAccessRealm}
+   */
+  get(realm) {
+    return new PVEItemDomainsAccessRealm(this.#client, realm);
+  }
+
+  /**
+   * Authentication domain index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/access/domains`);
+  }
+  /**
+   * Add an authentication server.
+   * @param {string} realm Authentication domain ID
+   * @param {string} type Realm type.
+   *   Enum: ad,ldap,openid,pam,pve
+   * @param {string} [acr_values] Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
+   * @param {string} [audiences] A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
+   * @param {boolean} [autocreate] Automatically create users if they do not exist.
+   * @param {string} [base_dn] LDAP base domain name
+   * @param {string} [bind_dn] LDAP bind domain name
+   * @param {string} [capath] Path to the CA certificate store
+   * @param {boolean} [case_sensitive] username is case-sensitive
+   * @param {string} [cert] Path to the client certificate
+   * @param {string} [certkey] Path to the client certificate key
+   * @param {boolean} [check_connection] Check bind connection to the server.
+   * @param {string} [client_id] OpenID Client ID
+   * @param {string} [client_key] OpenID Client Key
+   * @param {string} [comment] Description.
+   * @param {boolean} [default_] Use this as default realm
+   * @param {string} [domain] AD domain name
+   * @param {string} [filter] LDAP filter for user sync.
+   * @param {string} [group_classes] The objectclasses for groups.
+   * @param {string} [group_dn] LDAP base domain name for group sync. If not set, the base_dn will be used.
+   * @param {string} [group_filter] LDAP filter for group sync.
+   * @param {string} [group_name_attr] LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
+   * @param {boolean} [groups_autocreate] Automatically create groups if they do not exist.
+   * @param {string} [groups_claim] OpenID claim used to retrieve groups with.
+   * @param {boolean} [groups_overwrite] All groups will be overwritten for the user on login.
+   * @param {string} [issuer_url] OpenID Issuer Url
+   * @param {string} [mode] LDAP protocol mode.
+   *   Enum: ldap,ldaps,ldap+starttls
+   * @param {string} [password] LDAP bind password. Will be stored in '/etc/pve/priv/realm/&lt;REALM&gt;.pw'.
+   * @param {number} [port] Server port.
+   * @param {string} [prompt] Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
+   * @param {boolean} [query_userinfo] Enables querying the userinfo endpoint for claims values.
+   * @param {string} [scopes] Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
+   * @param {boolean} [secure] Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
+   * @param {string} [server1] Server IP address (or DNS name)
+   * @param {string} [server2] Fallback Server IP address (or DNS name)
+   * @param {string} [sslversion] LDAPS TLS/SSL version. It's not recommended to use version older than 1.2!
+   *   Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
+   * @param {string} [sync_defaults_options] The default options for behavior of synchronizations.
+   * @param {string} [sync_attributes] Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
+   * @param {string} [tfa] Use Two-factor authentication.
+   * @param {string} [user_attr] LDAP user attribute name
+   * @param {string} [user_classes] The objectclasses for users.
+   * @param {string} [username_claim] OpenID claim used to generate the unique username.
+   * @param {boolean} [verify] Verify the server's SSL certificate
+   * @returns {Promise<Result>}
+   */
+  async create(
+    realm,
+    type,
+    acr_values,
+    audiences,
+    autocreate,
+    base_dn,
+    bind_dn,
+    capath,
+    case_sensitive,
+    cert,
+    certkey,
+    check_connection,
+    client_id,
+    client_key,
+    comment,
+    default_,
+    domain,
+    filter,
+    group_classes,
+    group_dn,
+    group_filter,
+    group_name_attr,
+    groups_autocreate,
+    groups_claim,
+    groups_overwrite,
+    issuer_url,
+    mode,
+    password,
+    port,
+    prompt,
+    query_userinfo,
+    scopes,
+    secure,
+    server1,
+    server2,
+    sslversion,
+    sync_defaults_options,
+    sync_attributes,
+    tfa,
+    user_attr,
+    user_classes,
+    username_claim,
+    verify
+  ) {
+    const parameters = {
+      realm: realm,
+      type: type,
+      "acr-values": acr_values,
+      audiences: audiences,
+      autocreate: autocreate,
+      base_dn: base_dn,
+      bind_dn: bind_dn,
+      capath: capath,
+      "case-sensitive": case_sensitive,
+      cert: cert,
+      certkey: certkey,
+      "check-connection": check_connection,
+      "client-id": client_id,
+      "client-key": client_key,
+      comment: comment,
+      default: default_,
+      domain: domain,
+      filter: filter,
+      group_classes: group_classes,
+      group_dn: group_dn,
+      group_filter: group_filter,
+      group_name_attr: group_name_attr,
+      "groups-autocreate": groups_autocreate,
+      "groups-claim": groups_claim,
+      "groups-overwrite": groups_overwrite,
+      "issuer-url": issuer_url,
+      mode: mode,
+      password: password,
+      port: port,
+      prompt: prompt,
+      "query-userinfo": query_userinfo,
+      scopes: scopes,
+      secure: secure,
+      server1: server1,
+      server2: server2,
+      sslversion: sslversion,
+      "sync-defaults-options": sync_defaults_options,
+      sync_attributes: sync_attributes,
+      tfa: tfa,
+      user_attr: user_attr,
+      user_classes: user_classes,
+      "username-claim": username_claim,
+      verify: verify,
+    };
+    return await this.#client.create(`/access/domains`, parameters);
+  }
+}
+/**
+ * Class PVEItemDomainsAccessRealm
+ */
+class PVEItemDomainsAccessRealm {
+  #realm;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, realm) {
+    this.#client = client;
+    this.#realm = realm;
+  }
+
+  #sync;
+  /**
+   * Get RealmDomainsAccessSync
+   * @returns {PVERealmDomainsAccessSync}
+   */
+  get sync() {
+    return this.#sync == null
+      ? (this.#sync = new PVERealmDomainsAccessSync(this.#client, this.#realm))
+      : this.#sync;
+  }
+
+  /**
+   * Delete an authentication server.
+   * @returns {Promise<Result>}
+   */
+  async delete_() {
+    return await this.#client.delete(`/access/domains/${encodeURIComponent(this.#realm)}`);
+  }
+  /**
+   * Get auth server configuration.
+   * @returns {Promise<Result>}
+   */
+  async read() {
+    return await this.#client.get(`/access/domains/${encodeURIComponent(this.#realm)}`);
+  }
+  /**
+   * Update authentication server settings.
+   * @param {string} [acr_values] Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
+   * @param {string} [audiences] A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
+   * @param {boolean} [autocreate] Automatically create users if they do not exist.
+   * @param {string} [base_dn] LDAP base domain name
+   * @param {string} [bind_dn] LDAP bind domain name
+   * @param {string} [capath] Path to the CA certificate store
+   * @param {boolean} [case_sensitive] username is case-sensitive
+   * @param {string} [cert] Path to the client certificate
+   * @param {string} [certkey] Path to the client certificate key
+   * @param {boolean} [check_connection] Check bind connection to the server.
+   * @param {string} [client_id] OpenID Client ID
+   * @param {string} [client_key] OpenID Client Key
+   * @param {string} [comment] Description.
+   * @param {boolean} [default_] Use this as default realm
+   * @param {string} [delete_] A list of settings you want to delete.
+   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+   * @param {string} [domain] AD domain name
+   * @param {string} [filter] LDAP filter for user sync.
+   * @param {string} [group_classes] The objectclasses for groups.
+   * @param {string} [group_dn] LDAP base domain name for group sync. If not set, the base_dn will be used.
+   * @param {string} [group_filter] LDAP filter for group sync.
+   * @param {string} [group_name_attr] LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
+   * @param {boolean} [groups_autocreate] Automatically create groups if they do not exist.
+   * @param {string} [groups_claim] OpenID claim used to retrieve groups with.
+   * @param {boolean} [groups_overwrite] All groups will be overwritten for the user on login.
+   * @param {string} [issuer_url] OpenID Issuer Url
+   * @param {string} [mode] LDAP protocol mode.
+   *   Enum: ldap,ldaps,ldap+starttls
+   * @param {string} [password] LDAP bind password. Will be stored in '/etc/pve/priv/realm/&lt;REALM&gt;.pw'.
+   * @param {number} [port] Server port.
+   * @param {string} [prompt] Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
+   * @param {boolean} [query_userinfo] Enables querying the userinfo endpoint for claims values.
+   * @param {string} [scopes] Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
+   * @param {boolean} [secure] Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
+   * @param {string} [server1] Server IP address (or DNS name)
+   * @param {string} [server2] Fallback Server IP address (or DNS name)
+   * @param {string} [sslversion] LDAPS TLS/SSL version. It's not recommended to use version older than 1.2!
+   *   Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
+   * @param {string} [sync_defaults_options] The default options for behavior of synchronizations.
+   * @param {string} [sync_attributes] Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
+   * @param {string} [tfa] Use Two-factor authentication.
+   * @param {string} [user_attr] LDAP user attribute name
+   * @param {string} [user_classes] The objectclasses for users.
+   * @param {boolean} [verify] Verify the server's SSL certificate
+   * @returns {Promise<Result>}
+   */
+  async update(
+    acr_values,
+    audiences,
+    autocreate,
+    base_dn,
+    bind_dn,
+    capath,
+    case_sensitive,
+    cert,
+    certkey,
+    check_connection,
+    client_id,
+    client_key,
+    comment,
+    default_,
+    delete_,
+    digest,
+    domain,
+    filter,
+    group_classes,
+    group_dn,
+    group_filter,
+    group_name_attr,
+    groups_autocreate,
+    groups_claim,
+    groups_overwrite,
+    issuer_url,
+    mode,
+    password,
+    port,
+    prompt,
+    query_userinfo,
+    scopes,
+    secure,
+    server1,
+    server2,
+    sslversion,
+    sync_defaults_options,
+    sync_attributes,
+    tfa,
+    user_attr,
+    user_classes,
+    verify
+  ) {
+    const parameters = {
+      "acr-values": acr_values,
+      audiences: audiences,
+      autocreate: autocreate,
+      base_dn: base_dn,
+      bind_dn: bind_dn,
+      capath: capath,
+      "case-sensitive": case_sensitive,
+      cert: cert,
+      certkey: certkey,
+      "check-connection": check_connection,
+      "client-id": client_id,
+      "client-key": client_key,
+      comment: comment,
+      default: default_,
+      delete: delete_,
+      digest: digest,
+      domain: domain,
+      filter: filter,
+      group_classes: group_classes,
+      group_dn: group_dn,
+      group_filter: group_filter,
+      group_name_attr: group_name_attr,
+      "groups-autocreate": groups_autocreate,
+      "groups-claim": groups_claim,
+      "groups-overwrite": groups_overwrite,
+      "issuer-url": issuer_url,
+      mode: mode,
+      password: password,
+      port: port,
+      prompt: prompt,
+      "query-userinfo": query_userinfo,
+      scopes: scopes,
+      secure: secure,
+      server1: server1,
+      server2: server2,
+      sslversion: sslversion,
+      "sync-defaults-options": sync_defaults_options,
+      sync_attributes: sync_attributes,
+      tfa: tfa,
+      user_attr: user_attr,
+      user_classes: user_classes,
+      verify: verify,
+    };
+    return await this.#client.set(`/access/domains/${encodeURIComponent(this.#realm)}`, parameters);
+  }
+}
+/**
+ * Class PVERealmDomainsAccessSync
+ */
+class PVERealmDomainsAccessSync {
+  #realm;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, realm) {
+    this.#client = client;
+    this.#realm = realm;
+  }
+
+  /**
+   * Syncs users and/or groups from the configured LDAP to user.cfg. NOTE: Synced groups will have the name 'name-$realm', so make sure those groups do not exist to prevent overwriting.
+   * @param {boolean} [dry_run] If set, does not write anything.
+   * @param {boolean} [enable_new] Enable newly synced users immediately.
+   * @param {boolean} [full] DEPRECATED: use 'remove-vanished' instead. If set, uses the LDAP Directory as source of truth, deleting users or groups not returned from the sync and removing all locally modified properties of synced users. If not set, only syncs information which is present in the synced data, and does not delete or modify anything else.
+   * @param {boolean} [purge] DEPRECATED: use 'remove-vanished' instead. Remove ACLs for users or groups which were removed from the config during a sync.
+   * @param {string} [remove_vanished] A semicolon-separated list of things to remove when they or the user vanishes during a sync. The following values are possible: 'entry' removes the user/group when not returned from the sync. 'properties' removes the set properties on existing user/group that do not appear in the source (even custom ones). 'acl' removes acls when the user/group is not returned from the sync. Instead of a list it also can be 'none' (the default).
+   * @param {string} [scope] Select what to sync.
+   *   Enum: users,groups,both
+   * @returns {Promise<Result>}
+   */
+  async sync(dry_run, enable_new, full, purge, remove_vanished, scope) {
+    const parameters = {
+      "dry-run": dry_run,
+      "enable-new": enable_new,
+      full: full,
+      purge: purge,
+      "remove-vanished": remove_vanished,
+      scope: scope,
+    };
+    return await this.#client.create(
+      `/access/domains/${encodeURIComponent(this.#realm)}/sync`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEAccessOpenid
+ */
+class PVEAccessOpenid {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  #authUrl;
+  /**
+   * Get OpenidAccessAuthUrl
+   * @returns {PVEOpenidAccessAuthUrl}
+   */
+  get authUrl() {
+    return this.#authUrl == null
+      ? (this.#authUrl = new PVEOpenidAccessAuthUrl(this.#client))
+      : this.#authUrl;
+  }
+  #login;
+  /**
+   * Get OpenidAccessLogin
+   * @returns {PVEOpenidAccessLogin}
+   */
+  get login() {
+    return this.#login == null
+      ? (this.#login = new PVEOpenidAccessLogin(this.#client))
+      : this.#login;
+  }
+
+  /**
+   * Directory index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/access/openid`);
+  }
+}
+/**
+ * Class PVEOpenidAccessAuthUrl
+ */
+class PVEOpenidAccessAuthUrl {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get the OpenId Authorization Url for the specified realm.
+   * @param {string} realm Authentication domain ID
+   * @param {string} redirect_url Redirection Url. The client should set this to the used server url (location.origin).
+   * @returns {Promise<Result>}
+   */
+  async authUrl(realm, redirect_url) {
+    const parameters = {
+      realm: realm,
+      "redirect-url": redirect_url,
+    };
+    return await this.#client.create(`/access/openid/auth-url`, parameters);
+  }
+}
+
+/**
+ * Class PVEOpenidAccessLogin
+ */
+class PVEOpenidAccessLogin {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Verify OpenID authorization code and create a ticket.
+   * @param {string} code OpenId authorization code.
+   * @param {string} redirect_url Redirection Url. The client should set this to the used server url (location.origin).
+   * @param {string} state OpenId state.
+   * @returns {Promise<Result>}
+   */
+  async login(code, redirect_url, state) {
+    const parameters = {
+      code: code,
+      "redirect-url": redirect_url,
+      state: state,
+    };
+    return await this.#client.create(`/access/openid/login`, parameters);
+  }
+}
+
+/**
+ * Class PVEAccessTfa
+ */
+class PVEAccessTfa {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get ItemTfaAccessUserid
+   * @param userid
+   * @returns {PVEItemTfaAccessUserid}
+   */
+  get(userid) {
+    return new PVEItemTfaAccessUserid(this.#client, userid);
+  }
+
+  /**
+   * List TFA configurations of users.
+   * @returns {Promise<Result>}
+   */
+  async listTfa() {
+    return await this.#client.get(`/access/tfa`);
+  }
+}
+/**
+ * Class PVEItemTfaAccessUserid
+ */
+class PVEItemTfaAccessUserid {
+  #userid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, userid) {
+    this.#client = client;
+    this.#userid = userid;
+  }
+
+  /**
+   * Get ItemUseridTfaAccessId
+   * @param id
+   * @returns {PVEItemUseridTfaAccessId}
+   */
+  get(id) {
+    return new PVEItemUseridTfaAccessId(this.#client, this.#userid, id);
+  }
+
+  /**
+   * List TFA configurations of users.
+   * @returns {Promise<Result>}
+   */
+  async listUserTfa() {
+    return await this.#client.get(`/access/tfa/${encodeURIComponent(this.#userid)}`);
+  }
+  /**
+   * Add a TFA entry for a user.
+   * @param {string} type TFA Entry Type.
+   *   Enum: totp,u2f,webauthn,recovery,yubico
+   * @param {string} [challenge] When responding to a u2f challenge: the original challenge string
+   * @param {string} [description] A description to distinguish multiple entries from one another
+   * @param {string} [password] The current password of the user performing the change.
+   * @param {string} [totp] A totp URI.
+   * @param {string} [value] The current value for the provided totp URI, or a Webauthn/U2F challenge response
+   * @returns {Promise<Result>}
+   */
+  async addTfaEntry(type, challenge, description, password, totp, value) {
+    const parameters = {
+      type: type,
+      challenge: challenge,
+      description: description,
+      password: password,
+      totp: totp,
+      value: value,
+    };
+    return await this.#client.create(`/access/tfa/${encodeURIComponent(this.#userid)}`, parameters);
+  }
+}
+/**
+ * Class PVEItemUseridTfaAccessId
+ */
+class PVEItemUseridTfaAccessId {
+  #userid;
+  #id;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, userid, id) {
+    this.#client = client;
+    this.#userid = userid;
+    this.#id = id;
+  }
+
+  /**
+   * Delete a TFA entry by ID.
+   * @param {string} [password] The current password of the user performing the change.
+   * @returns {Promise<Result>}
+   */
+  async deleteTfa(password) {
+    const parameters = { password: password };
+    return await this.#client.delete(
+      `/access/tfa/${encodeURIComponent(this.#userid)}/${encodeURIComponent(this.#id)}`,
+      parameters
+    );
+  }
+  /**
+   * Fetch a requested TFA entry if present.
+   * @returns {Promise<Result>}
+   */
+  async getTfaEntry() {
+    return await this.#client.get(
+      `/access/tfa/${encodeURIComponent(this.#userid)}/${encodeURIComponent(this.#id)}`
+    );
+  }
+  /**
+   * Add a TFA entry for a user.
+   * @param {string} [description] A description to distinguish multiple entries from one another
+   * @param {boolean} [enable] Whether the entry should be enabled for login.
+   * @param {string} [password] The current password of the user performing the change.
+   * @returns {Promise<Result>}
+   */
+  async updateTfaEntry(description, enable, password) {
+    const parameters = {
+      description: description,
+      enable: enable,
+      password: password,
+    };
+    return await this.#client.set(
+      `/access/tfa/${encodeURIComponent(this.#userid)}/${encodeURIComponent(this.#id)}`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEAccessTicket
+ */
+class PVEAccessTicket {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Dummy. Useful for formatters which want to provide a login page.
+   * @returns {Promise<Result>}
+   */
+  async getTicket() {
+    return await this.#client.get(`/access/ticket`);
+  }
+  /**
+   * Create or verify authentication ticket.
+   * @param {string} password The secret password. This can also be a valid ticket.
+   * @param {string} username User name
+   * @param {boolean} [new_format] This parameter is now ignored and assumed to be 1.
+   * @param {string} [otp] One-time password for Two-factor authentication.
+   * @param {string} [path] Verify ticket, and check if user have access 'privs' on 'path'
+   * @param {string} [privs] Verify ticket, and check if user have access 'privs' on 'path'
+   * @param {string} [realm] You can optionally pass the realm using this parameter. Normally the realm is simply added to the username &lt;username&gt;@&lt;realm&gt;.
+   * @param {string} [tfa_challenge] The signed TFA challenge string the user wants to respond to.
+   * @returns {Promise<Result>}
+   */
+  async createTicket(password, username, new_format, otp, path, privs, realm, tfa_challenge) {
+    const parameters = {
+      password: password,
+      username: username,
+      "new-format": new_format,
+      otp: otp,
+      path: path,
+      privs: privs,
+      realm: realm,
+      "tfa-challenge": tfa_challenge,
+    };
+    return await this.#client.create(`/access/ticket`, parameters);
+  }
+}
+
+/**
+ * Class PVEAccessVncticket
+ */
+class PVEAccessVncticket {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * verify VNC authentication ticket.
+   * @param {string} authid UserId or token
+   * @param {string} path Verify ticket, and check if user have access 'privs' on 'path'
+   * @param {string} privs Verify ticket, and check if user have access 'privs' on 'path'
+   * @param {string} vncticket The VNC ticket.
+   * @param {number} [port] Verify that the ticket is valid for this port.
+   * @returns {Promise<Result>}
+   */
+  async verifyVncTicket(authid, path, privs, vncticket, port) {
+    const parameters = {
+      authid: authid,
+      path: path,
+      privs: privs,
+      vncticket: vncticket,
+      port: port,
+    };
+    return await this.#client.create(`/access/vncticket`, parameters);
+  }
+}
+
+/**
+ * Class PVEAccessPassword
+ */
+class PVEAccessPassword {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Change user password.
+   * @param {string} password The new password.
+   * @param {string} userid Full User ID, in the `name@realm` format.
+   * @param {string} [confirmation_password] The current password of the user performing the change.
+   * @returns {Promise<Result>}
+   */
+  async changePassword(password, userid, confirmation_password) {
+    const parameters = {
+      password: password,
+      userid: userid,
+      "confirmation-password": confirmation_password,
+    };
+    return await this.#client.set(`/access/password`, parameters);
+  }
+}
+
+/**
+ * Class PVEAccessPermissions
+ */
+class PVEAccessPermissions {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Retrieve effective permissions of given user/token.
+   * @param {string} [path] Only dump this specific path, not the whole tree.
+   * @param {string} [userid] User ID or full API token ID
+   * @returns {Promise<Result>}
+   */
+  async permissions(path, userid) {
+    const parameters = {
+      path: path,
+      userid: userid,
+    };
+    return await this.#client.get(`/access/permissions`, parameters);
+  }
+}
+
 /**
  * Class PVECluster
  */
@@ -208,6 +1594,24 @@ class PVECluster {
    */
   get ceph() {
     return this.#ceph == null ? (this.#ceph = new PVEClusterCeph(this.#client)) : this.#ceph;
+  }
+  #multipath;
+  /**
+   * Get ClusterMultipath
+   * @returns {PVEClusterMultipath}
+   */
+  get multipath() {
+    return this.#multipath == null
+      ? (this.#multipath = new PVEClusterMultipath(this.#client))
+      : this.#multipath;
+  }
+  #san;
+  /**
+   * Get ClusterSan
+   * @returns {PVEClusterSan}
+   */
+  get san() {
+    return this.#san == null ? (this.#san = new PVEClusterSan(this.#client)) : this.#san;
   }
   #jobs;
   /**
@@ -349,10 +1753,22 @@ class PVEClusterReplication {
    * @param {string} [remove_job] Mark the replication job for removal. The job will remove all local replication snapshots. When set to 'full', it also tries to remove replicated volumes on the target. The job then removes itself from the configuration file.
    *   Enum: local,full
    * @param {string} [schedule] Storage replication schedule. The format is a subset of `systemd` calendar events.
+   * @param {boolean} [skip_freeze_fs] Whether to skip freezing and thawing the guest's filesystems for consistency during replication.
    * @param {string} [source] For internal use, to detect if the guest was stolen.
    * @returns {Promise<Result>}
    */
-  async create(id, target, type, comment, disable, rate, remove_job, schedule, source) {
+  async create(
+    id,
+    target,
+    type,
+    comment,
+    disable,
+    rate,
+    remove_job,
+    schedule,
+    skip_freeze_fs,
+    source
+  ) {
     const parameters = {
       id: id,
       target: target,
@@ -362,6 +1778,7 @@ class PVEClusterReplication {
       rate: rate,
       remove_job: remove_job,
       schedule: schedule,
+      "skip-freeze-fs": skip_freeze_fs,
       source: source,
     };
     return await this.#client.create(`/cluster/replication`, parameters);
@@ -387,7 +1804,10 @@ class PVEItemReplicationClusterId {
    * @returns {Promise<Result>}
    */
   async delete_(force, keep) {
-    const parameters = { force: force, keep: keep };
+    const parameters = {
+      force: force,
+      keep: keep,
+    };
     return await this.#client.delete(
       `/cluster/replication/${encodeURIComponent(this.#id)}`,
       parameters
@@ -410,10 +1830,21 @@ class PVEItemReplicationClusterId {
    * @param {string} [remove_job] Mark the replication job for removal. The job will remove all local replication snapshots. When set to 'full', it also tries to remove replicated volumes on the target. The job then removes itself from the configuration file.
    *   Enum: local,full
    * @param {string} [schedule] Storage replication schedule. The format is a subset of `systemd` calendar events.
+   * @param {boolean} [skip_freeze_fs] Whether to skip freezing and thawing the guest's filesystems for consistency during replication.
    * @param {string} [source] For internal use, to detect if the guest was stolen.
    * @returns {Promise<Result>}
    */
-  async update(comment, delete_, digest, disable, rate, remove_job, schedule, source) {
+  async update(
+    comment,
+    delete_,
+    digest,
+    disable,
+    rate,
+    remove_job,
+    schedule,
+    skip_freeze_fs,
+    source
+  ) {
     const parameters = {
       comment: comment,
       delete: delete_,
@@ -422,6 +1853,7 @@ class PVEItemReplicationClusterId {
       rate: rate,
       remove_job: remove_job,
       schedule: schedule,
+      "skip-freeze-fs": skip_freeze_fs,
       source: source,
     };
     return await this.#client.set(
@@ -1526,6 +2958,7 @@ class PVENotificationsClusterMatchers {
    * @param {string} name Name of the matcher.
    * @param {string} [comment] Comment
    * @param {boolean} [disable] Disable this matcher
+   * @param {string} [expression] Match expression as inline JSON. This option is mutually exclusive with the following options: match-field, match-calendar, match-severity, invert-match and mode. All of these can be represented as (sub)-expressions of this expression
    * @param {boolean} [invert_match] Invert match of the whole matcher
    * @param {Array} [match_calendar] Match notification timestamp
    * @param {Array} [match_field] Metadata fields to match (regex or exact match). Must be in the form (regex|exact):&lt;field&gt;=&lt;value&gt;
@@ -1539,6 +2972,7 @@ class PVENotificationsClusterMatchers {
     name,
     comment,
     disable,
+    expression,
     invert_match,
     match_calendar,
     match_field,
@@ -1550,6 +2984,7 @@ class PVENotificationsClusterMatchers {
       name: name,
       comment: comment,
       disable: disable,
+      expression: expression,
       "invert-match": invert_match,
       "match-calendar": match_calendar,
       "match-field": match_field,
@@ -1584,11 +3019,14 @@ class PVEItemMatchersNotificationsClusterName {
   }
   /**
    * Return a specific matcher
+   * @param {boolean} [migrate_to_expression] Automatically translate existing 'match-*', 'invert-match' and 'mode' to an equivalent matching 'expression'.
    * @returns {Promise<Result>}
    */
-  async getMatcher() {
+  async getMatcher(migrate_to_expression) {
+    const parameters = { "migrate-to-expression": migrate_to_expression };
     return await this.#client.get(
-      `/cluster/notifications/matchers/${encodeURIComponent(this.#name)}`
+      `/cluster/notifications/matchers/${encodeURIComponent(this.#name)}`,
+      parameters
     );
   }
   /**
@@ -1597,6 +3035,7 @@ class PVEItemMatchersNotificationsClusterName {
    * @param {Array} [delete_] A list of settings you want to delete.
    * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
    * @param {boolean} [disable] Disable this matcher
+   * @param {string} [expression] Match expression as inline JSON. This option is mutually exclusive with the following options: match-field, match-calendar, match-severity, invert-match and mode. All of these can be represented as (sub)-expressions of this expression
    * @param {boolean} [invert_match] Invert match of the whole matcher
    * @param {Array} [match_calendar] Match notification timestamp
    * @param {Array} [match_field] Metadata fields to match (regex or exact match). Must be in the form (regex|exact):&lt;field&gt;=&lt;value&gt;
@@ -1611,6 +3050,7 @@ class PVEItemMatchersNotificationsClusterName {
     delete_,
     digest,
     disable,
+    expression,
     invert_match,
     match_calendar,
     match_field,
@@ -1623,6 +3063,7 @@ class PVEItemMatchersNotificationsClusterName {
       delete: delete_,
       digest: digest,
       disable: disable,
+      expression: expression,
       "invert-match": invert_match,
       "match-calendar": match_calendar,
       "match-field": match_field,
@@ -1697,7 +3138,10 @@ class PVEQemuClusterCpuFlags {
    * @returns {Promise<Result>}
    */
   async index(accel, arch) {
-    const parameters = { accel: accel, arch: arch };
+    const parameters = {
+      accel: accel,
+      arch: arch,
+    };
     return await this.#client.get(`/cluster/qemu/cpu-flags`, parameters);
   }
 }
@@ -1733,7 +3177,7 @@ class PVEQemuClusterCustomCpuModels {
    * Add a custom CPU model definition.
    * @param {string} cputype Name for the custom CPU model. The 'custom-' prefix is optional.
    * @param {string} reported_model CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS.
-   *   Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Westmere,Westmere-IBRS
+   *   Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,Cascadelake-Server-v6,Cascadelake-Server-v7,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,ClearwaterForest-v4,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,DiamondRapids-v2,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-Genoa-v3,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Milan-v4,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-Turin-v2,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,GraniteRapids-v6,GraniteRapids-v7,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,Icelake-Server-v8,Icelake-Server-v9,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SapphireRapids-v7,SapphireRapids-v8,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,SierraForest-v6,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Skylake-Server-v6,Westmere,Westmere-IBRS
    * @param {string} [flags] List of additional CPU flags separated by ';'. Use '+FLAG' to enable, '-FLAG' to disable a flag. There is a special 'nested-virt' shorthand which controls nested virtualization for the current CPU ('svm' for AMD and 'vmx' for Intel). Custom CPU models can specify any flag supported by QEMU/KVM, VM-specific flags must be from the following set for security reasons: aes, amd-no-ssb, amd-ssbd, hv-evmcs, hv-tlbflush, ibpb, md-clear, nested-virt, pcid, pdpe1gb, spec-ctrl, ssbd, virt-ssbd
    * @param {number} [guest_phys_bits] Number of physical address bits available to the guest.
    * @param {boolean} [hidden] Do not identify as a KVM virtual machine. Only affects vCPUs with x86-64 architecture.
@@ -1807,7 +3251,7 @@ class PVEItemCustomCpuModelsQemuClusterCputype {
    * @param {number} [level] Maximum input value for the basic CPUID leaves the guest can query - that is the vendor (leaf 0), family/model/stepping and feature bits (leaf 1), cache and topology info (leaves 4 and B), and so on. Higher-numbered leaves are hidden. Setting '30' is a common workaround for Hyper-V boot failures on Windows guests running on recent Intel hosts. Only applies when the vCPU architecture is x86_64.
    * @param {string} [phys_bits] The physical memory address bits that are reported to the guest OS. Should be smaller or equal to the host's. Set to 'host' to use value from host CPU, but note that doing so will break live migration to CPUs with other values.
    * @param {string} [reported_model] CPU model and vendor to report to the guest. Must be a QEMU/KVM supported model. Only valid for custom CPU model definitions, default models will always report themselves to the guest OS.
-   *   Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Westmere,Westmere-IBRS
+   *   Enum: 486,a64fx,athlon,Broadwell,Broadwell-IBRS,Broadwell-noTSX,Broadwell-noTSX-IBRS,Cascadelake-Server,Cascadelake-Server-noTSX,Cascadelake-Server-v2,Cascadelake-Server-v4,Cascadelake-Server-v5,Cascadelake-Server-v6,Cascadelake-Server-v7,ClearwaterForest,ClearwaterForest-v2,ClearwaterForest-v3,ClearwaterForest-v4,Conroe,Cooperlake,Cooperlake-v2,core2duo,coreduo,cortex-a35,cortex-a53,cortex-a55,cortex-a57,cortex-a710,cortex-a72,cortex-a76,cortex-a78ae,DiamondRapids,DiamondRapids-v2,EPYC,EPYC-Genoa,EPYC-Genoa-v2,EPYC-Genoa-v3,EPYC-IBPB,EPYC-Milan,EPYC-Milan-v2,EPYC-Milan-v3,EPYC-Milan-v4,EPYC-Rome,EPYC-Rome-v2,EPYC-Rome-v3,EPYC-Rome-v4,EPYC-Rome-v5,EPYC-Turin,EPYC-Turin-v2,EPYC-v3,EPYC-v4,EPYC-v5,GraniteRapids,GraniteRapids-v2,GraniteRapids-v3,GraniteRapids-v4,GraniteRapids-v5,GraniteRapids-v6,GraniteRapids-v7,Haswell,Haswell-IBRS,Haswell-noTSX,Haswell-noTSX-IBRS,host,Icelake-Client,Icelake-Client-noTSX,Icelake-Server,Icelake-Server-noTSX,Icelake-Server-v3,Icelake-Server-v4,Icelake-Server-v5,Icelake-Server-v6,Icelake-Server-v7,Icelake-Server-v8,Icelake-Server-v9,IvyBridge,IvyBridge-IBRS,KnightsMill,kvm32,kvm64,max,Nehalem,Nehalem-IBRS,neoverse-n1,neoverse-n2,neoverse-v1,Opteron_G1,Opteron_G2,Opteron_G3,Opteron_G4,Opteron_G5,Penryn,pentium,pentium2,pentium3,phenom,qemu32,qemu64,SandyBridge,SandyBridge-IBRS,SapphireRapids,SapphireRapids-v2,SapphireRapids-v3,SapphireRapids-v4,SapphireRapids-v5,SapphireRapids-v6,SapphireRapids-v7,SapphireRapids-v8,SierraForest,SierraForest-v2,SierraForest-v3,SierraForest-v4,SierraForest-v5,SierraForest-v6,Skylake-Client,Skylake-Client-IBRS,Skylake-Client-noTSX-IBRS,Skylake-Client-v4,Skylake-Server,Skylake-Server-IBRS,Skylake-Server-noTSX-IBRS,Skylake-Server-v4,Skylake-Server-v5,Skylake-Server-v6,Westmere,Westmere-IBRS
    * @returns {Promise<Result>}
    */
   async update(
@@ -2231,7 +3675,12 @@ class PVEFirewallClusterGroups {
    * @returns {Promise<Result>}
    */
   async createSecurityGroup(group, comment, digest, rename) {
-    const parameters = { group: group, comment: comment, digest: digest, rename: rename };
+    const parameters = {
+      group: group,
+      comment: comment,
+      digest: digest,
+      rename: rename,
+    };
     return await this.#client.create(`/cluster/firewall/groups`, parameters);
   }
 }
@@ -2651,7 +4100,12 @@ class PVEFirewallClusterIpset {
    * @returns {Promise<Result>}
    */
   async createIpset(name, comment, digest, rename) {
-    const parameters = { name: name, comment: comment, digest: digest, rename: rename };
+    const parameters = {
+      name: name,
+      comment: comment,
+      digest: digest,
+      rename: rename,
+    };
     return await this.#client.create(`/cluster/firewall/ipset`, parameters);
   }
 }
@@ -2704,7 +4158,11 @@ class PVEItemIpsetFirewallClusterName {
    * @returns {Promise<Result>}
    */
   async createIp(cidr, comment, nomatch) {
-    const parameters = { cidr: cidr, comment: comment, nomatch: nomatch };
+    const parameters = {
+      cidr: cidr,
+      comment: comment,
+      nomatch: nomatch,
+    };
     return await this.#client.create(
       `/cluster/firewall/ipset/${encodeURIComponent(this.#name)}`,
       parameters
@@ -2755,7 +4213,11 @@ class PVEItemNameIpsetFirewallClusterCidr {
    * @returns {Promise<Result>}
    */
   async updateIp(comment, digest, nomatch) {
-    const parameters = { comment: comment, digest: digest, nomatch: nomatch };
+    const parameters = {
+      comment: comment,
+      digest: digest,
+      nomatch: nomatch,
+    };
     return await this.#client.set(
       `/cluster/firewall/ipset/${encodeURIComponent(this.#name)}/${encodeURIComponent(this.#cidr)}`,
       parameters
@@ -2798,7 +4260,11 @@ class PVEFirewallClusterAliases {
    * @returns {Promise<Result>}
    */
   async createAlias(cidr, name, comment) {
-    const parameters = { cidr: cidr, name: name, comment: comment };
+    const parameters = {
+      cidr: cidr,
+      name: name,
+      comment: comment,
+    };
     return await this.#client.create(`/cluster/firewall/aliases`, parameters);
   }
 }
@@ -2836,14 +4302,19 @@ class PVEItemAliasesFirewallClusterName {
   }
   /**
    * Update IP or Network alias.
-   * @param {string} cidr Network/IP specification in CIDR format.
+   * @param {string} [cidr] Network/IP specification in CIDR format.
    * @param {string} [comment]
    * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
    * @param {string} [rename] Rename an existing alias.
    * @returns {Promise<Result>}
    */
   async updateAlias(cidr, comment, digest, rename) {
-    const parameters = { cidr: cidr, comment: comment, digest: digest, rename: rename };
+    const parameters = {
+      cidr: cidr,
+      comment: comment,
+      digest: digest,
+      rename: rename,
+    };
     return await this.#client.set(
       `/cluster/firewall/aliases/${encodeURIComponent(this.#name)}`,
       parameters
@@ -3000,9 +4471,9 @@ class PVEClusterBackup {
    * @param {string} [mode] Backup mode.
    *   Enum: snapshot,suspend,stop
    * @param {string} [node] Only run if executed on this node.
-   * @param {string} [notes_template] Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
-   * @param {string} [notification_mode] Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not.
-   *   Enum: auto,legacy-sendmail,notification-system
+   * @param {string} [notes_template] Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+   * @param {string} [notification_mode] Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent.
+   *   Enum: auto,legacy-sendmail,notification-system,none
    * @param {string} [pbs_change_detection_mode] PBS mode used to detect file changes and switch encoding format for container backups.
    *   Enum: legacy,data,metadata
    * @param {string} [performance] Other performance-related settings.
@@ -3168,9 +4639,9 @@ class PVEItemBackupClusterId {
    * @param {string} [mode] Backup mode.
    *   Enum: snapshot,suspend,stop
    * @param {string} [node] Only run if executed on this node.
-   * @param {string} [notes_template] Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
-   * @param {string} [notification_mode] Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not.
-   *   Enum: auto,legacy-sendmail,notification-system
+   * @param {string} [notes_template] Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+   * @param {string} [notification_mode] Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent.
+   *   Enum: auto,legacy-sendmail,notification-system,none
    * @param {string} [pbs_change_detection_mode] PBS mode used to detect file changes and switch encoding format for container backups.
    *   Enum: legacy,data,metadata
    * @param {string} [performance] Other performance-related settings.
@@ -3588,11 +5059,20 @@ class PVESidResourcesHaClusterMigrate {
 
   /**
    * Request resource migration (online) to another node.
+   * @param {string} resource_type The resource type. Automatically determined from the service ID.
+   *   Enum: ct,vm
    * @param {string} node Target node.
+   * @param {boolean} [skip_config_check] For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped or ignored configuration options if the target is too old to parse them.
+   * @param {boolean} [with_conntrack_state] Whether to migrate conntrack entries for running VMs.
    * @returns {Promise<Result>}
    */
-  async migrate(node) {
-    const parameters = { node: node };
+  async migrate(resource_type, node, skip_config_check, with_conntrack_state) {
+    const parameters = {
+      "resource-type": resource_type,
+      node: node,
+      "skip-config-check": skip_config_check,
+      "with-conntrack-state": with_conntrack_state,
+    };
     return await this.#client.create(
       `/cluster/ha/resources/${encodeURIComponent(this.#sid)}/migrate`,
       parameters
@@ -3758,7 +5238,10 @@ class PVEHaClusterRules {
    * @returns {Promise<Result>}
    */
   async index(resource, type) {
-    const parameters = { resource: resource, type: type };
+    const parameters = {
+      resource: resource,
+      type: type,
+    };
     return await this.#client.get(`/cluster/ha/rules`, parameters);
   }
   /**
@@ -4105,7 +5588,7 @@ class PVEAcmeClusterPlugins {
    * @param {string} type ACME challenge type.
    *   Enum: dns,standalone
    * @param {string} [api] API plugin name
-   *   Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arvan,aurora,autodns,aws,azion,azure,beget,bookmyname,bunny,cf,clouddns,cloudns,cn,conoha,constellix,cpanel,curanet,cyon,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,euserv,exoscale,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,googledomains,he,he_ddns,hetzner,hetznercloud,hexonet,hostingde,huaweicloud,infoblox,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,leaseweb,lexicon,limacity,linode,linode_v4,loopia,lua,maradns,me,miab,mijnhost,misaka,myapi,mydevil,mydnsjp,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,ovh,pdns,pleskxml,pointhq,porkbun,rackcorp,rackspace,rage4,rcode0,regru,scaleway,schlundtech,selectel,selfhost,servercow,simply,spaceship,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,vscale,vultr,websupport,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
+   *   Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arubabusiness,arvan,aurora,autodns,aws,azion,azure,baidu,beget,bh,bhosted,bookmyname,bunny,calrissia,cdmon,cf,clouddns,cloudns,cn,comlaude,conoha,constellix,cpanel,cpanel_uapi,creoline,curanet,cyon,czechia,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsmint,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,efficientip,eurodns,euserv,exoscale,firestorm,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,glesys,gname,googledomains,he,he_ddns,hestiacp,hetznercloud,hexonet,hostingde,hostinger,hostup,huaweicloud,hw,infoblox,infoblox_uddi,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipprojects,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,laodc,leaseweb,level27,lexicon,limacity,linode_v4,loopia,lua,maradns,me,mgwm,miab,mijnhost,misaka,muumuu,myapi,mydevil,mydnsjp,myloc,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nexdns,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,opteamax,optidata,opusdns,ovh,pdns,pleskxml,pointhq,porkbun,poweradmin,qc,rackcorp,rackspace,rage4,rcode0,regru,rltx,scaleway,schlundtech,selectel,selfhost,servercow,simply,sitehost,sotoon,spaceship,subreg,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,virakcloud,volcengine,vscale,vultr,websupport,wedos,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
    * @param {string} [data] DNS plugin data. (base64 encoded)
    * @param {boolean} [disable] Flag to disable the config.
    * @param {string} [nodes] List of cluster node names.
@@ -4155,7 +5638,7 @@ class PVEItemPluginsAcmeClusterId {
   /**
    * Update ACME plugin configuration.
    * @param {string} [api] API plugin name
-   *   Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arvan,aurora,autodns,aws,azion,azure,beget,bookmyname,bunny,cf,clouddns,cloudns,cn,conoha,constellix,cpanel,curanet,cyon,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,euserv,exoscale,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,googledomains,he,he_ddns,hetzner,hetznercloud,hexonet,hostingde,huaweicloud,infoblox,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,leaseweb,lexicon,limacity,linode,linode_v4,loopia,lua,maradns,me,miab,mijnhost,misaka,myapi,mydevil,mydnsjp,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,ovh,pdns,pleskxml,pointhq,porkbun,rackcorp,rackspace,rage4,rcode0,regru,scaleway,schlundtech,selectel,selfhost,servercow,simply,spaceship,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,vscale,vultr,websupport,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
+   *   Enum: 1984hosting,acmedns,acmeproxy,active24,ad,ali,alviy,anx,artfiles,arubabusiness,arvan,aurora,autodns,aws,azion,azure,baidu,beget,bh,bhosted,bookmyname,bunny,calrissia,cdmon,cf,clouddns,cloudns,cn,comlaude,conoha,constellix,cpanel,cpanel_uapi,creoline,curanet,cyon,czechia,da,ddnss,desec,df,dgon,dnsexit,dnshome,dnsimple,dnsmint,dnsservices,doapi,domeneshop,dp,dpi,dreamhost,duckdns,durabledns,dyn,dynu,dynv6,easydns,edgecenter,edgedns,efficientip,eurodns,euserv,exoscale,firestorm,fornex,freedns,freemyip,gandi_livedns,gcloud,gcore,gd,geoscaling,glesys,gname,googledomains,he,he_ddns,hestiacp,hetznercloud,hexonet,hostingde,hostinger,hostup,huaweicloud,hw,infoblox,infoblox_uddi,infomaniak,internetbs,inwx,ionos,ionos_cloud,ipprojects,ipv64,ispconfig,jd,joker,kappernet,kas,kinghost,knot,la,laodc,leaseweb,level27,lexicon,limacity,linode_v4,loopia,lua,maradns,me,mgwm,miab,mijnhost,misaka,muumuu,myapi,mydevil,mydnsjp,myloc,mythic_beasts,namecheap,namecom,namesilo,nanelo,nederhost,neodigit,netcup,netlify,nexdns,nic,njalla,nm,nsd,nsone,nsupdate,nw,oci,omglol,one,online,openprovider,openprovider_rest,openstack,opnsense,opteamax,optidata,opusdns,ovh,pdns,pleskxml,pointhq,porkbun,poweradmin,qc,rackcorp,rackspace,rage4,rcode0,regru,rltx,scaleway,schlundtech,selectel,selfhost,servercow,simply,sitehost,sotoon,spaceship,subreg,technitium,tele3,tencent,timeweb,transip,udr,ultra,unoeuro,variomedia,veesp,vercel,virakcloud,volcengine,vscale,vultr,websupport,wedos,west_cn,world4you,yandex360,yc,zilore,zone,zoneedit,zonomi
    * @param {string} [data] DNS plugin data. (base64 encoded)
    * @param {string} [delete_] A list of settings you want to delete.
    * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
@@ -4484,7 +5967,7 @@ class PVECephClusterRestartBulk {
    * @param {string} service_type Ceph daemon type to restart cluster-wide.
    *   Enum: mon,mgr,mds,osd
    * @param {boolean} [dry_run] Log the plan (which daemons would be restarted, in what order) without actually doing anything.
-   * @param {boolean} [force] Proceed past a HEALTH_WARN with non-benign checks like PG_DEGRADED, SLOW_OPS, or MON_DOWN. A blocking HEALTH_ERR is fatal regardless of this flag. Checks that ceph reports as muted, and checks known to be harmless for a rolling restart, never block and are named in the task log. The cluster-wide OSD map flags are only ever evaluated for an OSD restart, since they govern nothing a mon, mgr or mds restart touches. The operator is responsible for confirming the cluster is stable enough to absorb a rolling restart.
+   * @param {boolean} [force] Proceed past a HEALTH_WARN with non-benign checks like PG_DEGRADED, SLOW_OPS, or MON_DOWN. A blocking HEALTH_ERR is fatal regardless of this flag. Checks that ceph reports as muted, and checks known to be harmless for a rolling restart, never block and are named in the task log. The cluster-wide OSD map flags are only ever evaluated for an OSD restart, since they govern nothing a mon, mgr or mds restart touches. Likewise, a missing active manager (MGR_DOWN) only blocks an OSD restart, as only the OSD safety check needs a manager. The operator is responsible for confirming the cluster is stable enough to absorb a rolling restart.
    * @param {boolean} [only_outdated] OSDs only: restart only OSDs whose running version differs from the locally-installed ceph-osd binary on their host. Forwarded to each per-node sub-task so the per-host installed version is used (a partial upgrade where one host is on a newer build is handled correctly).
    * @param {number} [timeout] Per-daemon timeout (in seconds) for the up-wait phase. Note: for daemons on remote nodes the same timeout also bounds the remote restart task, so the per-daemon budget can be up to 2x this value. Default sized for slow MDS journal replay or MON paxos settle on busy clusters; bump higher if the cluster routinely takes longer to stabilize after a daemon restart.
    * @returns {Promise<Result>}
@@ -4530,6 +6013,7 @@ class PVECephClusterFlags {
   }
   /**
    * Set/Unset multiple Ceph flags at once. Each flag is a top-level optional boolean: passing true sets the flag, false unsets it, omitting it leaves the current state untouched. Runs as a worker task; returns a UPID to follow.
+   * @param {boolean} [noautoscale] The PG autoscaler does not change the number of PGs of any pool.
    * @param {boolean} [nobackfill] Backfilling of PGs is suspended.
    * @param {boolean} [nodeep_scrub] Deep Scrubbing is disabled.
    * @param {boolean} [nodown] OSD failure reports are being ignored, such that the monitors will not mark OSDs down.
@@ -4544,6 +6028,7 @@ class PVECephClusterFlags {
    * @returns {Promise<Result>}
    */
   async setFlags(
+    noautoscale,
     nobackfill,
     nodeep_scrub,
     nodown,
@@ -4557,6 +6042,7 @@ class PVECephClusterFlags {
     pause
   ) {
     const parameters = {
+      noautoscale: noautoscale,
       nobackfill: nobackfill,
       "nodeep-scrub": nodeep_scrub,
       nodown: nodown,
@@ -4655,11 +6141,245 @@ class PVEItemHealthMuteCephClusterCode {
    * @returns {Promise<Result>}
    */
   async healthMute(value, sticky, ttl) {
-    const parameters = { value: value, sticky: sticky, ttl: ttl };
+    const parameters = {
+      value: value,
+      sticky: sticky,
+      ttl: ttl,
+    };
     return await this.#client.set(
       `/cluster/ceph/health-mute/${encodeURIComponent(this.#code)}`,
       parameters
     );
+  }
+}
+
+/**
+ * Class PVEClusterMultipath
+ */
+class PVEClusterMultipath {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  #overrides;
+  /**
+   * Get MultipathClusterOverrides
+   * @returns {PVEMultipathClusterOverrides}
+   */
+  get overrides() {
+    return this.#overrides == null
+      ? (this.#overrides = new PVEMultipathClusterOverrides(this.#client))
+      : this.#overrides;
+  }
+  #wwid;
+  /**
+   * Get MultipathClusterWwid
+   * @returns {PVEMultipathClusterWwid}
+   */
+  get wwid() {
+    return this.#wwid == null
+      ? (this.#wwid = new PVEMultipathClusterWwid(this.#client))
+      : this.#wwid;
+  }
+
+  /**
+   * Directory index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/cluster/multipath`);
+  }
+}
+/**
+ * Class PVEMultipathClusterOverrides
+ */
+class PVEMultipathClusterOverrides {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Read the verbatim multipath.conf override sections.
+   * @returns {Promise<Result>}
+   */
+  async readOverrides() {
+    return await this.#client.get(`/cluster/multipath/overrides`);
+  }
+  /**
+   * Set the verbatim multipath.conf sections for hardware-specific settings: 'devices', 'overrides', 'defaults', 'blacklist' and 'blacklist_exceptions' blocks, for example a 'devices' section with 'device' subsections.
+   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+   * @param {string} [overrides] Verbatim override sections. Omit to clear them.
+   * @returns {Promise<Result>}
+   */
+  async setOverrides(digest, overrides) {
+    const parameters = {
+      digest: digest,
+      overrides: overrides,
+    };
+    return await this.#client.set(`/cluster/multipath/overrides`, parameters);
+  }
+}
+
+/**
+ * Class PVEMultipathClusterWwid
+ */
+class PVEMultipathClusterWwid {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get ItemWwidMultipathClusterWwid
+   * @param wwid
+   * @returns {PVEItemWwidMultipathClusterWwid}
+   */
+  get(wwid) {
+    return new PVEItemWwidMultipathClusterWwid(this.#client, wwid);
+  }
+
+  /**
+   * List the explicit multipath entries with their alias and per-LUN settings.
+   * @returns {Promise<Result>}
+   */
+  async wwidIndex() {
+    return await this.#client.get(`/cluster/multipath/wwid`);
+  }
+  /**
+   * Add an explicit multipath entry for a LUN, with an optional alias, node restriction, and per-LUN settings. For a LUN of an iSCSI storage with multipath enabled, an entry is only needed to set an alias or per-LUN settings. The entry keeps the LUN managed even if the storage's 'managed-multipath' option is disabled.
+   * @param {string} wwid The WWID of the LUN to manage via multipath.
+   * @param {string} [alias] The name of the multipath map.
+   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+   * @param {string} [no_path_retry] The action or number of retries when all paths are down.
+   * @param {string} [nodes] The nodes that should assemble the map, or all nodes when unset.
+   * @param {number} [paths_expected] The number of paths each node should have to the LUN. A node with fewer paths reports the LUN as degraded.
+   * @returns {Promise<Result>}
+   */
+  async addWwid(wwid, alias, digest, no_path_retry, nodes, paths_expected) {
+    const parameters = {
+      wwid: wwid,
+      alias: alias,
+      digest: digest,
+      "no-path-retry": no_path_retry,
+      nodes: nodes,
+      "paths-expected": paths_expected,
+    };
+    return await this.#client.create(`/cluster/multipath/wwid`, parameters);
+  }
+}
+/**
+ * Class PVEItemWwidMultipathClusterWwid
+ */
+class PVEItemWwidMultipathClusterWwid {
+  #wwid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, wwid) {
+    this.#client = client;
+    this.#wwid = wwid;
+  }
+
+  /**
+   * Remove an explicit multipath entry without changing node allow-lists.
+   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+   * @returns {Promise<Result>}
+   */
+  async removeWwid(digest) {
+    const parameters = { digest: digest };
+    return await this.#client.delete(
+      `/cluster/multipath/wwid/${encodeURIComponent(this.#wwid)}`,
+      parameters
+    );
+  }
+  /**
+   * Read the explicit multipath entry of a WWID, with the digest of the configuration it was read from.
+   * @returns {Promise<Result>}
+   */
+  async readWwid() {
+    return await this.#client.get(`/cluster/multipath/wwid/${encodeURIComponent(this.#wwid)}`);
+  }
+  /**
+   * Update the alias, node restriction, and per-LUN settings of an explicit multipath entry.
+   * @param {string} [alias] The name of the multipath map.
+   * @param {string} [delete_] Comma-separated list of settings to unset.
+   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+   * @param {string} [no_path_retry] The action or number of retries when all paths are down.
+   * @param {string} [nodes] The nodes that should assemble the map, or all nodes when unset.
+   * @param {number} [paths_expected] The number of paths each node should have to the LUN. A node with fewer paths reports the LUN as degraded.
+   * @returns {Promise<Result>}
+   */
+  async updateWwid(alias, delete_, digest, no_path_retry, nodes, paths_expected) {
+    const parameters = {
+      alias: alias,
+      delete: delete_,
+      digest: digest,
+      "no-path-retry": no_path_retry,
+      nodes: nodes,
+      "paths-expected": paths_expected,
+    };
+    return await this.#client.set(
+      `/cluster/multipath/wwid/${encodeURIComponent(this.#wwid)}`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEClusterSan
+ */
+class PVEClusterSan {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  #status;
+  /**
+   * Get SanClusterStatus
+   * @returns {PVESanClusterStatus}
+   */
+  get status() {
+    return this.#status == null
+      ? (this.#status = new PVESanClusterStatus(this.#client))
+      : this.#status;
+  }
+
+  /**
+   * Directory index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/cluster/san`);
+  }
+}
+/**
+ * Class PVESanClusterStatus
+ */
+class PVESanClusterStatus {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Report the SAN status of the nodes, with their initiator names, and the multipath health of each LUN on each node, with as summary the worst known state among the nodes that should see or report the LUN. Nodes whose state is unknown are not counted.
+   * @returns {Promise<Result>}
+   */
+  async status() {
+    return await this.#client.get(`/cluster/san/status`);
   }
 }
 
@@ -4833,7 +6553,11 @@ class PVEJobsClusterScheduleAnalyze {
    * @returns {Promise<Result>}
    */
   async scheduleAnalyze(schedule, iterations, starttime) {
-    const parameters = { schedule: schedule, iterations: iterations, starttime: starttime };
+    const parameters = {
+      schedule: schedule,
+      iterations: iterations,
+      starttime: starttime,
+    };
     return await this.#client.get(`/cluster/jobs/schedule-analyze`, parameters);
   }
 }
@@ -4919,7 +6643,11 @@ class PVEMappingClusterDir {
    * @returns {Promise<Result>}
    */
   async create(id, map, description) {
-    const parameters = { id: id, map: map, description: description };
+    const parameters = {
+      id: id,
+      map: map,
+      description: description,
+    };
     return await this.#client.create(`/cluster/mapping/dir`, parameters);
   }
 }
@@ -4959,7 +6687,12 @@ class PVEItemDirMappingClusterId {
    * @returns {Promise<Result>}
    */
   async update(delete_, description, digest, map) {
-    const parameters = { delete: delete_, description: description, digest: digest, map: map };
+    const parameters = {
+      delete: delete_,
+      description: description,
+      digest: digest,
+      map: map,
+    };
     return await this.#client.set(
       `/cluster/mapping/dir/${encodeURIComponent(this.#id)}`,
       parameters
@@ -5106,7 +6839,11 @@ class PVEMappingClusterUsb {
    * @returns {Promise<Result>}
    */
   async create(id, map, description) {
-    const parameters = { id: id, map: map, description: description };
+    const parameters = {
+      id: id,
+      map: map,
+      description: description,
+    };
     return await this.#client.create(`/cluster/mapping/usb`, parameters);
   }
 }
@@ -5146,7 +6883,12 @@ class PVEItemUsbMappingClusterId {
    * @returns {Promise<Result>}
    */
   async update(map, delete_, description, digest) {
-    const parameters = { map: map, delete: delete_, description: description, digest: digest };
+    const parameters = {
+      map: map,
+      delete: delete_,
+      description: description,
+      digest: digest,
+    };
     return await this.#client.set(
       `/cluster/mapping/usb/${encodeURIComponent(this.#id)}`,
       parameters
@@ -5498,7 +7240,10 @@ class PVEClusterSdn {
    * @returns {Promise<Result>}
    */
   async reload(lock_token, release_lock) {
-    const parameters = { "lock-token": lock_token, "release-lock": release_lock };
+    const parameters = {
+      "lock-token": lock_token,
+      "release-lock": release_lock,
+    };
     return await this.#client.set(`/cluster/sdn`, parameters);
   }
 }
@@ -5529,7 +7274,10 @@ class PVESdnClusterVnets {
    * @returns {Promise<Result>}
    */
   async index(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(`/cluster/sdn/vnets`, parameters);
   }
   /**
@@ -5622,7 +7370,10 @@ class PVEItemVnetsSdnClusterVnet {
    * @returns {Promise<Result>}
    */
   async read(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(
       `/cluster/sdn/vnets/${encodeURIComponent(this.#vnet)}`,
       parameters
@@ -5969,7 +7720,10 @@ class PVEVnetVnetsSdnClusterSubnets {
    * @returns {Promise<Result>}
    */
   async index(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(
       `/cluster/sdn/vnets/${encodeURIComponent(this.#vnet)}/subnets`,
       parameters
@@ -5980,7 +7734,7 @@ class PVEVnetVnetsSdnClusterSubnets {
    * @param {string} subnet The SDN subnet object identifier.
    * @param {string} type
    *   Enum: subnet
-   * @param {string} [dhcp_dns_server] IP address for the DNS server
+   * @param {string} [dhcp_dns_server] DNS server IP address. Must use the same address family as the subnet.
    * @param {Array} [dhcp_range] A list of DHCP ranges for this subnet
    * @param {string} [dnszoneprefix] dns domain zone prefix  ex: 'adm' -&gt; &lt;hostname&gt;.adm.mydomain.com
    * @param {string} [gateway] Subnet Gateway: Will be assign on vnet for layer3 zones
@@ -6048,7 +7802,10 @@ class PVEItemSubnetsVnetVnetsSdnClusterSubnet {
    * @returns {Promise<Result>}
    */
   async read(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(
       `/cluster/sdn/vnets/${encodeURIComponent(this.#vnet)}/subnets/${encodeURIComponent(this.#subnet)}`,
       parameters
@@ -6057,7 +7814,7 @@ class PVEItemSubnetsVnetVnetsSdnClusterSubnet {
   /**
    * Update sdn subnet object configuration.
    * @param {string} [delete_] A list of settings you want to delete.
-   * @param {string} [dhcp_dns_server] IP address for the DNS server
+   * @param {string} [dhcp_dns_server] DNS server IP address. Must use the same address family as the subnet.
    * @param {Array} [dhcp_range] A list of DHCP ranges for this subnet
    * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
    * @param {string} [dnszoneprefix] dns domain zone prefix  ex: 'adm' -&gt; &lt;hostname&gt;.adm.mydomain.com
@@ -6109,12 +7866,16 @@ class PVEVnetVnetsSdnClusterIps {
   /**
    * Delete IP Mappings in a VNet
    * @param {string} ip The IP address to delete
-   * @param {string} zone The SDN zone object identifier.
    * @param {string} [mac] Unicast MAC address.
+   * @param {string} [zone] DEPRECATED: value is ignored and parameter will be removed with PVE 10
    * @returns {Promise<Result>}
    */
-  async ipdelete(ip, zone, mac) {
-    const parameters = { ip: ip, zone: zone, mac: mac };
+  async ipdelete(ip, mac, zone) {
+    const parameters = {
+      ip: ip,
+      mac: mac,
+      zone: zone,
+    };
     return await this.#client.delete(
       `/cluster/sdn/vnets/${encodeURIComponent(this.#vnet)}/ips`,
       parameters
@@ -6123,12 +7884,16 @@ class PVEVnetVnetsSdnClusterIps {
   /**
    * Create IP Mapping in a VNet
    * @param {string} ip The IP address to associate with the given MAC address
-   * @param {string} zone The SDN zone object identifier.
    * @param {string} [mac] Unicast MAC address.
+   * @param {string} [zone] DEPRECATED: value is ignored and parameter will be removed with PVE 10
    * @returns {Promise<Result>}
    */
-  async ipcreate(ip, zone, mac) {
-    const parameters = { ip: ip, zone: zone, mac: mac };
+  async ipcreate(ip, mac, zone) {
+    const parameters = {
+      ip: ip,
+      mac: mac,
+      zone: zone,
+    };
     return await this.#client.create(
       `/cluster/sdn/vnets/${encodeURIComponent(this.#vnet)}/ips`,
       parameters
@@ -6137,13 +7902,18 @@ class PVEVnetVnetsSdnClusterIps {
   /**
    * Update IP Mapping in a VNet
    * @param {string} ip The IP address to associate with the given MAC address
-   * @param {string} zone The SDN zone object identifier.
    * @param {string} [mac] Unicast MAC address.
    * @param {number} [vmid] The (unique) ID of the VM.
+   * @param {string} [zone] DEPRECATED: value is ignored and parameter will be removed with PVE 10
    * @returns {Promise<Result>}
    */
-  async ipupdate(ip, zone, mac, vmid) {
-    const parameters = { ip: ip, zone: zone, mac: mac, vmid: vmid };
+  async ipupdate(ip, mac, vmid, zone) {
+    const parameters = {
+      ip: ip,
+      mac: mac,
+      vmid: vmid,
+      zone: zone,
+    };
     return await this.#client.set(
       `/cluster/sdn/vnets/${encodeURIComponent(this.#vnet)}/ips`,
       parameters
@@ -6180,7 +7950,11 @@ class PVESdnClusterZones {
    * @returns {Promise<Result>}
    */
   async index(pending, running, type) {
-    const parameters = { pending: pending, running: running, type: type };
+    const parameters = {
+      pending: pending,
+      running: running,
+      type: type,
+    };
     return await this.#client.get(`/cluster/sdn/zones`, parameters);
   }
   /**
@@ -6192,6 +7966,8 @@ class PVESdnClusterZones {
    * @param {string} [bridge] The bridge for which VLANs should be managed.
    * @param {boolean} [bridge_disable_mac_learning] Disable auto mac learning.
    * @param {string} [controller] Controller for this zone.
+   * @param {number} [ct_zone] Conntrack zone of the dedicated VRF, assigned automatically.
+   * @param {boolean} [dedicated_vrf] Create a dedicated VRF for the zone.
    * @param {string} [dhcp] Type of the DHCP backend for this zone
    *   Enum: dnsmasq
    * @param {boolean} [disable_arp_nd_suppression] Suppress IPv4 ARP &amp;&amp; IPv6 Neighbour Discovery messages.
@@ -6209,6 +7985,7 @@ class PVESdnClusterZones {
    * @param {string} [nodes] List of cluster node names.
    * @param {string} [peers] Comma-separated list of peers, that are part of the VXLAN zone. Usually the IPs of the nodes.
    * @param {string} [reversedns] reverse dns api server
+   * @param {Array} [route] Static routes of a simple zone, installed in its dedicated VRF, which they require.
    * @param {string} [rt_import] List of Route Targets that should be imported into the VRF of the zone.
    * @param {Array} [secondary_controllers] Additional controllers.
    * @param {number} [tag] Service-VLAN Tag (outer VLAN)
@@ -6225,6 +8002,8 @@ class PVESdnClusterZones {
     bridge,
     bridge_disable_mac_learning,
     controller,
+    ct_zone,
+    dedicated_vrf,
     dhcp,
     disable_arp_nd_suppression,
     dns,
@@ -6241,6 +8020,7 @@ class PVESdnClusterZones {
     nodes,
     peers,
     reversedns,
+    route,
     rt_import,
     secondary_controllers,
     tag,
@@ -6255,6 +8035,8 @@ class PVESdnClusterZones {
       bridge: bridge,
       "bridge-disable-mac-learning": bridge_disable_mac_learning,
       controller: controller,
+      "ct-zone": ct_zone,
+      "dedicated-vrf": dedicated_vrf,
       dhcp: dhcp,
       "disable-arp-nd-suppression": disable_arp_nd_suppression,
       dns: dns,
@@ -6271,6 +8053,7 @@ class PVESdnClusterZones {
       nodes: nodes,
       peers: peers,
       reversedns: reversedns,
+      route: route,
       "rt-import": rt_import,
       "secondary-controllers": secondary_controllers,
       tag: tag,
@@ -6313,7 +8096,10 @@ class PVEItemZonesSdnClusterZone {
    * @returns {Promise<Result>}
    */
   async read(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(
       `/cluster/sdn/zones/${encodeURIComponent(this.#zone)}`,
       parameters
@@ -6325,6 +8111,8 @@ class PVEItemZonesSdnClusterZone {
    * @param {string} [bridge] The bridge for which VLANs should be managed.
    * @param {boolean} [bridge_disable_mac_learning] Disable auto mac learning.
    * @param {string} [controller] Controller for this zone.
+   * @param {number} [ct_zone] Conntrack zone of the dedicated VRF, assigned automatically.
+   * @param {boolean} [dedicated_vrf] Create a dedicated VRF for the zone.
    * @param {string} [delete_] A list of settings you want to delete.
    * @param {string} [dhcp] Type of the DHCP backend for this zone
    *   Enum: dnsmasq
@@ -6344,6 +8132,7 @@ class PVEItemZonesSdnClusterZone {
    * @param {string} [nodes] List of cluster node names.
    * @param {string} [peers] Comma-separated list of peers, that are part of the VXLAN zone. Usually the IPs of the nodes.
    * @param {string} [reversedns] reverse dns api server
+   * @param {Array} [route] Static routes of a simple zone, installed in its dedicated VRF, which they require.
    * @param {string} [rt_import] List of Route Targets that should be imported into the VRF of the zone.
    * @param {Array} [secondary_controllers] Additional controllers.
    * @param {number} [tag] Service-VLAN Tag (outer VLAN)
@@ -6358,6 +8147,8 @@ class PVEItemZonesSdnClusterZone {
     bridge,
     bridge_disable_mac_learning,
     controller,
+    ct_zone,
+    dedicated_vrf,
     delete_,
     dhcp,
     digest,
@@ -6376,6 +8167,7 @@ class PVEItemZonesSdnClusterZone {
     nodes,
     peers,
     reversedns,
+    route,
     rt_import,
     secondary_controllers,
     tag,
@@ -6388,6 +8180,8 @@ class PVEItemZonesSdnClusterZone {
       bridge: bridge,
       "bridge-disable-mac-learning": bridge_disable_mac_learning,
       controller: controller,
+      "ct-zone": ct_zone,
+      "dedicated-vrf": dedicated_vrf,
       delete: delete_,
       dhcp: dhcp,
       digest: digest,
@@ -6406,6 +8200,7 @@ class PVEItemZonesSdnClusterZone {
       nodes: nodes,
       peers: peers,
       reversedns: reversedns,
+      route: route,
       "rt-import": rt_import,
       "secondary-controllers": secondary_controllers,
       tag: tag,
@@ -6449,7 +8244,11 @@ class PVESdnClusterControllers {
    * @returns {Promise<Result>}
    */
   async index(pending, running, type) {
-    const parameters = { pending: pending, running: running, type: type };
+    const parameters = {
+      pending: pending,
+      running: running,
+      type: type,
+    };
     return await this.#client.get(`/cluster/sdn/controllers`, parameters);
   }
   /**
@@ -6554,7 +8353,10 @@ class PVEItemControllersSdnClusterController {
    * @returns {Promise<Result>}
    */
   async read(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(
       `/cluster/sdn/controllers/${encodeURIComponent(this.#controller)}`,
       parameters
@@ -6973,7 +8775,10 @@ class PVEFabricsSdnClusterFabric {
    * @returns {Promise<Result>}
    */
   async index(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(`/cluster/sdn/fabrics/fabric`, parameters);
   }
   /**
@@ -6991,6 +8796,7 @@ class PVEFabricsSdnClusterFabric {
    * @param {string} [lock_token] the token for unlocking the global SDN configuration
    * @param {number} [persistent_keepalive] A seconds interval, between 1 and 65535 inclusive, of how often to send an authenticated empty packet to the peer for the purpose of keeping a stateful firewall or NAT mapping valid persistently. For example, if the interface very rarely sends traffic, but it might at anytime receive traffic from another node, and it is behind NAT, the interface might benefit from having a persistent keepalive interval of 25 seconds. If unset or set to 0, it is turned off
    * @param {string} [route_filter] A prefix list that should be used for filtering routes that are to be installed into the kernel routing table
+   * @param {string} [zone] Simple zone whose VRF contains this fabric.
    * @returns {Promise<Result>}
    */
   async addFabric(
@@ -7005,7 +8811,8 @@ class PVEFabricsSdnClusterFabric {
     ip_prefix,
     lock_token,
     persistent_keepalive,
-    route_filter
+    route_filter,
+    zone
   ) {
     const parameters = {
       id: id,
@@ -7020,6 +8827,7 @@ class PVEFabricsSdnClusterFabric {
       "lock-token": lock_token,
       persistent_keepalive: persistent_keepalive,
       route_filter: route_filter,
+      zone: zone,
     };
     return await this.#client.create(`/cluster/sdn/fabrics/fabric`, parameters);
   }
@@ -7066,6 +8874,7 @@ class PVEItemFabricFabricsSdnClusterId {
    * @param {string} [lock_token] the token for unlocking the global SDN configuration
    * @param {number} [persistent_keepalive] A seconds interval, between 1 and 65535 inclusive, of how often to send an authenticated empty packet to the peer for the purpose of keeping a stateful firewall or NAT mapping valid persistently. For example, if the interface very rarely sends traffic, but it might at anytime receive traffic from another node, and it is behind NAT, the interface might benefit from having a persistent keepalive interval of 25 seconds. If unset or set to 0, it is turned off
    * @param {string} [route_filter] A prefix list that should be used for filtering routes that are to be installed into the kernel routing table
+   * @param {string} [zone] Simple zone whose VRF contains this fabric.
    * @returns {Promise<Result>}
    */
   async updateFabric(
@@ -7080,7 +8889,8 @@ class PVEItemFabricFabricsSdnClusterId {
     ip_prefix,
     lock_token,
     persistent_keepalive,
-    route_filter
+    route_filter,
+    zone
   ) {
     const parameters = {
       delete: delete_,
@@ -7095,6 +8905,7 @@ class PVEItemFabricFabricsSdnClusterId {
       "lock-token": lock_token,
       persistent_keepalive: persistent_keepalive,
       route_filter: route_filter,
+      zone: zone,
     };
     return await this.#client.set(
       `/cluster/sdn/fabrics/fabric/${encodeURIComponent(this.#id)}`,
@@ -7130,7 +8941,10 @@ class PVEFabricsSdnClusterNode {
    * @returns {Promise<Result>}
    */
   async listNodes(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(`/cluster/sdn/fabrics/node`, parameters);
   }
 }
@@ -7163,7 +8977,10 @@ class PVEItemNodeFabricsSdnClusterFabricId {
    * @returns {Promise<Result>}
    */
   async listNodesFabric(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(
       `/cluster/sdn/fabrics/node/${encodeURIComponent(this.#fabric_id)}`,
       parameters
@@ -7325,7 +9142,10 @@ class PVEFabricsSdnClusterAll {
    * @returns {Promise<Result>}
    */
   async listAll(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(`/cluster/sdn/fabrics/all`, parameters);
   }
 }
@@ -7358,7 +9178,11 @@ class PVESdnClusterPrefixLists {
    * @returns {Promise<Result>}
    */
   async listPrefixLists(pending, running, verbose) {
-    const parameters = { pending: pending, running: running, verbose: verbose };
+    const parameters = {
+      pending: pending,
+      running: running,
+      verbose: verbose,
+    };
     return await this.#client.get(`/cluster/sdn/prefix-lists`, parameters);
   }
   /**
@@ -7370,7 +9194,12 @@ class PVESdnClusterPrefixLists {
    * @returns {Promise<Result>}
    */
   async createPrefixListEntry(id, digest, entries, lock_token) {
-    const parameters = { id: id, digest: digest, entries: entries, "lock-token": lock_token };
+    const parameters = {
+      id: id,
+      digest: digest,
+      entries: entries,
+      "lock-token": lock_token,
+    };
     return await this.#client.create(`/cluster/sdn/prefix-lists`, parameters);
   }
 }
@@ -7621,7 +9450,10 @@ class PVERouteMapsSdnClusterEntries {
    * @returns {Promise<Result>}
    */
   async listRouteMapEntries(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(`/cluster/sdn/route-maps/entries`, parameters);
   }
   /**
@@ -7697,7 +9529,10 @@ class PVEItemEntriesRouteMapsSdnClusterRouteMapId {
    * @returns {Promise<Result>}
    */
   async listRouteMapEntriesForRouteMap(pending, running) {
-    const parameters = { pending: pending, running: running };
+    const parameters = {
+      pending: pending,
+      running: running,
+    };
     return await this.#client.get(
       `/cluster/sdn/route-maps/entries/${encodeURIComponent(this.#route_map_id)}`,
       parameters
@@ -7815,7 +9650,10 @@ class PVESdnClusterLock {
    * @returns {Promise<Result>}
    */
   async releaseLock(force, lock_token) {
-    const parameters = { force: force, "lock-token": lock_token };
+    const parameters = {
+      force: force,
+      "lock-token": lock_token,
+    };
     return await this.#client.delete(`/cluster/sdn/lock`, parameters);
   }
   /**
@@ -7847,7 +9685,10 @@ class PVESdnClusterRollback {
    * @returns {Promise<Result>}
    */
   async rollback(lock_token, release_lock) {
-    const parameters = { "lock-token": lock_token, "release-lock": release_lock };
+    const parameters = {
+      "lock-token": lock_token,
+      "release-lock": release_lock,
+    };
     return await this.#client.create(`/cluster/sdn/rollback`, parameters);
   }
 }
@@ -7960,7 +9801,7 @@ class PVEClusterOptions {
   /**
    * Set datacenter options.
    * @param {string} [bwlimit] Set I/O bandwidth limit for various operations (in KiB/s).
-   * @param {string} [consent_text] Consent text that is displayed before logging in.
+   * @param {string} [consent_text] Consent text that is displayed before logging in. Needs to be base64 encoded.
    * @param {string} [console] Select the default Console viewer. You can either use the builtin java applet (VNC; deprecated and maps to html5), an external virt-viewer comtatible application (SPICE), an HTML5 based vnc viewer (noVNC), or an HTML5 based console client (xtermjs). If the selected viewer is not available (e.g. SPICE not activated for the VM), the fallback is noVNC.
    *   Enum: applet,vv,html5,xtermjs
    * @param {string} [crs] Cluster resource scheduling settings.
@@ -7985,6 +9826,7 @@ class PVEClusterOptions {
    * @param {string} [registered_tags] A list of tags that require a `Sys.Modify` on '/' to set and delete. Tags set here that are also in 'user-tag-access' also require `Sys.Modify`.
    * @param {string} [replication] For cluster wide replication settings.
    * @param {string} [tag_style] Tag style options.
+   * @param {string} [token_policy] Cluster-wide policy for creating and updating API tokens, for example to enforce an expiration date or privilege separation.
    * @param {string} [u2f] u2f
    * @param {string} [user_tag_access] Privilege options for user-settable tags
    * @param {string} [webauthn] webauthn configuration
@@ -8013,6 +9855,7 @@ class PVEClusterOptions {
     registered_tags,
     replication,
     tag_style,
+    token_policy,
     u2f,
     user_tag_access,
     webauthn
@@ -8040,6 +9883,7 @@ class PVEClusterOptions {
       "registered-tags": registered_tags,
       replication: replication,
       "tag-style": tag_style,
+      "token-policy": token_policy,
       u2f: u2f,
       "user-tag-access": user_tag_access,
       webauthn: webauthn,
@@ -8231,6 +10075,16 @@ class PVEItemNodesNode {
       ? (this.#hardware = new PVENodeNodesHardware(this.#client, this.#node))
       : this.#hardware;
   }
+  #san;
+  /**
+   * Get NodeNodesSan
+   * @returns {PVENodeNodesSan}
+   */
+  get san() {
+    return this.#san == null
+      ? (this.#san = new PVENodeNodesSan(this.#client, this.#node))
+      : this.#san;
+  }
   #capabilities;
   /**
    * Get NodeNodesCapabilities
@@ -8320,6 +10174,16 @@ class PVEItemNodesNode {
     return this.#sdn == null
       ? (this.#sdn = new PVENodeNodesSdn(this.#client, this.#node))
       : this.#sdn;
+  }
+  #accessLog;
+  /**
+   * Get NodeNodesAccessLog
+   * @returns {PVENodeNodesAccessLog}
+   */
+  get accessLog() {
+    return this.#accessLog == null
+      ? (this.#accessLog = new PVENodeNodesAccessLog(this.#client, this.#node))
+      : this.#accessLog;
   }
   #version;
   /**
@@ -8561,6 +10425,16 @@ class PVEItemNodesNode {
       ? (this.#hosts = new PVENodeNodesHosts(this.#client, this.#node))
       : this.#hosts;
   }
+  #maintenance;
+  /**
+   * Get NodeNodesMaintenance
+   * @returns {PVENodeNodesMaintenance}
+   */
+  get maintenance() {
+    return this.#maintenance == null
+      ? (this.#maintenance = new PVENodeNodesMaintenance(this.#client, this.#node))
+      : this.#maintenance;
+  }
 
   /**
    * Node index.
@@ -8607,6 +10481,7 @@ class PVENodeNodesQemu {
    * @param {boolean} [acpi] Enable/disable ACPI.
    * @param {string} [affinity] List of host cores used to execute guest processes, for example: 0,5,8-11
    * @param {string} [agent] Enable/disable communication with the QEMU Guest Agent and its properties.
+   * @param {boolean} [allow_identity_mismatch] Allow overwriting an existing guest with a backup of another guest, as detected by a different 'uid' in 'meta'. The guest then keeps its own uid. Not needed to restore a backup again over a guest that an unfinished restore of that backup left behind.
    * @param {boolean} [allow_ksm] Allow memory pages of this guest to be merged via KSM (Kernel Samepage Merging).
    * @param {string} [amd_sev] Secure Encrypted Virtualization (SEV) features by AMD CPUs
    * @param {string} [arch] Virtual processor architecture. Defaults to the host architecture.
@@ -8654,7 +10529,7 @@ class PVENodeNodesQemu {
    * @param {boolean} [live_restore] Start the VM immediately while importing or restoring in the background.
    * @param {boolean} [localtime] Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
    * @param {string} [lock] Lock/unlock the VM.
-   *   Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+   *   Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
    * @param {string} [machine] Specify the QEMU machine.
    * @param {string} [memory] Memory properties.
    * @param {number} [migrate_downtime] Set maximum tolerated downtime (in seconds) for migrations. Should the migration not be able to converge in the very end, because too much newly dirtied RAM needs to be transferred, the limit will be increased automatically step-by-step until migration can converge. Will be capped to 2000 seconds (maximum in QEMU).
@@ -8693,7 +10568,7 @@ class PVENodeNodesQemu {
    * @param {boolean} [tdf] Enable/disable time drift fix.
    * @param {boolean} [template] Enable/disable Template.
    * @param {string} [tpmstate0] Configure a Disk for storing TPM state. The format is fixed to 'raw'. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume. Note that SIZE_IN_GiB is ignored here and 4 MiB will be used instead. Use STORAGE_ID:0 and the 'import-from' parameter to import from an existing volume.
-   * @param {boolean} [unique] Assign a unique random ethernet address.
+   * @param {boolean} [unique] Assign a unique random ethernet address and do not adopt the guest uid of the backup.
    * @param {Object<number, string>} [unusedN] Reference to unused volumes. This is used internally, and should not be modified manually.
    * @param {Object<number, string>} [usbN] Configure an USB device (n is 0 to 4, for machine version &gt;= 7.1 and ostype l26 or windows &gt; 7, n can be up to 14).
    * @param {number} [vcpus] Number of hotplugged vcpus.
@@ -8710,6 +10585,7 @@ class PVENodeNodesQemu {
     acpi,
     affinity,
     agent,
+    allow_identity_mismatch,
     allow_ksm,
     amd_sev,
     arch,
@@ -8804,6 +10680,7 @@ class PVENodeNodesQemu {
       acpi: acpi,
       affinity: affinity,
       agent: agent,
+      "allow-identity-mismatch": allow_identity_mismatch,
       "allow-ksm": allow_ksm,
       "amd-sev": amd_sev,
       arch: arch,
@@ -9557,7 +11434,11 @@ class PVEFirewallVmidQemuNodeNodesAliases {
    * @returns {Promise<Result>}
    */
   async createAlias(cidr, name, comment) {
-    const parameters = { cidr: cidr, name: name, comment: comment };
+    const parameters = {
+      cidr: cidr,
+      name: name,
+      comment: comment,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/firewall/aliases`,
       parameters
@@ -9604,14 +11485,19 @@ class PVEItemAliasesFirewallVmidQemuNodeNodesName {
   }
   /**
    * Update IP or Network alias.
-   * @param {string} cidr Network/IP specification in CIDR format.
+   * @param {string} [cidr] Network/IP specification in CIDR format.
    * @param {string} [comment]
    * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
    * @param {string} [rename] Rename an existing alias.
    * @returns {Promise<Result>}
    */
   async updateAlias(cidr, comment, digest, rename) {
-    const parameters = { cidr: cidr, comment: comment, digest: digest, rename: rename };
+    const parameters = {
+      cidr: cidr,
+      comment: comment,
+      digest: digest,
+      rename: rename,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/firewall/aliases/${encodeURIComponent(this.#name)}`,
       parameters
@@ -9666,7 +11552,12 @@ class PVEFirewallVmidQemuNodeNodesIpset {
    * @returns {Promise<Result>}
    */
   async createIpset(name, comment, digest, rename) {
-    const parameters = { name: name, comment: comment, digest: digest, rename: rename };
+    const parameters = {
+      name: name,
+      comment: comment,
+      digest: digest,
+      rename: rename,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/firewall/ipset`,
       parameters
@@ -9734,7 +11625,11 @@ class PVEItemIpsetFirewallVmidQemuNodeNodesName {
    * @returns {Promise<Result>}
    */
   async createIp(cidr, comment, nomatch) {
-    const parameters = { cidr: cidr, comment: comment, nomatch: nomatch };
+    const parameters = {
+      cidr: cidr,
+      comment: comment,
+      nomatch: nomatch,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/firewall/ipset/${encodeURIComponent(this.#name)}`,
       parameters
@@ -9789,7 +11684,11 @@ class PVEItemNameIpsetFirewallVmidQemuNodeNodesCidr {
    * @returns {Promise<Result>}
    */
   async updateIp(comment, digest, nomatch) {
-    const parameters = { comment: comment, digest: digest, nomatch: nomatch };
+    const parameters = {
+      comment: comment,
+      digest: digest,
+      nomatch: nomatch,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/firewall/ipset/${encodeURIComponent(this.#name)}/${encodeURIComponent(this.#cidr)}`,
       parameters
@@ -9900,7 +11799,12 @@ class PVEFirewallVmidQemuNodeNodesLog {
    * @returns {Promise<Result>}
    */
   async log(limit, since, start, until) {
-    const parameters = { limit: limit, since: since, start: start, until: until };
+    const parameters = {
+      limit: limit,
+      since: since,
+      start: start,
+      until: until,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/firewall/log`,
       parameters
@@ -10005,6 +11909,48 @@ class PVEVmidQemuNodeNodesAgent {
       ? (this.#fstrim = new PVEAgentVmidQemuNodeNodesFstrim(this.#client, this.#node, this.#vmid))
       : this.#fstrim;
   }
+  #getCpustats;
+  /**
+   * Get AgentVmidQemuNodeNodesGetCpustats
+   * @returns {PVEAgentVmidQemuNodeNodesGetCpustats}
+   */
+  get getCpustats() {
+    return this.#getCpustats == null
+      ? (this.#getCpustats = new PVEAgentVmidQemuNodeNodesGetCpustats(
+          this.#client,
+          this.#node,
+          this.#vmid
+        ))
+      : this.#getCpustats;
+  }
+  #getDisks;
+  /**
+   * Get AgentVmidQemuNodeNodesGetDisks
+   * @returns {PVEAgentVmidQemuNodeNodesGetDisks}
+   */
+  get getDisks() {
+    return this.#getDisks == null
+      ? (this.#getDisks = new PVEAgentVmidQemuNodeNodesGetDisks(
+          this.#client,
+          this.#node,
+          this.#vmid
+        ))
+      : this.#getDisks;
+  }
+  #getDiskstats;
+  /**
+   * Get AgentVmidQemuNodeNodesGetDiskstats
+   * @returns {PVEAgentVmidQemuNodeNodesGetDiskstats}
+   */
+  get getDiskstats() {
+    return this.#getDiskstats == null
+      ? (this.#getDiskstats = new PVEAgentVmidQemuNodeNodesGetDiskstats(
+          this.#client,
+          this.#node,
+          this.#vmid
+        ))
+      : this.#getDiskstats;
+  }
   #getFsinfo;
   /**
    * Get AgentVmidQemuNodeNodesGetFsinfo
@@ -10032,6 +11978,16 @@ class PVEVmidQemuNodeNodesAgent {
           this.#vmid
         ))
       : this.#getHostName;
+  }
+  #getLoad;
+  /**
+   * Get AgentVmidQemuNodeNodesGetLoad
+   * @returns {PVEAgentVmidQemuNodeNodesGetLoad}
+   */
+  get getLoad() {
+    return this.#getLoad == null
+      ? (this.#getLoad = new PVEAgentVmidQemuNodeNodesGetLoad(this.#client, this.#node, this.#vmid))
+      : this.#getLoad;
   }
   #getMemoryBlockInfo;
   /**
@@ -10296,7 +12252,7 @@ class PVEVmidQemuNodeNodesAgent {
   /**
    * Execute QEMU Guest Agent commands.
    * @param {string} command The QGA command.
-   *   Enum: fsfreeze-freeze,fsfreeze-status,fsfreeze-thaw,fstrim,get-fsinfo,get-host-name,get-memory-block-info,get-memory-blocks,get-osinfo,get-time,get-timezone,get-users,get-vcpus,info,network-get-interfaces,ping,shutdown,suspend-disk,suspend-hybrid,suspend-ram
+   *   Enum: fsfreeze-freeze,fsfreeze-status,fsfreeze-thaw,fstrim,get-cpustats,get-disks,get-diskstats,get-fsinfo,get-host-name,get-load,get-memory-block-info,get-memory-blocks,get-osinfo,get-time,get-timezone,get-users,get-vcpus,info,network-get-interfaces,ping,shutdown,suspend-disk,suspend-hybrid,suspend-ram
    * @returns {Promise<Result>}
    */
   async agent(command) {
@@ -10412,6 +12368,84 @@ class PVEAgentVmidQemuNodeNodesFstrim {
 }
 
 /**
+ * Class PVEAgentVmidQemuNodeNodesGetCpustats
+ */
+class PVEAgentVmidQemuNodeNodesGetCpustats {
+  #node;
+  #vmid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node, vmid) {
+    this.#client = client;
+    this.#node = node;
+    this.#vmid = vmid;
+  }
+
+  /**
+   * Execute get-cpustats.
+   * @returns {Promise<Result>}
+   */
+  async getCpustats() {
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/get-cpustats`
+    );
+  }
+}
+
+/**
+ * Class PVEAgentVmidQemuNodeNodesGetDisks
+ */
+class PVEAgentVmidQemuNodeNodesGetDisks {
+  #node;
+  #vmid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node, vmid) {
+    this.#client = client;
+    this.#node = node;
+    this.#vmid = vmid;
+  }
+
+  /**
+   * Execute get-disks.
+   * @returns {Promise<Result>}
+   */
+  async getDisks() {
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/get-disks`
+    );
+  }
+}
+
+/**
+ * Class PVEAgentVmidQemuNodeNodesGetDiskstats
+ */
+class PVEAgentVmidQemuNodeNodesGetDiskstats {
+  #node;
+  #vmid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node, vmid) {
+    this.#client = client;
+    this.#node = node;
+    this.#vmid = vmid;
+  }
+
+  /**
+   * Execute get-diskstats.
+   * @returns {Promise<Result>}
+   */
+  async getDiskstats() {
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/get-diskstats`
+    );
+  }
+}
+
+/**
  * Class PVEAgentVmidQemuNodeNodesGetFsinfo
  */
 class PVEAgentVmidQemuNodeNodesGetFsinfo {
@@ -10459,6 +12493,32 @@ class PVEAgentVmidQemuNodeNodesGetHostName {
   async getHostName() {
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/get-host-name`
+    );
+  }
+}
+
+/**
+ * Class PVEAgentVmidQemuNodeNodesGetLoad
+ */
+class PVEAgentVmidQemuNodeNodesGetLoad {
+  #node;
+  #vmid;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node, vmid) {
+    this.#client = client;
+    this.#node = node;
+    this.#vmid = vmid;
+  }
+
+  /**
+   * Execute get-load.
+   * @returns {Promise<Result>}
+   */
+  async getLoad() {
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/get-load`
     );
   }
 }
@@ -10850,7 +12910,11 @@ class PVEAgentVmidQemuNodeNodesSetUserPassword {
    * @returns {Promise<Result>}
    */
   async setUserPassword(password, username, crypted) {
-    const parameters = { password: password, username: username, crypted: crypted };
+    const parameters = {
+      password: password,
+      username: username,
+      crypted: crypted,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/set-user-password`,
       parameters
@@ -10880,7 +12944,10 @@ class PVEAgentVmidQemuNodeNodesExec {
    * @returns {Promise<Result>}
    */
   async exec(command, input_data) {
-    const parameters = { command: command, "input-data": input_data };
+    const parameters = {
+      command: command,
+      "input-data": input_data,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/exec`,
       parameters
@@ -10941,7 +13008,12 @@ class PVEAgentVmidQemuNodeNodesFileRead {
    * @returns {Promise<Result>}
    */
   async fileRead(file, count, decode, offset) {
-    const parameters = { file: file, count: count, decode: decode, offset: offset };
+    const parameters = {
+      file: file,
+      count: count,
+      decode: decode,
+      offset: offset,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/file-read`,
       parameters
@@ -10972,7 +13044,11 @@ class PVEAgentVmidQemuNodeNodesFileWrite {
    * @returns {Promise<Result>}
    */
   async fileWrite(content, file, encode) {
-    const parameters = { content: content, file: file, encode: encode };
+    const parameters = {
+      content: content,
+      file: file,
+      encode: encode,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/agent/file-write`,
       parameters
@@ -11005,7 +13081,11 @@ class PVEVmidQemuNodeNodesRrd {
    * @returns {Promise<Result>}
    */
   async rrd(ds, timeframe, cf) {
-    const parameters = { ds: ds, timeframe: timeframe, cf: cf };
+    const parameters = {
+      ds: ds,
+      timeframe: timeframe,
+      cf: cf,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/rrd`,
       parameters
@@ -11037,7 +13117,10 @@ class PVEVmidQemuNodeNodesRrddata {
    * @returns {Promise<Result>}
    */
   async rrddata(timeframe, cf) {
-    const parameters = { timeframe: timeframe, cf: cf };
+    const parameters = {
+      timeframe: timeframe,
+      cf: cf,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/rrddata`,
       parameters
@@ -11067,7 +13150,10 @@ class PVEVmidQemuNodeNodesConfig {
    * @returns {Promise<Result>}
    */
   async vmConfig(current, snapshot) {
-    const parameters = { current: current, snapshot: snapshot };
+    const parameters = {
+      current: current,
+      snapshot: snapshot,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/config`,
       parameters
@@ -11124,7 +13210,7 @@ class PVEVmidQemuNodeNodesConfig {
    * @param {boolean} [kvm] Enable/disable KVM hardware virtualization.
    * @param {boolean} [localtime] Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
    * @param {string} [lock] Lock/unlock the VM.
-   *   Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+   *   Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
    * @param {string} [machine] Specify the QEMU machine.
    * @param {string} [memory] Memory properties.
    * @param {number} [migrate_downtime] Set maximum tolerated downtime (in seconds) for migrations. Should the migration not be able to converge in the very end, because too much newly dirtied RAM needs to be transferred, the limit will be increased automatically step-by-step until migration can converge. Will be capped to 2000 seconds (maximum in QEMU).
@@ -11407,7 +13493,7 @@ class PVEVmidQemuNodeNodesConfig {
    * @param {boolean} [kvm] Enable/disable KVM hardware virtualization.
    * @param {boolean} [localtime] Set the real time clock (RTC) to local time. This is enabled by default if the `ostype` indicates a Microsoft Windows OS.
    * @param {string} [lock] Lock/unlock the VM.
-   *   Enum: backup,clone,create,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
+   *   Enum: backup,clone,create,import,migrate,rollback,snapshot,snapshot-delete,suspending,suspended
    * @param {string} [machine] Specify the QEMU machine.
    * @param {string} [memory] Memory properties.
    * @param {number} [migrate_downtime] Set maximum tolerated downtime (in seconds) for migrations. Should the migration not be able to converge in the very end, because too much newly dirtied RAM needs to be transferred, the limit will be increased automatically step-by-step until migration can converge. Will be capped to 2000 seconds (maximum in QEMU).
@@ -11762,7 +13848,10 @@ class PVEVmidQemuNodeNodesUnlink {
    * @returns {Promise<Result>}
    */
   async unlink(idlist, force) {
-    const parameters = { idlist: idlist, force: force };
+    const parameters = {
+      idlist: idlist,
+      force: force,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/unlink`,
       parameters
@@ -11792,7 +13881,10 @@ class PVEVmidQemuNodeNodesVncproxy {
    * @returns {Promise<Result>}
    */
   async vncproxy(generate_password, websocket) {
-    const parameters = { "generate-password": generate_password, websocket: websocket };
+    const parameters = {
+      "generate-password": generate_password,
+      websocket: websocket,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/vncproxy`,
       parameters
@@ -11852,7 +13944,10 @@ class PVEVmidQemuNodeNodesVncwebsocket {
    * @returns {Promise<Result>}
    */
   async vncwebsocket(port, vncticket) {
-    const parameters = { port: port, vncticket: vncticket };
+    const parameters = {
+      port: port,
+      vncticket: vncticket,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/vncwebsocket`,
       parameters
@@ -12059,6 +14154,7 @@ class PVEStatusVmidQemuNodeNodesStart {
    * @param {string} [nets_host_mtu] Used for migration compat. List of VirtIO network devices and their effective host_mtu setting according to the QEMU object model on the source side of the migration. A value of 0 means that the host_mtu parameter is to be avoided for the corresponding device.
    * @param {boolean} [skiplock] Ignore locks - only root is allowed to use this option.
    * @param {string} [stateuri] Some command save/restore state from this location.
+   * @param {boolean} [sync_time_on_resume] Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this start only. Controls whether the guest's clock is synchronized when starting a hibernated VM. No effect on a regular start.
    * @param {string} [targetstorage] Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
    * @param {number} [timeout] Wait maximal timeout seconds.
    * @param {boolean} [with_conntrack_state] Whether to migrate conntrack entries for running VMs.
@@ -12073,6 +14169,7 @@ class PVEStatusVmidQemuNodeNodesStart {
     nets_host_mtu,
     skiplock,
     stateuri,
+    sync_time_on_resume,
     targetstorage,
     timeout,
     with_conntrack_state
@@ -12086,6 +14183,7 @@ class PVEStatusVmidQemuNodeNodesStart {
       "nets-host-mtu": nets_host_mtu,
       skiplock: skiplock,
       stateuri: stateuri,
+      "sync-time-on-resume": sync_time_on_resume,
       targetstorage: targetstorage,
       timeout: timeout,
       "with-conntrack-state": with_conntrack_state,
@@ -12254,7 +14352,11 @@ class PVEStatusVmidQemuNodeNodesSuspend {
    * @returns {Promise<Result>}
    */
   async vmSuspend(skiplock, statestorage, todisk) {
-    const parameters = { skiplock: skiplock, statestorage: statestorage, todisk: todisk };
+    const parameters = {
+      skiplock: skiplock,
+      statestorage: statestorage,
+      todisk: todisk,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/status/suspend`,
       parameters
@@ -12281,10 +14383,15 @@ class PVEStatusVmidQemuNodeNodesResume {
    * Resume virtual machine.
    * @param {boolean} [nocheck] Do not check whether the VM is running, used internally during migration. Only root may use this option.
    * @param {boolean} [skiplock] Ignore locks - only root is allowed to use this option.
+   * @param {boolean} [sync_time_on_resume] Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this resume only. Controls whether the guest's clock is synchronized after resuming the VM.
    * @returns {Promise<Result>}
    */
-  async vmResume(nocheck, skiplock) {
-    const parameters = { nocheck: nocheck, skiplock: skiplock };
+  async vmResume(nocheck, skiplock, sync_time_on_resume) {
+    const parameters = {
+      nocheck: nocheck,
+      skiplock: skiplock,
+      "sync-time-on-resume": sync_time_on_resume,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/status/resume`,
       parameters
@@ -12314,7 +14421,10 @@ class PVEVmidQemuNodeNodesSendkey {
    * @returns {Promise<Result>}
    */
   async vmSendkey(key, skiplock) {
-    const parameters = { key: key, skiplock: skiplock };
+    const parameters = {
+      key: key,
+      skiplock: skiplock,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/sendkey`,
       parameters
@@ -12345,7 +14455,10 @@ class PVEVmidQemuNodeNodesFeature {
    * @returns {Promise<Result>}
    */
   async vmFeature(feature, snapname) {
-    const parameters = { feature: feature, snapname: snapname };
+    const parameters = {
+      feature: feature,
+      snapname: snapname,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/feature`,
       parameters
@@ -12499,6 +14612,7 @@ class PVEVmidQemuNodeNodesMigrate {
    * @param {string} [migration_type] Migration traffic is encrypted using an SSH tunnel by default. On secure, completely private networks this can be disabled to increase performance.
    *   Enum: secure,insecure
    * @param {boolean} [online] Use online/live migration if VM is running. Ignored if VM is stopped.
+   * @param {boolean} [skip_config_check] For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped configuration options if the target is too old to parse them.
    * @param {string} [targetstorage] Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
    * @param {boolean} [with_conntrack_state] Whether to migrate conntrack entries for running VMs.
    * @param {boolean} [with_local_disks] Enable live storage migration for local disk
@@ -12511,6 +14625,7 @@ class PVEVmidQemuNodeNodesMigrate {
     migration_network,
     migration_type,
     online,
+    skip_config_check,
     targetstorage,
     with_conntrack_state,
     with_local_disks
@@ -12522,6 +14637,7 @@ class PVEVmidQemuNodeNodesMigrate {
       migration_network: migration_network,
       migration_type: migration_type,
       online: online,
+      "skip-config-check": skip_config_check,
       targetstorage: targetstorage,
       "with-conntrack-state": with_conntrack_state,
       "with-local-disks": with_local_disks,
@@ -12553,6 +14669,7 @@ class PVEVmidQemuNodeNodesRemoteMigrate {
    * @param {string} target_bridge Mapping from source to target bridges. Providing only a single bridge ID maps all source bridges to that bridge. Providing the special value '1' will map each source bridge to itself.
    * @param {string} target_endpoint Remote target endpoint
    * @param {string} target_storage Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
+   * @param {boolean} [allow_new_uid] Allow the migration if another guest in the target cluster already has the uid of this guest. The migrated guest then gets a new uid.
    * @param {number} [bwlimit] Override I/O bandwidth limit (in KiB/s).
    * @param {boolean} [delete_] Delete the original VM and related data after successful migration. By default the original VM is kept on the source cluster in a stopped state.
    * @param {boolean} [online] Use online/live migration if VM is running. Ignored if VM is stopped.
@@ -12563,6 +14680,7 @@ class PVEVmidQemuNodeNodesRemoteMigrate {
     target_bridge,
     target_endpoint,
     target_storage,
+    allow_new_uid,
     bwlimit,
     delete_,
     online,
@@ -12572,6 +14690,7 @@ class PVEVmidQemuNodeNodesRemoteMigrate {
       "target-bridge": target_bridge,
       "target-endpoint": target_endpoint,
       "target-storage": target_storage,
+      "allow-new-uid": allow_new_uid,
       bwlimit: bwlimit,
       delete: delete_,
       online: online,
@@ -12638,7 +14757,12 @@ class PVEVmidQemuNodeNodesResize {
    * @returns {Promise<Result>}
    */
   async resizeVm(disk, size, digest, skiplock) {
-    const parameters = { disk: disk, size: size, digest: digest, skiplock: skiplock };
+    const parameters = {
+      disk: disk,
+      size: size,
+      digest: digest,
+      skiplock: skiplock,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/resize`,
       parameters
@@ -12692,7 +14816,11 @@ class PVEVmidQemuNodeNodesSnapshot {
    * @returns {Promise<Result>}
    */
   async snapshot(snapname, description, vmstate) {
-    const parameters = { snapname: snapname, description: description, vmstate: vmstate };
+    const parameters = {
+      snapname: snapname,
+      description: description,
+      vmstate: vmstate,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/snapshot`,
       parameters
@@ -12829,10 +14957,14 @@ class PVESnapnameSnapshotVmidQemuNodeNodesRollback {
   /**
    * Rollback VM state to specified snapshot.
    * @param {boolean} [start] Whether the VM should get started after rolling back successfully. (Note: VMs will be automatically started if the snapshot includes RAM.)
+   * @param {boolean} [sync_time_on_resume] Override the 'sync-time-on-resume' setting from the VM's guest agent (QGA) config for this rollback only. Controls whether the guest's clock is synchronized after the RAM state is restored.
    * @returns {Promise<Result>}
    */
-  async rollback(start) {
-    const parameters = { start: start };
+  async rollback(start, sync_time_on_resume) {
+    const parameters = {
+      start: start,
+      "sync-time-on-resume": sync_time_on_resume,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/snapshot/${encodeURIComponent(this.#snapname)}/rollback`,
       parameters
@@ -12892,7 +15024,10 @@ class PVEVmidQemuNodeNodesMtunnel {
    * @returns {Promise<Result>}
    */
   async mtunnel(bridges, storages) {
-    const parameters = { bridges: bridges, storages: storages };
+    const parameters = {
+      bridges: bridges,
+      storages: storages,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/mtunnel`,
       parameters
@@ -12922,7 +15057,10 @@ class PVEVmidQemuNodeNodesMtunnelwebsocket {
    * @returns {Promise<Result>}
    */
   async mtunnelwebsocket(socket, ticket) {
-    const parameters = { socket: socket, ticket: ticket };
+    const parameters = {
+      socket: socket,
+      ticket: ticket,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/qemu/${encodeURIComponent(this.#vmid)}/mtunnelwebsocket`,
       parameters
@@ -12993,6 +15131,7 @@ class PVENodeNodesLxc {
    * Create or restore a container.
    * @param {string} ostemplate The OS template or backup file.
    * @param {number} vmid The (unique) ID of the VM.
+   * @param {boolean} [allow_identity_mismatch] Allow overwriting an existing guest with a backup of another guest, as detected by a different 'uid' in 'meta'. The guest then keeps its own uid. Not needed to restore a backup again over a guest that an unfinished restore of that backup left behind. A restore from standard input over a container that has a uid always needs this option, as the backup cannot be checked beforehand.
    * @param {string} [arch] OS architecture type.
    *   Enum: amd64,i386,arm64,armhf,riscv32,riscv64
    * @param {number} [bwlimit] Override I/O bandwidth limit (in KiB/s).
@@ -13017,7 +15156,7 @@ class PVENodeNodesLxc {
    *   Enum: backup,create,destroyed,disk,fstrim,migrate,mounted,rollback,snapshot,snapshot-delete
    * @param {number} [memory] Amount of RAM for the container in MB.
    * @param {Object<number, string>} [mpN] Use volume as container mount point. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume.
-   * @param {string} [nameserver] Sets DNS server IP address for a container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
+   * @param {string} [nameserver] Comma-separated list of IP addresses. Sets the addresses of the DNS servers of the container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
    * @param {Object<number, string>} [netN] Specifies network interfaces for the container.
    * @param {boolean} [onboot] Specifies whether a container will be started during system bootup.
    * @param {string} [ostype] OS type. This is used to setup configuration inside the container, and corresponds to lxc setup scripts in /usr/share/lxc/config/&lt;ostype&gt;.common.conf. Value 'unmanaged' can be used to skip and OS specific setup.
@@ -13037,7 +15176,7 @@ class PVENodeNodesLxc {
    * @param {boolean} [template] Enable/disable Template.
    * @param {string} [timezone] Time zone to use in the container. If option isn't set, then nothing will be done. Can be set to 'host' to match the host time zone, or an arbitrary time zone option from /usr/share/zoneinfo/zone.tab
    * @param {number} [tty] Specify the number of tty available to the container
-   * @param {boolean} [unique] Assign a unique random ethernet address.
+   * @param {boolean} [unique] Assign a unique random ethernet address and do not adopt the guest uid of the backup.
    * @param {boolean} [unprivileged] Makes the container run as unprivileged user. For creation, the default is 1. For restore, the default is the value from the backup. (Should not be modified manually.)
    * @param {Object<number, string>} [unusedN] Reference to unused volumes. This is used internally, and should not be modified manually.
    * @returns {Promise<Result>}
@@ -13045,6 +15184,7 @@ class PVENodeNodesLxc {
   async createVm(
     ostemplate,
     vmid,
+    allow_identity_mismatch,
     arch,
     bwlimit,
     cmode,
@@ -13092,6 +15232,7 @@ class PVENodeNodesLxc {
     const parameters = {
       ostemplate: ostemplate,
       vmid: vmid,
+      "allow-identity-mismatch": allow_identity_mismatch,
       arch: arch,
       bwlimit: bwlimit,
       cmode: cmode,
@@ -13427,7 +15568,10 @@ class PVEVmidLxcNodeNodesConfig {
    * @returns {Promise<Result>}
    */
   async vmConfig(current, snapshot) {
-    const parameters = { current: current, snapshot: snapshot };
+    const parameters = {
+      current: current,
+      snapshot: snapshot,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/config`,
       parameters
@@ -13457,7 +15601,7 @@ class PVEVmidLxcNodeNodesConfig {
    *   Enum: backup,create,destroyed,disk,fstrim,migrate,mounted,rollback,snapshot,snapshot-delete
    * @param {number} [memory] Amount of RAM for the container in MB.
    * @param {Object<number, string>} [mpN] Use volume as container mount point. Use the special syntax STORAGE_ID:SIZE_IN_GiB to allocate a new volume.
-   * @param {string} [nameserver] Sets DNS server IP address for a container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
+   * @param {string} [nameserver] Comma-separated list of IP addresses. Sets the addresses of the DNS servers of the container. Create will automatically use the setting from the host if you neither set searchdomain nor nameserver.
    * @param {Object<number, string>} [netN] Specifies network interfaces for the container.
    * @param {boolean} [onboot] Specifies whether a container will be started during system bootup.
    * @param {string} [ostype] OS type. This is used to setup configuration inside the container, and corresponds to lxc setup scripts in /usr/share/lxc/config/&lt;ostype&gt;.common.conf. Value 'unmanaged' can be used to skip and OS specific setup.
@@ -13705,7 +15849,10 @@ class PVEStatusVmidLxcNodeNodesStart {
    * @returns {Promise<Result>}
    */
   async vmStart(debug, skiplock) {
-    const parameters = { debug: debug, skiplock: skiplock };
+    const parameters = {
+      debug: debug,
+      skiplock: skiplock,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/status/start`,
       parameters
@@ -13735,7 +15882,10 @@ class PVEStatusVmidLxcNodeNodesStop {
    * @returns {Promise<Result>}
    */
   async vmStop(overrule_shutdown, skiplock) {
-    const parameters = { "overrule-shutdown": overrule_shutdown, skiplock: skiplock };
+    const parameters = {
+      "overrule-shutdown": overrule_shutdown,
+      skiplock: skiplock,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/status/stop`,
       parameters
@@ -13765,7 +15915,10 @@ class PVEStatusVmidLxcNodeNodesShutdown {
    * @returns {Promise<Result>}
    */
   async vmShutdown(forceStop, timeout) {
-    const parameters = { forceStop: forceStop, timeout: timeout };
+    const parameters = {
+      forceStop: forceStop,
+      timeout: timeout,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/status/shutdown`,
       parameters
@@ -13899,7 +16052,10 @@ class PVEVmidLxcNodeNodesSnapshot {
    * @returns {Promise<Result>}
    */
   async snapshot(snapname, description) {
-    const parameters = { snapname: snapname, description: description };
+    const parameters = {
+      snapname: snapname,
+      description: description,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/snapshot`,
       parameters
@@ -14384,7 +16540,11 @@ class PVEFirewallVmidLxcNodeNodesAliases {
    * @returns {Promise<Result>}
    */
   async createAlias(cidr, name, comment) {
-    const parameters = { cidr: cidr, name: name, comment: comment };
+    const parameters = {
+      cidr: cidr,
+      name: name,
+      comment: comment,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/firewall/aliases`,
       parameters
@@ -14431,14 +16591,19 @@ class PVEItemAliasesFirewallVmidLxcNodeNodesName {
   }
   /**
    * Update IP or Network alias.
-   * @param {string} cidr Network/IP specification in CIDR format.
+   * @param {string} [cidr] Network/IP specification in CIDR format.
    * @param {string} [comment]
    * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
    * @param {string} [rename] Rename an existing alias.
    * @returns {Promise<Result>}
    */
   async updateAlias(cidr, comment, digest, rename) {
-    const parameters = { cidr: cidr, comment: comment, digest: digest, rename: rename };
+    const parameters = {
+      cidr: cidr,
+      comment: comment,
+      digest: digest,
+      rename: rename,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/firewall/aliases/${encodeURIComponent(this.#name)}`,
       parameters
@@ -14488,7 +16653,12 @@ class PVEFirewallVmidLxcNodeNodesIpset {
    * @returns {Promise<Result>}
    */
   async createIpset(name, comment, digest, rename) {
-    const parameters = { name: name, comment: comment, digest: digest, rename: rename };
+    const parameters = {
+      name: name,
+      comment: comment,
+      digest: digest,
+      rename: rename,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/firewall/ipset`,
       parameters
@@ -14556,7 +16726,11 @@ class PVEItemIpsetFirewallVmidLxcNodeNodesName {
    * @returns {Promise<Result>}
    */
   async createIp(cidr, comment, nomatch) {
-    const parameters = { cidr: cidr, comment: comment, nomatch: nomatch };
+    const parameters = {
+      cidr: cidr,
+      comment: comment,
+      nomatch: nomatch,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/firewall/ipset/${encodeURIComponent(this.#name)}`,
       parameters
@@ -14611,7 +16785,11 @@ class PVEItemNameIpsetFirewallVmidLxcNodeNodesCidr {
    * @returns {Promise<Result>}
    */
   async updateIp(comment, digest, nomatch) {
-    const parameters = { comment: comment, digest: digest, nomatch: nomatch };
+    const parameters = {
+      comment: comment,
+      digest: digest,
+      nomatch: nomatch,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/firewall/ipset/${encodeURIComponent(this.#name)}/${encodeURIComponent(this.#cidr)}`,
       parameters
@@ -14722,7 +16900,12 @@ class PVEFirewallVmidLxcNodeNodesLog {
    * @returns {Promise<Result>}
    */
   async log(limit, since, start, until) {
-    const parameters = { limit: limit, since: since, start: start, until: until };
+    const parameters = {
+      limit: limit,
+      since: since,
+      start: start,
+      until: until,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/firewall/log`,
       parameters
@@ -14785,7 +16968,11 @@ class PVEVmidLxcNodeNodesRrd {
    * @returns {Promise<Result>}
    */
   async rrd(ds, timeframe, cf) {
-    const parameters = { ds: ds, timeframe: timeframe, cf: cf };
+    const parameters = {
+      ds: ds,
+      timeframe: timeframe,
+      cf: cf,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/rrd`,
       parameters
@@ -14817,7 +17004,10 @@ class PVEVmidLxcNodeNodesRrddata {
    * @returns {Promise<Result>}
    */
   async rrddata(timeframe, cf) {
-    const parameters = { timeframe: timeframe, cf: cf };
+    const parameters = {
+      timeframe: timeframe,
+      cf: cf,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/rrddata`,
       parameters
@@ -14848,7 +17038,11 @@ class PVEVmidLxcNodeNodesVncproxy {
    * @returns {Promise<Result>}
    */
   async vncproxy(height, websocket, width) {
-    const parameters = { height: height, websocket: websocket, width: width };
+    const parameters = {
+      height: height,
+      websocket: websocket,
+      width: width,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/vncproxy`,
       parameters
@@ -14904,7 +17098,10 @@ class PVEVmidLxcNodeNodesVncwebsocket {
    * @returns {Promise<Result>}
    */
   async vncwebsocket(port, vncticket) {
-    const parameters = { port: port, vncticket: vncticket };
+    const parameters = {
+      port: port,
+      vncticket: vncticket,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/vncwebsocket`,
       parameters
@@ -14961,6 +17158,7 @@ class PVEVmidLxcNodeNodesRemoteMigrate {
    * @param {string} target_bridge Mapping from source to target bridges. Providing only a single bridge ID maps all source bridges to that bridge. Providing the special value '1' will map each source bridge to itself.
    * @param {string} target_endpoint Remote target endpoint
    * @param {string} target_storage Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
+   * @param {boolean} [allow_new_uid] Allow the migration if another guest in the target cluster already has the uid of this guest. The migrated guest then gets a new uid.
    * @param {number} [bwlimit] Override I/O bandwidth limit (in KiB/s).
    * @param {boolean} [delete_] Delete the original CT and related data after successful migration. By default the original CT is kept on the source cluster in a stopped state.
    * @param {boolean} [online] Use online/live migration.
@@ -14973,6 +17171,7 @@ class PVEVmidLxcNodeNodesRemoteMigrate {
     target_bridge,
     target_endpoint,
     target_storage,
+    allow_new_uid,
     bwlimit,
     delete_,
     online,
@@ -14984,6 +17183,7 @@ class PVEVmidLxcNodeNodesRemoteMigrate {
       "target-bridge": target_bridge,
       "target-endpoint": target_endpoint,
       "target-storage": target_storage,
+      "allow-new-uid": allow_new_uid,
       bwlimit: bwlimit,
       delete: delete_,
       online: online,
@@ -15031,16 +17231,18 @@ class PVEVmidLxcNodeNodesMigrate {
    * @param {number} [bwlimit] Override I/O bandwidth limit (in KiB/s).
    * @param {boolean} [online] Use online/live migration.
    * @param {boolean} [restart] Use restart migration
+   * @param {boolean} [skip_config_check] For intra-cluster migration. Skip checking if the configuration can be parsed successfully by the target. Using this flag can lead to dropped or ignored configuration options if the target is too old to parse them.
    * @param {string} [target_storage] Mapping from source to target storages. Providing only a single storage ID maps all source storages to that storage. Providing the special value '1' will map each source storage to itself.
    * @param {number} [timeout] Timeout in seconds for shutdown for restart migration
    * @returns {Promise<Result>}
    */
-  async migrateVm(target, bwlimit, online, restart, target_storage, timeout) {
+  async migrateVm(target, bwlimit, online, restart, skip_config_check, target_storage, timeout) {
     const parameters = {
       target: target,
       bwlimit: bwlimit,
       online: online,
       restart: restart,
+      "skip-config-check": skip_config_check,
       "target-storage": target_storage,
       timeout: timeout,
     };
@@ -15074,7 +17276,10 @@ class PVEVmidLxcNodeNodesFeature {
    * @returns {Promise<Result>}
    */
   async vmFeature(feature, snapname) {
-    const parameters = { feature: feature, snapname: snapname };
+    const parameters = {
+      feature: feature,
+      snapname: snapname,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/feature`,
       parameters
@@ -15179,7 +17384,11 @@ class PVEVmidLxcNodeNodesResize {
    * @returns {Promise<Result>}
    */
   async resizeVm(disk, size, digest) {
-    const parameters = { disk: disk, size: size, digest: digest };
+    const parameters = {
+      disk: disk,
+      size: size,
+      digest: digest,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/resize`,
       parameters
@@ -15317,7 +17526,10 @@ class PVEVmidLxcNodeNodesMtunnel {
    * @returns {Promise<Result>}
    */
   async mtunnel(bridges, storages) {
-    const parameters = { bridges: bridges, storages: storages };
+    const parameters = {
+      bridges: bridges,
+      storages: storages,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/mtunnel`,
       parameters
@@ -15347,7 +17559,10 @@ class PVEVmidLxcNodeNodesMtunnelwebsocket {
    * @returns {Promise<Result>}
    */
   async mtunnelwebsocket(socket, ticket) {
-    const parameters = { socket: socket, ticket: ticket };
+    const parameters = {
+      socket: socket,
+      ticket: ticket,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/lxc/${encodeURIComponent(this.#vmid)}/mtunnelwebsocket`,
       parameters
@@ -16229,7 +18444,10 @@ class PVEItemFsCephNodeNodesName {
    * @returns {Promise<Result>}
    */
   async destroyfs(remove_pools, remove_storages) {
-    const parameters = { "remove-pools": remove_pools, "remove-storages": remove_storages };
+    const parameters = {
+      "remove-pools": remove_pools,
+      "remove-storages": remove_storages,
+    };
     return await this.#client.delete(
       `/nodes/${encodeURIComponent(this.#node)}/ceph/fs/${encodeURIComponent(this.#name)}`,
       parameters
@@ -16242,7 +18460,10 @@ class PVEItemFsCephNodeNodesName {
    * @returns {Promise<Result>}
    */
   async createfs(add_storage, pg_num) {
-    const parameters = { "add-storage": add_storage, pg_num: pg_num };
+    const parameters = {
+      "add-storage": add_storage,
+      pg_num: pg_num,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/ceph/fs/${encodeURIComponent(this.#name)}`,
       parameters
@@ -16497,7 +18718,7 @@ class PVECephNodeNodesInit {
    * @param {boolean} [disable_cephx] Disable cephx authentication. WARNING: cephx is a security feature protecting against man-in-the-middle attacks. Only consider disabling cephx if your network is private!
    * @param {number} [min_size] Minimum number of available replicas per object to allow I/O
    * @param {string} [network] Use specific network for all ceph related traffic
-   * @param {number} [pg_bits] Placement group bits, used to specify the default number of placement groups. Depreacted. This setting was deprecated in recent Ceph versions.
+   * @param {number} [pg_bits] Placement group bits, used to specify the default number of placement groups. Deprecated. This setting has been ignored since Ceph Nautilus.
    * @param {number} [size] Targeted number of replicas per object
    * @returns {Promise<Result>}
    */
@@ -16704,7 +18925,10 @@ class PVECephNodeNodesLog {
    * @returns {Promise<Result>}
    */
   async log(limit, start) {
-    const parameters = { limit: limit, start: start };
+    const parameters = {
+      limit: limit,
+      start: start,
+    };
     return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/ceph/log`, parameters);
   }
 }
@@ -16754,7 +18978,11 @@ class PVECephNodeNodesCmdSafety {
    * @returns {Promise<Result>}
    */
   async cmdSafety(action, id, service) {
-    const parameters = { action: action, id: id, service: service };
+    const parameters = {
+      action: action,
+      id: id,
+      service: service,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/ceph/cmd-safety`,
       parameters
@@ -16814,9 +19042,9 @@ class PVENodeNodesVzdump {
    * @param {string} [mailto] Deprecated: Use notification targets/matchers instead. Comma-separated list of email addresses or users that should receive email notifications.
    * @param {string} [mode] Backup mode.
    *   Enum: snapshot,suspend,stop
-   * @param {string} [notes_template] Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
-   * @param {string} [notification_mode] Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not.
-   *   Enum: auto,legacy-sendmail,notification-system
+   * @param {string} [notes_template] Template string for generating notes for the backup(s). It can contain variables which will be replaced by their values. Currently supported are {{cluster}}, {{guestname}}, {{node}}, {{uid}}, and {{vmid}}, but more might be added in the future. Needs to be a single line, newline and backslash need to be escaped as '\n' and '\\' respectively.
+   * @param {string} [notification_mode] Determine which notification system to use. If set to 'legacy-sendmail', vzdump will consider the mailto/mailnotification parameters and send emails to the specified address(es) via the 'sendmail' command. If set to 'notification-system', a notification will be sent via PVE's notification system, and the mailto and mailnotification will be ignored. If set to 'auto' (default setting), an email will be sent if mailto is set, and the notification system will be used if not. If set to 'none', no notification will be sent.
+   *   Enum: auto,legacy-sendmail,notification-system,none
    * @param {string} [pbs_change_detection_mode] PBS mode used to detect file changes and switch encoding format for container backups.
    *   Enum: legacy,data,metadata
    * @param {string} [performance] Other performance-related settings.
@@ -17328,6 +19556,7 @@ class PVENodeNodesNetwork {
    * @param {string} [comments6] Comments
    * @param {string} [gateway] Default gateway address.
    * @param {string} [gateway6] Default ipv6 gateway address.
+   * @param {boolean} [ip_forward] Enable IPv4 forwarding on the interface, which is needed for interfaces that receive routed traffic, for example the uplinks of an SDN zone with a dedicated VRF. If not set, forwarding follows the defaults of the interface.
    * @param {number} [mtu] MTU.
    * @param {string} [netmask] Network mask.
    * @param {number} [netmask6] Network mask.
@@ -17339,6 +19568,7 @@ class PVENodeNodesNetwork {
    * @param {string} [slaves] Specify the interfaces used by the bonding device.
    * @param {number} [vlan_id] vlan-id for a custom named vlan interface (ifupdown2 only).
    * @param {string} [vlan_raw_device] Specify the raw interface for the vlan interface.
+   * @param {string} [vrf] VRF master interface.
    * @returns {Promise<Result>}
    */
   async createNetwork(
@@ -17359,6 +19589,7 @@ class PVENodeNodesNetwork {
     comments6,
     gateway,
     gateway6,
+    ip_forward,
     mtu,
     netmask,
     netmask6,
@@ -17369,7 +19600,8 @@ class PVENodeNodesNetwork {
     ovs_tag,
     slaves,
     vlan_id,
-    vlan_raw_device
+    vlan_raw_device,
+    vrf
   ) {
     const parameters = {
       iface: iface,
@@ -17389,6 +19621,7 @@ class PVENodeNodesNetwork {
       comments6: comments6,
       gateway: gateway,
       gateway6: gateway6,
+      "ip-forward": ip_forward,
       mtu: mtu,
       netmask: netmask,
       netmask6: netmask6,
@@ -17400,6 +19633,7 @@ class PVENodeNodesNetwork {
       slaves: slaves,
       "vlan-id": vlan_id,
       "vlan-raw-device": vlan_raw_device,
+      vrf: vrf,
     };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/network`,
@@ -17471,6 +19705,7 @@ class PVEItemNetworkNodeNodesIface {
    * @param {string} [delete_] A list of settings you want to delete.
    * @param {string} [gateway] Default gateway address.
    * @param {string} [gateway6] Default ipv6 gateway address.
+   * @param {boolean} [ip_forward] Enable IPv4 forwarding on the interface, which is needed for interfaces that receive routed traffic, for example the uplinks of an SDN zone with a dedicated VRF. If not set, forwarding follows the defaults of the interface.
    * @param {number} [mtu] MTU.
    * @param {string} [netmask] Network mask.
    * @param {number} [netmask6] Network mask.
@@ -17482,6 +19717,7 @@ class PVEItemNetworkNodeNodesIface {
    * @param {string} [slaves] Specify the interfaces used by the bonding device.
    * @param {number} [vlan_id] vlan-id for a custom named vlan interface (ifupdown2 only).
    * @param {string} [vlan_raw_device] Specify the raw interface for the vlan interface.
+   * @param {string} [vrf] VRF master interface.
    * @returns {Promise<Result>}
    */
   async updateNetwork(
@@ -17502,6 +19738,7 @@ class PVEItemNetworkNodeNodesIface {
     delete_,
     gateway,
     gateway6,
+    ip_forward,
     mtu,
     netmask,
     netmask6,
@@ -17512,7 +19749,8 @@ class PVEItemNetworkNodeNodesIface {
     ovs_tag,
     slaves,
     vlan_id,
-    vlan_raw_device
+    vlan_raw_device,
+    vrf
   ) {
     const parameters = {
       type: type,
@@ -17532,6 +19770,7 @@ class PVEItemNetworkNodeNodesIface {
       delete: delete_,
       gateway: gateway,
       gateway6: gateway6,
+      "ip-forward": ip_forward,
       mtu: mtu,
       netmask: netmask,
       netmask6: netmask6,
@@ -17543,6 +19782,7 @@ class PVEItemNetworkNodeNodesIface {
       slaves: slaves,
       "vlan-id": vlan_id,
       "vlan-raw-device": vlan_raw_device,
+      vrf: vrf,
     };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/network/${encodeURIComponent(this.#iface)}`,
@@ -17693,7 +19933,11 @@ class PVEUpidTasksNodeNodesLog {
    * @returns {Promise<Result>}
    */
   async readTaskLog(download, limit, start) {
-    const parameters = { download: download, limit: limit, start: start };
+    const parameters = {
+      download: download,
+      limit: limit,
+      start: start,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/tasks/${encodeURIComponent(this.#upid)}/log`,
       parameters
@@ -17780,6 +20024,16 @@ class PVENodeNodesScan {
       ? (this.#iscsi = new PVEScanNodeNodesIscsi(this.#client, this.#node))
       : this.#iscsi;
   }
+  #nvmeof;
+  /**
+   * Get ScanNodeNodesNvmeof
+   * @returns {PVEScanNodeNodesNvmeof}
+   */
+  get nvmeof() {
+    return this.#nvmeof == null
+      ? (this.#nvmeof = new PVEScanNodeNodesNvmeof(this.#client, this.#node))
+      : this.#nvmeof;
+  }
   #lvm;
   /**
    * Get ScanNodeNodesLvm
@@ -17865,7 +20119,12 @@ class PVEScanNodeNodesCifs {
    * @returns {Promise<Result>}
    */
   async cifsscan(server, domain, password, username) {
-    const parameters = { server: server, domain: domain, password: password, username: username };
+    const parameters = {
+      server: server,
+      domain: domain,
+      password: password,
+      username: username,
+    };
     return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/scan/cifs`, parameters);
   }
 }
@@ -17926,6 +20185,33 @@ class PVEScanNodeNodesIscsi {
     const parameters = { portal: portal };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/scan/iscsi`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEScanNodeNodesNvmeof
+ */
+class PVEScanNodeNodesNvmeof {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * List the NVMe over TCP subsystems offered to this node by a discovery controller.
+   * @param {string} portal IPv4 or bracketed IPv6 discovery address with an optional port. Without a port, try 8009 then 4420.
+   * @returns {Promise<Result>}
+   */
+  async nvmeofscan(portal) {
+    const parameters = { portal: portal };
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/scan/nvmeof`,
       parameters
     );
   }
@@ -18077,7 +20363,10 @@ class PVEHardwareNodeNodesPci {
    * @returns {Promise<Result>}
    */
   async pciScan(pci_class_blacklist, verbose) {
-    const parameters = { "pci-class-blacklist": pci_class_blacklist, verbose: verbose };
+    const parameters = {
+      "pci-class-blacklist": pci_class_blacklist,
+      verbose: verbose,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/hardware/pci`,
       parameters
@@ -18169,6 +20458,293 @@ class PVEHardwareNodeNodesUsb {
    */
   async usbscan() {
     return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/hardware/usb`);
+  }
+}
+
+/**
+ * Class PVENodeNodesSan
+ */
+class PVENodeNodesSan {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  #iscsi;
+  /**
+   * Get SanNodeNodesIscsi
+   * @returns {PVESanNodeNodesIscsi}
+   */
+  get iscsi() {
+    return this.#iscsi == null
+      ? (this.#iscsi = new PVESanNodeNodesIscsi(this.#client, this.#node))
+      : this.#iscsi;
+  }
+  #nvmeof;
+  /**
+   * Get SanNodeNodesNvmeof
+   * @returns {PVESanNodeNodesNvmeof}
+   */
+  get nvmeof() {
+    return this.#nvmeof == null
+      ? (this.#nvmeof = new PVESanNodeNodesNvmeof(this.#client, this.#node))
+      : this.#nvmeof;
+  }
+  #luns;
+  /**
+   * Get SanNodeNodesLuns
+   * @returns {PVESanNodeNodesLuns}
+   */
+  get luns() {
+    return this.#luns == null
+      ? (this.#luns = new PVESanNodeNodesLuns(this.#client, this.#node))
+      : this.#luns;
+  }
+
+  /**
+   * Directory index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/san`);
+  }
+}
+/**
+ * Class PVESanNodeNodesIscsi
+ */
+class PVESanNodeNodesIscsi {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  #status;
+  /**
+   * Get IscsiSanNodeNodesStatus
+   * @returns {PVEIscsiSanNodeNodesStatus}
+   */
+  get status() {
+    return this.#status == null
+      ? (this.#status = new PVEIscsiSanNodeNodesStatus(this.#client, this.#node))
+      : this.#status;
+  }
+  #target;
+  /**
+   * Get IscsiSanNodeNodesTarget
+   * @returns {PVEIscsiSanNodeNodesTarget}
+   */
+  get target() {
+    return this.#target == null
+      ? (this.#target = new PVEIscsiSanNodeNodesTarget(this.#client, this.#node))
+      : this.#target;
+  }
+
+  /**
+   * Node iSCSI index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/san/iscsi`);
+  }
+}
+/**
+ * Class PVEIscsiSanNodeNodesStatus
+ */
+class PVEIscsiSanNodeNodesStatus {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Report the iSCSI initiator identity and availability.
+   * @returns {Promise<Result>}
+   */
+  async status() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/san/iscsi/status`);
+  }
+}
+
+/**
+ * Class PVEIscsiSanNodeNodesTarget
+ */
+class PVEIscsiSanNodeNodesTarget {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * List iSCSI targets and their sessions and devices.
+   * @returns {Promise<Result>}
+   */
+  async targets() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/san/iscsi/target`);
+  }
+}
+
+/**
+ * Class PVESanNodeNodesNvmeof
+ */
+class PVESanNodeNodesNvmeof {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  #status;
+  /**
+   * Get NvmeofSanNodeNodesStatus
+   * @returns {PVENvmeofSanNodeNodesStatus}
+   */
+  get status() {
+    return this.#status == null
+      ? (this.#status = new PVENvmeofSanNodeNodesStatus(this.#client, this.#node))
+      : this.#status;
+  }
+  #controller;
+  /**
+   * Get NvmeofSanNodeNodesController
+   * @returns {PVENvmeofSanNodeNodesController}
+   */
+  get controller() {
+    return this.#controller == null
+      ? (this.#controller = new PVENvmeofSanNodeNodesController(this.#client, this.#node))
+      : this.#controller;
+  }
+
+  /**
+   * Node NVMe over Fabrics index.
+   * @returns {Promise<Result>}
+   */
+  async index() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/san/nvmeof`);
+  }
+}
+/**
+ * Class PVENvmeofSanNodeNodesStatus
+ */
+class PVENvmeofSanNodeNodesStatus {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Report the NVMe host identity and nvme-cli availability.
+   * @returns {Promise<Result>}
+   */
+  async status() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/san/nvmeof/status`);
+  }
+}
+
+/**
+ * Class PVENvmeofSanNodeNodesController
+ */
+class PVENvmeofSanNodeNodesController {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Get ItemControllerNvmeofSanNodeNodesController
+   * @param controller
+   * @returns {PVEItemControllerNvmeofSanNodeNodesController}
+   */
+  get(controller) {
+    return new PVEItemControllerNvmeofSanNodeNodesController(this.#client, this.#node, controller);
+  }
+
+  /**
+   * List connected NVMe over Fabrics controllers and their states.
+   * @returns {Promise<Result>}
+   */
+  async controllers() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/san/nvmeof/controller`);
+  }
+}
+/**
+ * Class PVEItemControllerNvmeofSanNodeNodesController
+ */
+class PVEItemControllerNvmeofSanNodeNodesController {
+  #node;
+  #controller;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node, controller) {
+    this.#client = client;
+    this.#node = node;
+    this.#controller = controller;
+  }
+
+  /**
+   * Disconnect one fabrics controller. Refuse when a namespace in use has no other usable path. A storage still listing the portal reconnects it on activation.
+   * @param {string} [portal] Refuse unless the controller still has this portal.
+   * @param {string} [subsysnqn] Refuse unless the controller still has this subsystem NQN.
+   * @returns {Promise<Result>}
+   */
+  async disconnect(portal, subsysnqn) {
+    const parameters = {
+      portal: portal,
+      subsysnqn: subsysnqn,
+    };
+    return await this.#client.delete(
+      `/nodes/${encodeURIComponent(this.#node)}/san/nvmeof/controller/${encodeURIComponent(this.#controller)}`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVESanNodeNodesLuns
+ */
+class PVESanNodeNodesLuns {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * List the SAN LUNs of the node with their paths and cached usage.
+   * @returns {Promise<Result>}
+   */
+  async luns() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/san/luns`);
   }
 }
 
@@ -18316,7 +20892,10 @@ class PVEQemuCapabilitiesNodeNodesCpuFlags {
    * @returns {Promise<Result>}
    */
   async index(accel, arch) {
-    const parameters = { accel: accel, arch: arch };
+    const parameters = {
+      accel: accel,
+      arch: arch,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/capabilities/qemu/cpu-flags`,
       parameters
@@ -18618,7 +21197,11 @@ class PVEStorageStorageNodeNodesPrunebackups {
    * @returns {Promise<Result>}
    */
   async delete_(prune_backups, type, vmid) {
-    const parameters = { "prune-backups": prune_backups, type: type, vmid: vmid };
+    const parameters = {
+      "prune-backups": prune_backups,
+      type: type,
+      vmid: vmid,
+    };
     return await this.#client.delete(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/prunebackups`,
       parameters
@@ -18633,7 +21216,11 @@ class PVEStorageStorageNodeNodesPrunebackups {
    * @returns {Promise<Result>}
    */
   async dryrun(prune_backups, type, vmid) {
-    const parameters = { "prune-backups": prune_backups, type: type, vmid: vmid };
+    const parameters = {
+      "prune-backups": prune_backups,
+      type: type,
+      vmid: vmid,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/prunebackups`,
       parameters
@@ -18677,7 +21264,10 @@ class PVEStorageStorageNodeNodesContent {
    * @returns {Promise<Result>}
    */
   async index(content, vmid) {
-    const parameters = { content: content, vmid: vmid };
+    const parameters = {
+      content: content,
+      vmid: vmid,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/content`,
       parameters
@@ -18693,7 +21283,12 @@ class PVEStorageStorageNodeNodesContent {
    * @returns {Promise<Result>}
    */
   async create(filename, size, vmid, format) {
-    const parameters = { filename: filename, size: size, vmid: vmid, format: format };
+    const parameters = {
+      filename: filename,
+      size: size,
+      vmid: vmid,
+      format: format,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/content`,
       parameters
@@ -18745,7 +21340,10 @@ class PVEItemContentStorageStorageNodeNodesVolume {
    * @returns {Promise<Result>}
    */
   async copy(target, target_node) {
-    const parameters = { target: target, target_node: target_node };
+    const parameters = {
+      target: target,
+      target_node: target_node,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/content/${encodeURIComponent(this.#volume)}`,
       parameters
@@ -18758,7 +21356,10 @@ class PVEItemContentStorageStorageNodeNodesVolume {
    * @returns {Promise<Result>}
    */
   async updateattributes(notes, protected_) {
-    const parameters = { notes: notes, protected: protected_ };
+    const parameters = {
+      notes: notes,
+      protected: protected_,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/content/${encodeURIComponent(this.#volume)}`,
       parameters
@@ -18832,7 +21433,10 @@ class PVEFileRestoreStorageStorageNodeNodesList {
    * @returns {Promise<Result>}
    */
   async list(filepath, volume) {
-    const parameters = { filepath: filepath, volume: volume };
+    const parameters = {
+      filepath: filepath,
+      volume: volume,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/file-restore/list`,
       parameters
@@ -18863,7 +21467,11 @@ class PVEFileRestoreStorageStorageNodeNodesDownload {
    * @returns {Promise<Result>}
    */
   async download(filepath, volume, tar) {
-    const parameters = { filepath: filepath, volume: volume, tar: tar };
+    const parameters = {
+      filepath: filepath,
+      volume: volume,
+      tar: tar,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/file-restore/download`,
       parameters
@@ -18922,7 +21530,11 @@ class PVEStorageStorageNodeNodesRrd {
    * @returns {Promise<Result>}
    */
   async rrd(ds, timeframe, cf) {
-    const parameters = { ds: ds, timeframe: timeframe, cf: cf };
+    const parameters = {
+      ds: ds,
+      timeframe: timeframe,
+      cf: cf,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/rrd`,
       parameters
@@ -18954,7 +21566,10 @@ class PVEStorageStorageNodeNodesRrddata {
    * @returns {Promise<Result>}
    */
   async rrddata(timeframe, cf) {
-    const parameters = { timeframe: timeframe, cf: cf };
+    const parameters = {
+      timeframe: timeframe,
+      cf: cf,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/rrddata`,
       parameters
@@ -19078,7 +21693,10 @@ class PVEStorageStorageNodeNodesOciRegistryPull {
    * @returns {Promise<Result>}
    */
   async ociRegistryPull(reference, filename) {
-    const parameters = { reference: reference, filename: filename };
+    const parameters = {
+      reference: reference,
+      filename: filename,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/storage/${encodeURIComponent(this.#storage)}/oci-registry-pull`,
       parameters
@@ -19274,13 +21892,17 @@ class PVEDisksNodeNodesLvm {
   }
   /**
    * Create an LVM Volume Group
-   * @param {string} device The block device you want to create the volume group on
+   * @param {string} device The block device you want to create the volume group on. Multipath mapped devices are supported.
    * @param {string} name The storage identifier.
-   * @param {boolean} [add_storage] Configure storage using the Volume Group
+   * @param {boolean} [add_storage] Configure storage using the Volume Group. On a SAN LUN, this adds a new shared storage for all nodes. On a local disk, the storage is for this node, or this node joins a matching storage of that ID.
    * @returns {Promise<Result>}
    */
   async create(device, name, add_storage) {
-    const parameters = { device: device, name: name, add_storage: add_storage };
+    const parameters = {
+      device: device,
+      name: name,
+      add_storage: add_storage,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/disks/lvm`,
       parameters
@@ -19303,13 +21925,16 @@ class PVEItemLvmDisksNodeNodesName {
   }
 
   /**
-   * Remove an LVM Volume Group.
+   * Remove an LVM Volume Group. Refused if a shared storage is configured with a volume group of that name.
    * @param {boolean} [cleanup_config] Marks associated storage(s) as not available on this node anymore or removes them from the configuration (if configured for this node only).
    * @param {boolean} [cleanup_disks] Also wipe disks so they can be repurposed afterwards.
    * @returns {Promise<Result>}
    */
   async delete_(cleanup_config, cleanup_disks) {
-    const parameters = { "cleanup-config": cleanup_config, "cleanup-disks": cleanup_disks };
+    const parameters = {
+      "cleanup-config": cleanup_config,
+      "cleanup-disks": cleanup_disks,
+    };
     return await this.#client.delete(
       `/nodes/${encodeURIComponent(this.#node)}/disks/lvm/${encodeURIComponent(this.#name)}`,
       parameters
@@ -19354,7 +21979,11 @@ class PVEDisksNodeNodesLvmthin {
    * @returns {Promise<Result>}
    */
   async create(device, name, add_storage) {
-    const parameters = { device: device, name: name, add_storage: add_storage };
+    const parameters = {
+      device: device,
+      name: name,
+      add_storage: add_storage,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/disks/lvmthin`,
       parameters
@@ -19469,7 +22098,10 @@ class PVEItemDirectoryDisksNodeNodesName {
    * @returns {Promise<Result>}
    */
   async delete_(cleanup_config, cleanup_disks) {
-    const parameters = { "cleanup-config": cleanup_config, "cleanup-disks": cleanup_disks };
+    const parameters = {
+      "cleanup-config": cleanup_config,
+      "cleanup-disks": cleanup_disks,
+    };
     return await this.#client.delete(
       `/nodes/${encodeURIComponent(this.#node)}/disks/directory/${encodeURIComponent(this.#name)}`,
       parameters
@@ -19557,7 +22189,10 @@ class PVEItemZfsDisksNodeNodesName {
    * @returns {Promise<Result>}
    */
   async delete_(cleanup_config, cleanup_disks) {
-    const parameters = { "cleanup-config": cleanup_config, "cleanup-disks": cleanup_disks };
+    const parameters = {
+      "cleanup-config": cleanup_config,
+      "cleanup-disks": cleanup_disks,
+    };
     return await this.#client.delete(
       `/nodes/${encodeURIComponent(this.#node)}/disks/zfs/${encodeURIComponent(this.#name)}`,
       parameters
@@ -19628,7 +22263,10 @@ class PVEDisksNodeNodesSmart {
    * @returns {Promise<Result>}
    */
   async smart(disk, healthonly) {
-    const parameters = { disk: disk, healthonly: healthonly };
+    const parameters = {
+      disk: disk,
+      healthonly: healthonly,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/disks/smart`,
       parameters
@@ -19656,7 +22294,10 @@ class PVEDisksNodeNodesInitgpt {
    * @returns {Promise<Result>}
    */
   async initgpt(disk, uuid) {
-    const parameters = { disk: disk, uuid: uuid };
+    const parameters = {
+      disk: disk,
+      uuid: uuid,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/disks/initgpt`,
       parameters
@@ -19679,7 +22320,7 @@ class PVEDisksNodeNodesWipedisk {
 
   /**
    * Wipe a disk or partition.
-   * @param {string} disk Block device name
+   * @param {string} disk Block device name. A SAN LUN can also be given by a by-id or mapper name.
    * @returns {Promise<Result>}
    */
   async wipeDisk(disk) {
@@ -19714,6 +22355,16 @@ class PVENodeNodesApt {
       ? (this.#update = new PVEAptNodeNodesUpdate(this.#client, this.#node))
       : this.#update;
   }
+  #updateChangelogs;
+  /**
+   * Get AptNodeNodesUpdateChangelogs
+   * @returns {PVEAptNodeNodesUpdateChangelogs}
+   */
+  get updateChangelogs() {
+    return this.#updateChangelogs == null
+      ? (this.#updateChangelogs = new PVEAptNodeNodesUpdateChangelogs(this.#client, this.#node))
+      : this.#updateChangelogs;
+  }
   #changelog;
   /**
    * Get AptNodeNodesChangelog
@@ -19723,6 +22374,49 @@ class PVENodeNodesApt {
     return this.#changelog == null
       ? (this.#changelog = new PVEAptNodeNodesChangelog(this.#client, this.#node))
       : this.#changelog;
+  }
+  #history;
+  /**
+   * Get AptNodeNodesHistory
+   * @returns {PVEAptNodeNodesHistory}
+   */
+  get history() {
+    return this.#history == null
+      ? (this.#history = new PVEAptNodeNodesHistory(this.#client, this.#node))
+      : this.#history;
+  }
+  #termlog;
+  /**
+   * Get AptNodeNodesTermlog
+   * @returns {PVEAptNodeNodesTermlog}
+   */
+  get termlog() {
+    return this.#termlog == null
+      ? (this.#termlog = new PVEAptNodeNodesTermlog(this.#client, this.#node))
+      : this.#termlog;
+  }
+  #installedChangelog;
+  /**
+   * Get AptNodeNodesInstalledChangelog
+   * @returns {PVEAptNodeNodesInstalledChangelog}
+   */
+  get installedChangelog() {
+    return this.#installedChangelog == null
+      ? (this.#installedChangelog = new PVEAptNodeNodesInstalledChangelog(this.#client, this.#node))
+      : this.#installedChangelog;
+  }
+  #transactionChangelogs;
+  /**
+   * Get AptNodeNodesTransactionChangelogs
+   * @returns {PVEAptNodeNodesTransactionChangelogs}
+   */
+  get transactionChangelogs() {
+    return this.#transactionChangelogs == null
+      ? (this.#transactionChangelogs = new PVEAptNodeNodesTransactionChangelogs(
+          this.#client,
+          this.#node
+        ))
+      : this.#transactionChangelogs;
   }
   #repositories;
   /**
@@ -19780,11 +22474,36 @@ class PVEAptNodeNodesUpdate {
    * @returns {Promise<Result>}
    */
   async updateDatabase(notify, quiet) {
-    const parameters = { notify: notify, quiet: quiet };
+    const parameters = {
+      notify: notify,
+      quiet: quiet,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/apt/update`,
       parameters
     );
+  }
+}
+
+/**
+ * Class PVEAptNodeNodesUpdateChangelogs
+ */
+class PVEAptNodeNodesUpdateChangelogs {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Get the changelog entries for pending updates, grouped by source package.
+   * @returns {Promise<Result>}
+   */
+  async updateChangelogs() {
+    return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/apt/update-changelogs`);
   }
 }
 
@@ -19808,9 +22527,145 @@ class PVEAptNodeNodesChangelog {
    * @returns {Promise<Result>}
    */
   async changelog(name, version) {
-    const parameters = { name: name, version: version };
+    const parameters = {
+      name: name,
+      version: version,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/apt/changelog`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEAptNodeNodesHistory
+ */
+class PVEAptNodeNodesHistory {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * List past APT transactions and their package changes, newest first.
+   * @param {number} [limit] List at most this many transactions.
+   * @param {string} [package_] Only list transactions that changed this package.
+   * @param {number} [since] Only list transactions that started at or after this Unix epoch.
+   * @param {number} [until] Only list transactions that started at or before this Unix epoch.
+   * @returns {Promise<Result>}
+   */
+  async history(limit, package_, since, until) {
+    const parameters = {
+      limit: limit,
+      package: package_,
+      since: since,
+      until: until,
+    };
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/apt/history`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEAptNodeNodesTermlog
+ */
+class PVEAptNodeNodesTermlog {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Get the terminal output of a past APT transaction.
+   * @param {number} start_time Start time of the transaction, as listed in the APT history.
+   * @param {string} [format] Format of the output, 'styled' keeps bold, dim and the basic foreground colors as SGR escape sequences, each setting the complete style and none spanning a line break.
+   *   Enum: plain,styled
+   * @param {number} [start_index] Start index of the transaction, as listed in the APT history.
+   * @returns {Promise<Result>}
+   */
+  async termlog(start_time, format, start_index) {
+    const parameters = {
+      "start-time": start_time,
+      format: format,
+      "start-index": start_index,
+    };
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/apt/termlog`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEAptNodeNodesInstalledChangelog
+ */
+class PVEAptNodeNodesInstalledChangelog {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Get the Debian changelog that an installed package ships, optionally limited to a version range.
+   * @param {string} name Name of the installed package.
+   * @param {string} [since_version] Only list the entries of versions later than this one.
+   * @param {string} [to_version] Only list the entries of versions up to including this one, or only the newest entry if the changelog does not list this version.
+   * @returns {Promise<Result>}
+   */
+  async installedChangelog(name, since_version, to_version) {
+    const parameters = {
+      name: name,
+      "since-version": since_version,
+      "to-version": to_version,
+    };
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/apt/installed-changelog`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEAptNodeNodesTransactionChangelogs
+ */
+class PVEAptNodeNodesTransactionChangelogs {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Get the changelog entries for the package changes of a past APT transaction, from the changelogs of the installed packages.
+   * @param {number} start_time Start time of the transaction, as listed in the APT history.
+   * @param {number} [start_index] Start index of the transaction, as listed in the APT history.
+   * @returns {Promise<Result>}
+   */
+  async transactionChangelogs(start_time, start_index) {
+    const parameters = {
+      "start-time": start_time,
+      "start-index": start_index,
+    };
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/apt/transaction-changelogs`,
       parameters
     );
   }
@@ -19845,7 +22700,12 @@ class PVEAptNodeNodesRepositories {
    * @returns {Promise<Result>}
    */
   async changeRepository(index, path, digest, enabled) {
-    const parameters = { index: index, path: path, digest: digest, enabled: enabled };
+    const parameters = {
+      index: index,
+      path: path,
+      digest: digest,
+      enabled: enabled,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/apt/repositories`,
       parameters
@@ -19858,7 +22718,10 @@ class PVEAptNodeNodesRepositories {
    * @returns {Promise<Result>}
    */
   async addRepository(handle, digest) {
-    const parameters = { handle: handle, digest: digest };
+    const parameters = {
+      handle: handle,
+      digest: digest,
+    };
     return await this.#client.set(
       `/nodes/${encodeURIComponent(this.#node)}/apt/repositories`,
       parameters
@@ -20169,7 +23032,7 @@ class PVEFirewallNodeNodesOptions {
    * @param {number} [nf_conntrack_max] Maximum number of tracked connections.
    * @param {number} [nf_conntrack_tcp_timeout_established] Conntrack established timeout.
    * @param {number} [nf_conntrack_tcp_timeout_syn_recv] Conntrack syn recv timeout.
-   * @param {boolean} [nftables] Enable nftables based firewall (tech preview)
+   * @param {boolean} [nftables] Enable nftables based firewall.
    * @param {boolean} [nosmurfs] Enable SMURFS filter.
    * @param {boolean} [protection_synflood] Enable synflood protection
    * @param {number} [protection_synflood_burst] Synflood protection rate burst by ip src.
@@ -20256,7 +23119,12 @@ class PVEFirewallNodeNodesLog {
    * @returns {Promise<Result>}
    */
   async log(limit, since, start, until) {
-    const parameters = { limit: limit, since: since, start: start, until: until };
+    const parameters = {
+      limit: limit,
+      since: since,
+      start: start,
+      until: until,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/firewall/log`,
       parameters
@@ -20407,7 +23275,10 @@ class PVEIdReplicationNodeNodesLog {
    * @returns {Promise<Result>}
    */
   async readJobLog(limit, start) {
-    const parameters = { limit: limit, start: start };
+    const parameters = {
+      limit: limit,
+      start: start,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/replication/${encodeURIComponent(this.#id)}/log`,
       parameters
@@ -20561,7 +23432,7 @@ class PVEAcmeCertificatesNodeNodesCertificate {
   }
   /**
    * Renew existing certificate from CA.
-   * @param {boolean} [force] Force renewal even if expiry is more than 30 days away.
+   * @param {boolean} [force] Force renewal even if the certificate is not yet due for renewal.
    * @returns {Promise<Result>}
    */
   async renewCertificate(force) {
@@ -20629,7 +23500,12 @@ class PVECertificatesNodeNodesCustom {
    * @returns {Promise<Result>}
    */
   async uploadCustomCert(certificates, force, key, restart) {
-    const parameters = { certificates: certificates, force: force, key: key, restart: restart };
+    const parameters = {
+      certificates: certificates,
+      force: force,
+      key: key,
+      restart: restart,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/certificates/custom`,
       parameters
@@ -20883,7 +23759,7 @@ class PVEFabricFabricsSdnNodeNodesNeighbors {
   }
 
   /**
-   * Get all neighbors for a fabric.
+   * Get all neighbors for a fabric, empty if this node is not part of it.
    * @returns {Promise<Result>}
    */
   async neighbors() {
@@ -20909,7 +23785,7 @@ class PVEFabricFabricsSdnNodeNodesInterfaces {
   }
 
   /**
-   * Get all interfaces for a fabric.
+   * Get all interfaces for a fabric, empty if this node is not part of it.
    * @returns {Promise<Result>}
    */
   async interfaces() {
@@ -21168,6 +24044,153 @@ class PVEVnetVnetsSdnNodeNodesMacVrf {
 }
 
 /**
+ * Class PVENodeNodesAccessLog
+ */
+class PVENodeNodesAccessLog {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  #stats;
+  /**
+   * Get AccessLogNodeNodesStats
+   * @returns {PVEAccessLogNodeNodesStats}
+   */
+  get stats() {
+    return this.#stats == null
+      ? (this.#stats = new PVEAccessLogNodeNodesStats(this.#client, this.#node))
+      : this.#stats;
+  }
+
+  /**
+   * Read a page of the API access log of pveproxy and spiceproxy, including its rotated copies, newest requests first. A page ends once enough requests matched or after reading 512 MiB of log data, also without any match, and the next page continues at its 'next-cursor'. The values of query parameters are redacted for all but root@pam.
+   * @param {string} [after] Only the requests logged after this position, the 'head-cursor' of an earlier page, to follow the log. Cannot be combined with 'cursor'.
+   * @param {string} [auth_id] Only requests whose user or API token contains this text, ignoring case, so a user also matches its own API tokens.
+   * @param {boolean} [auth_id_exact] Whether 'auth-id' only matches itself as a whole, so a user does not match its API tokens, and '-' matches requests without any.
+   * @param {string} [client] Only requests from this client address.
+   * @param {string} [cursor] Continue with the requests logged before this position, the 'next-cursor' of the previous page.
+   * @param {number} [limit] The maximum number of requests to return.
+   * @param {number} [max_status] Only responses with a known HTTP status code of at most this value.
+   * @param {string} [method] Only requests with this HTTP method.
+   * @param {number} [min_status] Only responses with a known HTTP status code of at least this value.
+   * @param {string} [path] Only requests whose path contains this text.
+   * @param {string} [path_group] Only requests whose path falls into this group, as the statistics list them.
+   * @param {string} [search] Only requests whose client address, user or path contains this text, ignoring case.
+   * @param {number} [since] Only requests logged at or after this UNIX epoch.
+   * @param {number} [until] Only requests logged at or before this UNIX epoch.
+   * @returns {Promise<Result>}
+   */
+  async accessLog(
+    after,
+    auth_id,
+    auth_id_exact,
+    client,
+    cursor,
+    limit,
+    max_status,
+    method,
+    min_status,
+    path,
+    path_group,
+    search,
+    since,
+    until
+  ) {
+    const parameters = {
+      after: after,
+      "auth-id": auth_id,
+      "auth-id-exact": auth_id_exact,
+      client: client,
+      cursor: cursor,
+      limit: limit,
+      "max-status": max_status,
+      method: method,
+      "min-status": min_status,
+      path: path,
+      "path-group": path_group,
+      search: search,
+      since: since,
+      until: until,
+    };
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/access-log`,
+      parameters
+    );
+  }
+}
+/**
+ * Class PVEAccessLogNodeNodesStats
+ */
+class PVEAccessLogNodeNodesStats {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Count the requests of the API access log of pveproxy and spiceproxy, including its rotated copies, in a time range, which defaults to the last day. As the log is not ordered by time, the counting reads through the files like a page of the access log does, as much as one page at most, and tells which parts of the files it covered.
+   * @param {string} [auth_id] Only requests whose user or API token contains this text, ignoring case, so a user also matches its own API tokens.
+   * @param {boolean} [auth_id_exact] Whether 'auth-id' only matches itself as a whole, so a user does not match its API tokens, and '-' matches requests without any.
+   * @param {number} [bucket] The length of a histogram bucket in seconds, chosen for at most 300 buckets if not set.
+   * @param {string} [client] Only requests from this client address.
+   * @param {number} [max_status] Only responses with a known HTTP status code of at most this value.
+   * @param {string} [method] Only requests with this HTTP method.
+   * @param {number} [min_status] Only responses with a known HTTP status code of at least this value.
+   * @param {string} [path] Only requests whose path contains this text.
+   * @param {string} [path_group] Only requests whose path falls into this group, as the statistics list them.
+   * @param {string} [search] Only requests whose client address, user or path contains this text, ignoring case.
+   * @param {number} [since] Only requests logged at or after this UNIX epoch.
+   * @param {number} [top] The number of values with the most requests to list.
+   * @param {number} [until] Only requests logged at or before this UNIX epoch.
+   * @returns {Promise<Result>}
+   */
+  async accessLogStats(
+    auth_id,
+    auth_id_exact,
+    bucket,
+    client,
+    max_status,
+    method,
+    min_status,
+    path,
+    path_group,
+    search,
+    since,
+    top,
+    until
+  ) {
+    const parameters = {
+      "auth-id": auth_id,
+      "auth-id-exact": auth_id_exact,
+      bucket: bucket,
+      client: client,
+      "max-status": max_status,
+      method: method,
+      "min-status": min_status,
+      path: path,
+      "path-group": path_group,
+      search: search,
+      since: since,
+      top: top,
+      until: until,
+    };
+    return await this.#client.get(
+      `/nodes/${encodeURIComponent(this.#node)}/access-log/stats`,
+      parameters
+    );
+  }
+}
+
+/**
  * Class PVENodeNodesVersion
  */
 class PVENodeNodesVersion {
@@ -21315,7 +24338,11 @@ class PVENodeNodesRrd {
    * @returns {Promise<Result>}
    */
   async rrd(ds, timeframe, cf) {
-    const parameters = { ds: ds, timeframe: timeframe, cf: cf };
+    const parameters = {
+      ds: ds,
+      timeframe: timeframe,
+      cf: cf,
+    };
     return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/rrd`, parameters);
   }
 }
@@ -21342,7 +24369,10 @@ class PVENodeNodesRrddata {
    * @returns {Promise<Result>}
    */
   async rrddata(timeframe, cf) {
-    const parameters = { timeframe: timeframe, cf: cf };
+    const parameters = {
+      timeframe: timeframe,
+      cf: cf,
+    };
     return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/rrddata`, parameters);
   }
 }
@@ -21370,7 +24400,13 @@ class PVENodeNodesSyslog {
    * @returns {Promise<Result>}
    */
   async syslog(limit, service, since, start, until) {
-    const parameters = { limit: limit, service: service, since: since, start: start, until: until };
+    const parameters = {
+      limit: limit,
+      service: service,
+      since: since,
+      start: start,
+      until: until,
+    };
     return await this.#client.get(`/nodes/${encodeURIComponent(this.#node)}/syslog`, parameters);
   }
 }
@@ -21495,7 +24531,10 @@ class PVENodeNodesTermproxy {
    * @returns {Promise<Result>}
    */
   async termproxy(cmd, cmd_opts) {
-    const parameters = { cmd: cmd, "cmd-opts": cmd_opts };
+    const parameters = {
+      cmd: cmd,
+      "cmd-opts": cmd_opts,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/termproxy`,
       parameters
@@ -21523,7 +24562,10 @@ class PVENodeNodesVncwebsocket {
    * @returns {Promise<Result>}
    */
   async vncwebsocket(port, vncticket) {
-    const parameters = { port: port, vncticket: vncticket };
+    const parameters = {
+      port: port,
+      vncticket: vncticket,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/vncwebsocket`,
       parameters
@@ -21553,7 +24595,11 @@ class PVENodeNodesSpiceshell {
    * @returns {Promise<Result>}
    */
   async spiceshell(cmd, cmd_opts, proxy) {
-    const parameters = { cmd: cmd, "cmd-opts": cmd_opts, proxy: proxy };
+    const parameters = {
+      cmd: cmd,
+      "cmd-opts": cmd_opts,
+      proxy: proxy,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/spiceshell`,
       parameters
@@ -21590,7 +24636,12 @@ class PVENodeNodesDns {
    * @returns {Promise<Result>}
    */
   async updateDns(search, dns1, dns2, dns3) {
-    const parameters = { search: search, dns1: dns1, dns2: dns2, dns3: dns3 };
+    const parameters = {
+      search: search,
+      dns1: dns1,
+      dns2: dns2,
+      dns3: dns3,
+    };
     return await this.#client.set(`/nodes/${encodeURIComponent(this.#node)}/dns`, parameters);
   }
 }
@@ -21653,7 +24704,10 @@ class PVENodeNodesAplinfo {
    * @returns {Promise<Result>}
    */
   async aplDownload(storage, template) {
-    const parameters = { storage: storage, template: template };
+    const parameters = {
+      storage: storage,
+      template: template,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/aplinfo`,
       parameters
@@ -21708,7 +24762,10 @@ class PVENodeNodesQueryUrlMetadata {
    * @returns {Promise<Result>}
    */
   async queryUrlMetadata(url, verify_certificates) {
-    const parameters = { url: url, "verify-certificates": verify_certificates };
+    const parameters = {
+      url: url,
+      "verify-certificates": verify_certificates,
+    };
     return await this.#client.get(
       `/nodes/${encodeURIComponent(this.#node)}/query-url-metadata`,
       parameters
@@ -21759,7 +24816,11 @@ class PVENodeNodesStartall {
    * @returns {Promise<Result>}
    */
   async startall(force, max_workers, vms) {
-    const parameters = { force: force, "max-workers": max_workers, vms: vms };
+    const parameters = {
+      force: force,
+      "max-workers": max_workers,
+      vms: vms,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/startall`,
       parameters
@@ -21822,7 +24883,10 @@ class PVENodeNodesSuspendall {
    * @returns {Promise<Result>}
    */
   async suspendall(max_workers, vms) {
-    const parameters = { "max-workers": max_workers, vms: vms };
+    const parameters = {
+      "max-workers": max_workers,
+      vms: vms,
+    };
     return await this.#client.create(
       `/nodes/${encodeURIComponent(this.#node)}/suspendall`,
       parameters
@@ -21894,15 +24958,46 @@ class PVENodeNodesHosts {
    * @returns {Promise<Result>}
    */
   async writeEtcHosts(data, digest) {
-    const parameters = { data: data, digest: digest };
+    const parameters = {
+      data: data,
+      digest: digest,
+    };
     return await this.#client.create(`/nodes/${encodeURIComponent(this.#node)}/hosts`, parameters);
   }
 }
 
 /**
- * Class PVEStorage
+ * Class PVENodeNodesMaintenance
  */
-class PVEStorage {
+class PVENodeNodesMaintenance {
+  #node;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, node) {
+    this.#client = client;
+    this.#node = node;
+  }
+
+  /**
+   * Enable or disable maintenance mode for the node. Currently, this only requests the HA node maintenance mode.
+   * @param {string} maintenance_mode Specifies whether the maintenance mode for the specified node should be enabled or disabled.
+   *   Enum: enable,disable
+   * @returns {Promise<Result>}
+   */
+  async maintenanceSet(maintenance_mode) {
+    const parameters = { "maintenance-mode": maintenance_mode };
+    return await this.#client.set(
+      `/nodes/${encodeURIComponent(this.#node)}/maintenance`,
+      parameters
+    );
+  }
+}
+
+/**
+ * Class PVEPlugins
+ */
+class PVEPlugins {
   /** @type {PveClient} */
   #client;
 
@@ -21910,523 +25005,15 @@ class PVEStorage {
     this.#client = client;
   }
 
-  /**
-   * Get ItemStorageStorage
-   * @param storage
-   * @returns {PVEItemStorageStorage}
-   */
-  get(storage) {
-    return new PVEItemStorageStorage(this.#client, storage);
-  }
-
-  /**
-   * Storage index.
-   * @param {string} [type] Only list storage of specific type
-   *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,pbs,rbd,zfs,zfspool
-   * @returns {Promise<Result>}
-   */
-  async index(type) {
-    const parameters = { type: type };
-    return await this.#client.get(`/storage`, parameters);
-  }
-  /**
-   * Create a new storage.
-   * @param {string} storage The storage identifier.
-   * @param {string} type Storage type.
-   *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,pbs,rbd,zfs,zfspool
-   * @param {string} [authsupported] Authsupported.
-   * @param {string} [base] Base volume. This volume is automatically activated.
-   * @param {string} [blocksize] ZFS block size
-   * @param {string} [bwlimit] Set I/O bandwidth limit for various operations (in KiB/s).
-   * @param {string} [comstar_hg] host group for comstar views
-   * @param {string} [comstar_tg] target group for comstar views
-   * @param {string} [content] Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs.
-   * @param {string} [content_dirs] Overrides for default content type directories.
-   * @param {boolean} [create_base_path] Create the base directory if it doesn't exist.
-   * @param {boolean} [create_subdirs] Populate the directory with the default structure.
-   * @param {string} [data_pool] Data Pool (for erasure coding only)
-   * @param {string} [datastore] Proxmox Backup Server datastore name.
-   * @param {boolean} [disable] Flag to disable the storage.
-   * @param {string} [domain] CIFS domain.
-   * @param {string} [encryption_key] Encryption key. Use 'autogen' to generate one automatically without passphrase.
-   * @param {string} [export_] NFS export path.
-   * @param {string} [fingerprint] Certificate SHA 256 fingerprint.
-   * @param {string} [format] Default image format.
-   *   Enum: raw,qcow2,subvol,vmdk
-   * @param {string} [fs_name] The Ceph filesystem name.
-   * @param {boolean} [fuse] Mount CephFS through FUSE.
-   * @param {string} [is_mountpoint] Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
-   * @param {string} [iscsiprovider] iscsi provider
-   * @param {string} [keyring] Client keyring contents (for external clusters).
-   * @param {boolean} [krbd] Always access rbd through krbd kernel module.
-   * @param {string} [lio_tpg] target portal group for Linux LIO targets
-   * @param {string} [master_pubkey] Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
-   * @param {number} [max_protected_backups] Maximal number of protected backups per guest. Use '-1' for unlimited.
-   * @param {boolean} [mkdir] Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
-   * @param {string} [monhost] IP addresses of monitors (for external clusters).
-   * @param {string} [mountpoint] mount point
-   * @param {string} [namespace] Namespace.
-   * @param {boolean} [nocow] Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
-   * @param {string} [nodes] List of nodes for which the storage configuration applies.
-   * @param {boolean} [nowritecache] disable write caching on the target
-   * @param {string} [options] NFS/CIFS mount options (see 'man nfs' or 'man mount.cifs')
-   * @param {string} [password] Password for accessing the share/datastore.
-   * @param {string} [path] File system path.
-   * @param {string} [pool] Pool.
-   * @param {number} [port] Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
-   * @param {string} [portal] iSCSI portal (IP or DNS name with optional port).
-   * @param {string} [preallocation] Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off.
-   *   Enum: off,metadata,falloc,full
-   * @param {string} [prune_backups] The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
-   * @param {boolean} [saferemove] Zero-out data when removing LVs.
-   * @param {number} [saferemove_stepsize] Wipe step size in MiB. It will be capped to the maximum supported by the storage.
-   *   Enum: 1,2,4,8,16,32
-   * @param {string} [saferemove_throughput] Wipe throughput (cstream -t parameter value).
-   * @param {string} [server] Server IP or DNS name.
-   * @param {string} [share] CIFS share.
-   * @param {boolean} [shared] Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
-   * @param {boolean} [skip_cert_verification] Disable TLS certificate verification, only enable on fully trusted networks!
-   * @param {string} [smbversion] SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server.
-   *   Enum: default,2.0,2.1,3,3.0,3.11
-   * @param {boolean} [snapshot_as_volume_chain] Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
-   * @param {boolean} [sparse] use sparse volumes
-   * @param {string} [subdir] Subdir to mount.
-   * @param {boolean} [tagged_only] Only list logical volumes tagged with 'pve-vm-ID'.
-   * @param {string} [target] iSCSI target.
-   * @param {string} [thinpool] LVM thin pool LV name.
-   * @param {string} [username] RBD Id.
-   * @param {string} [vgname] Volume group name.
-   * @param {string} [zfs_base_path] Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
-   * @returns {Promise<Result>}
-   */
-  async create(
-    storage,
-    type,
-    authsupported,
-    base,
-    blocksize,
-    bwlimit,
-    comstar_hg,
-    comstar_tg,
-    content,
-    content_dirs,
-    create_base_path,
-    create_subdirs,
-    data_pool,
-    datastore,
-    disable,
-    domain,
-    encryption_key,
-    export_,
-    fingerprint,
-    format,
-    fs_name,
-    fuse,
-    is_mountpoint,
-    iscsiprovider,
-    keyring,
-    krbd,
-    lio_tpg,
-    master_pubkey,
-    max_protected_backups,
-    mkdir,
-    monhost,
-    mountpoint,
-    namespace,
-    nocow,
-    nodes,
-    nowritecache,
-    options,
-    password,
-    path,
-    pool,
-    port,
-    portal,
-    preallocation,
-    prune_backups,
-    saferemove,
-    saferemove_stepsize,
-    saferemove_throughput,
-    server,
-    share,
-    shared,
-    skip_cert_verification,
-    smbversion,
-    snapshot_as_volume_chain,
-    sparse,
-    subdir,
-    tagged_only,
-    target,
-    thinpool,
-    username,
-    vgname,
-    zfs_base_path
-  ) {
-    const parameters = {
-      storage: storage,
-      type: type,
-      authsupported: authsupported,
-      base: base,
-      blocksize: blocksize,
-      bwlimit: bwlimit,
-      comstar_hg: comstar_hg,
-      comstar_tg: comstar_tg,
-      content: content,
-      "content-dirs": content_dirs,
-      "create-base-path": create_base_path,
-      "create-subdirs": create_subdirs,
-      "data-pool": data_pool,
-      datastore: datastore,
-      disable: disable,
-      domain: domain,
-      "encryption-key": encryption_key,
-      export: export_,
-      fingerprint: fingerprint,
-      format: format,
-      "fs-name": fs_name,
-      fuse: fuse,
-      is_mountpoint: is_mountpoint,
-      iscsiprovider: iscsiprovider,
-      keyring: keyring,
-      krbd: krbd,
-      lio_tpg: lio_tpg,
-      "master-pubkey": master_pubkey,
-      "max-protected-backups": max_protected_backups,
-      mkdir: mkdir,
-      monhost: monhost,
-      mountpoint: mountpoint,
-      namespace: namespace,
-      nocow: nocow,
-      nodes: nodes,
-      nowritecache: nowritecache,
-      options: options,
-      password: password,
-      path: path,
-      pool: pool,
-      port: port,
-      portal: portal,
-      preallocation: preallocation,
-      "prune-backups": prune_backups,
-      saferemove: saferemove,
-      "saferemove-stepsize": saferemove_stepsize,
-      saferemove_throughput: saferemove_throughput,
-      server: server,
-      share: share,
-      shared: shared,
-      "skip-cert-verification": skip_cert_verification,
-      smbversion: smbversion,
-      "snapshot-as-volume-chain": snapshot_as_volume_chain,
-      sparse: sparse,
-      subdir: subdir,
-      tagged_only: tagged_only,
-      target: target,
-      thinpool: thinpool,
-      username: username,
-      vgname: vgname,
-      "zfs-base-path": zfs_base_path,
-    };
-    return await this.#client.create(`/storage`, parameters);
-  }
-}
-/**
- * Class PVEItemStorageStorage
- */
-class PVEItemStorageStorage {
   #storage;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, storage) {
-    this.#client = client;
-    this.#storage = storage;
-  }
-
   /**
-   * Delete storage configuration.
-   * @returns {Promise<Result>}
+   * Get PluginsStorage
+   * @returns {PVEPluginsStorage}
    */
-  async delete_() {
-    return await this.#client.delete(`/storage/${encodeURIComponent(this.#storage)}`);
-  }
-  /**
-   * Read storage configuration.
-   * @returns {Promise<Result>}
-   */
-  async read() {
-    return await this.#client.get(`/storage/${encodeURIComponent(this.#storage)}`);
-  }
-  /**
-   * Update storage configuration.
-   * @param {string} [blocksize] ZFS block size
-   * @param {string} [bwlimit] Set I/O bandwidth limit for various operations (in KiB/s).
-   * @param {string} [comstar_hg] host group for comstar views
-   * @param {string} [comstar_tg] target group for comstar views
-   * @param {string} [content] Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs.
-   * @param {string} [content_dirs] Overrides for default content type directories.
-   * @param {boolean} [create_base_path] Create the base directory if it doesn't exist.
-   * @param {boolean} [create_subdirs] Populate the directory with the default structure.
-   * @param {string} [data_pool] Data Pool (for erasure coding only)
-   * @param {string} [delete_] A list of settings you want to delete.
-   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
-   * @param {boolean} [disable] Flag to disable the storage.
-   * @param {string} [domain] CIFS domain.
-   * @param {string} [encryption_key] Encryption key. Use 'autogen' to generate one automatically without passphrase.
-   * @param {string} [fingerprint] Certificate SHA 256 fingerprint.
-   * @param {string} [format] Default image format.
-   *   Enum: raw,qcow2,subvol,vmdk
-   * @param {string} [fs_name] The Ceph filesystem name.
-   * @param {boolean} [fuse] Mount CephFS through FUSE.
-   * @param {string} [is_mountpoint] Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
-   * @param {string} [keyring] Client keyring contents (for external clusters).
-   * @param {boolean} [krbd] Always access rbd through krbd kernel module.
-   * @param {string} [lio_tpg] target portal group for Linux LIO targets
-   * @param {string} [master_pubkey] Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
-   * @param {number} [max_protected_backups] Maximal number of protected backups per guest. Use '-1' for unlimited.
-   * @param {boolean} [mkdir] Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
-   * @param {string} [monhost] IP addresses of monitors (for external clusters).
-   * @param {string} [mountpoint] mount point
-   * @param {string} [namespace] Namespace.
-   * @param {boolean} [nocow] Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
-   * @param {string} [nodes] List of nodes for which the storage configuration applies.
-   * @param {boolean} [nowritecache] disable write caching on the target
-   * @param {string} [options] NFS/CIFS mount options (see 'man nfs' or 'man mount.cifs')
-   * @param {string} [password] Password for accessing the share/datastore.
-   * @param {string} [pool] Pool.
-   * @param {number} [port] Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
-   * @param {string} [preallocation] Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off.
-   *   Enum: off,metadata,falloc,full
-   * @param {string} [prune_backups] The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
-   * @param {boolean} [saferemove] Zero-out data when removing LVs.
-   * @param {number} [saferemove_stepsize] Wipe step size in MiB. It will be capped to the maximum supported by the storage.
-   *   Enum: 1,2,4,8,16,32
-   * @param {string} [saferemove_throughput] Wipe throughput (cstream -t parameter value).
-   * @param {string} [server] Server IP or DNS name.
-   * @param {boolean} [shared] Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
-   * @param {boolean} [skip_cert_verification] Disable TLS certificate verification, only enable on fully trusted networks!
-   * @param {string} [smbversion] SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server.
-   *   Enum: default,2.0,2.1,3,3.0,3.11
-   * @param {boolean} [snapshot_as_volume_chain] Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
-   * @param {boolean} [sparse] use sparse volumes
-   * @param {string} [subdir] Subdir to mount.
-   * @param {boolean} [tagged_only] Only list logical volumes tagged with 'pve-vm-ID'.
-   * @param {string} [username] RBD Id.
-   * @param {string} [zfs_base_path] Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
-   * @returns {Promise<Result>}
-   */
-  async update(
-    blocksize,
-    bwlimit,
-    comstar_hg,
-    comstar_tg,
-    content,
-    content_dirs,
-    create_base_path,
-    create_subdirs,
-    data_pool,
-    delete_,
-    digest,
-    disable,
-    domain,
-    encryption_key,
-    fingerprint,
-    format,
-    fs_name,
-    fuse,
-    is_mountpoint,
-    keyring,
-    krbd,
-    lio_tpg,
-    master_pubkey,
-    max_protected_backups,
-    mkdir,
-    monhost,
-    mountpoint,
-    namespace,
-    nocow,
-    nodes,
-    nowritecache,
-    options,
-    password,
-    pool,
-    port,
-    preallocation,
-    prune_backups,
-    saferemove,
-    saferemove_stepsize,
-    saferemove_throughput,
-    server,
-    shared,
-    skip_cert_verification,
-    smbversion,
-    snapshot_as_volume_chain,
-    sparse,
-    subdir,
-    tagged_only,
-    username,
-    zfs_base_path
-  ) {
-    const parameters = {
-      blocksize: blocksize,
-      bwlimit: bwlimit,
-      comstar_hg: comstar_hg,
-      comstar_tg: comstar_tg,
-      content: content,
-      "content-dirs": content_dirs,
-      "create-base-path": create_base_path,
-      "create-subdirs": create_subdirs,
-      "data-pool": data_pool,
-      delete: delete_,
-      digest: digest,
-      disable: disable,
-      domain: domain,
-      "encryption-key": encryption_key,
-      fingerprint: fingerprint,
-      format: format,
-      "fs-name": fs_name,
-      fuse: fuse,
-      is_mountpoint: is_mountpoint,
-      keyring: keyring,
-      krbd: krbd,
-      lio_tpg: lio_tpg,
-      "master-pubkey": master_pubkey,
-      "max-protected-backups": max_protected_backups,
-      mkdir: mkdir,
-      monhost: monhost,
-      mountpoint: mountpoint,
-      namespace: namespace,
-      nocow: nocow,
-      nodes: nodes,
-      nowritecache: nowritecache,
-      options: options,
-      password: password,
-      pool: pool,
-      port: port,
-      preallocation: preallocation,
-      "prune-backups": prune_backups,
-      saferemove: saferemove,
-      "saferemove-stepsize": saferemove_stepsize,
-      saferemove_throughput: saferemove_throughput,
-      server: server,
-      shared: shared,
-      "skip-cert-verification": skip_cert_verification,
-      smbversion: smbversion,
-      "snapshot-as-volume-chain": snapshot_as_volume_chain,
-      sparse: sparse,
-      subdir: subdir,
-      tagged_only: tagged_only,
-      username: username,
-      "zfs-base-path": zfs_base_path,
-    };
-    return await this.#client.set(`/storage/${encodeURIComponent(this.#storage)}`, parameters);
-  }
-}
-
-/**
- * Class PVEAccess
- */
-class PVEAccess {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  #users;
-  /**
-   * Get AccessUsers
-   * @returns {PVEAccessUsers}
-   */
-  get users() {
-    return this.#users == null ? (this.#users = new PVEAccessUsers(this.#client)) : this.#users;
-  }
-  #groups;
-  /**
-   * Get AccessGroups
-   * @returns {PVEAccessGroups}
-   */
-  get groups() {
-    return this.#groups == null ? (this.#groups = new PVEAccessGroups(this.#client)) : this.#groups;
-  }
-  #roles;
-  /**
-   * Get AccessRoles
-   * @returns {PVEAccessRoles}
-   */
-  get roles() {
-    return this.#roles == null ? (this.#roles = new PVEAccessRoles(this.#client)) : this.#roles;
-  }
-  #acl;
-  /**
-   * Get AccessAcl
-   * @returns {PVEAccessAcl}
-   */
-  get acl() {
-    return this.#acl == null ? (this.#acl = new PVEAccessAcl(this.#client)) : this.#acl;
-  }
-  #domains;
-  /**
-   * Get AccessDomains
-   * @returns {PVEAccessDomains}
-   */
-  get domains() {
-    return this.#domains == null
-      ? (this.#domains = new PVEAccessDomains(this.#client))
-      : this.#domains;
-  }
-  #openid;
-  /**
-   * Get AccessOpenid
-   * @returns {PVEAccessOpenid}
-   */
-  get openid() {
-    return this.#openid == null ? (this.#openid = new PVEAccessOpenid(this.#client)) : this.#openid;
-  }
-  #tfa;
-  /**
-   * Get AccessTfa
-   * @returns {PVEAccessTfa}
-   */
-  get tfa() {
-    return this.#tfa == null ? (this.#tfa = new PVEAccessTfa(this.#client)) : this.#tfa;
-  }
-  #ticket;
-  /**
-   * Get AccessTicket
-   * @returns {PVEAccessTicket}
-   */
-  get ticket() {
-    return this.#ticket == null ? (this.#ticket = new PVEAccessTicket(this.#client)) : this.#ticket;
-  }
-  #vncticket;
-  /**
-   * Get AccessVncticket
-   * @returns {PVEAccessVncticket}
-   */
-  get vncticket() {
-    return this.#vncticket == null
-      ? (this.#vncticket = new PVEAccessVncticket(this.#client))
-      : this.#vncticket;
-  }
-  #password;
-  /**
-   * Get AccessPassword
-   * @returns {PVEAccessPassword}
-   */
-  get password() {
-    return this.#password == null
-      ? (this.#password = new PVEAccessPassword(this.#client))
-      : this.#password;
-  }
-  #permissions;
-  /**
-   * Get AccessPermissions
-   * @returns {PVEAccessPermissions}
-   */
-  get permissions() {
-    return this.#permissions == null
-      ? (this.#permissions = new PVEAccessPermissions(this.#client))
-      : this.#permissions;
+  get storage() {
+    return this.#storage == null
+      ? (this.#storage = new PVEPluginsStorage(this.#client))
+      : this.#storage;
   }
 
   /**
@@ -22434,13 +25021,13 @@ class PVEAccess {
    * @returns {Promise<Result>}
    */
   async index() {
-    return await this.#client.get(`/access`);
+    return await this.#client.get(`/plugins`);
   }
 }
 /**
- * Class PVEAccessUsers
+ * Class PVEPluginsStorage
  */
-class PVEAccessUsers {
+class PVEPluginsStorage {
   /** @type {PveClient} */
   #client;
 
@@ -22448,918 +25035,15 @@ class PVEAccessUsers {
     this.#client = client;
   }
 
+  #plugin;
   /**
-   * Get ItemUsersAccessUserid
-   * @param userid
-   * @returns {PVEItemUsersAccessUserid}
+   * Get StoragePluginsPlugin
+   * @returns {PVEStoragePluginsPlugin}
    */
-  get(userid) {
-    return new PVEItemUsersAccessUserid(this.#client, userid);
-  }
-
-  /**
-   * User index.
-   * @param {boolean} [enabled] Optional filter for enable property.
-   * @param {boolean} [full] Include group and token information.
-   * @returns {Promise<Result>}
-   */
-  async index(enabled, full) {
-    const parameters = { enabled: enabled, full: full };
-    return await this.#client.get(`/access/users`, parameters);
-  }
-  /**
-   * Create new user.
-   * @param {string} userid Full User ID, in the `name@realm` format.
-   * @param {string} [comment]
-   * @param {string} [email]
-   * @param {boolean} [enable] Enable the account (default). You can set this to '0' to disable the account
-   * @param {number} [expire] Account expiration date (seconds since epoch). '0' means no expiration date.
-   * @param {string} [firstname]
-   * @param {string} [groups]
-   * @param {string} [keys] Keys for two factor auth (yubico).
-   * @param {string} [lastname]
-   * @param {string} [password] Initial password.
-   * @returns {Promise<Result>}
-   */
-  async createUser(
-    userid,
-    comment,
-    email,
-    enable,
-    expire,
-    firstname,
-    groups,
-    keys,
-    lastname,
-    password
-  ) {
-    const parameters = {
-      userid: userid,
-      comment: comment,
-      email: email,
-      enable: enable,
-      expire: expire,
-      firstname: firstname,
-      groups: groups,
-      keys: keys,
-      lastname: lastname,
-      password: password,
-    };
-    return await this.#client.create(`/access/users`, parameters);
-  }
-}
-/**
- * Class PVEItemUsersAccessUserid
- */
-class PVEItemUsersAccessUserid {
-  #userid;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, userid) {
-    this.#client = client;
-    this.#userid = userid;
-  }
-
-  #tfa;
-  /**
-   * Get UseridUsersAccessTfa
-   * @returns {PVEUseridUsersAccessTfa}
-   */
-  get tfa() {
-    return this.#tfa == null
-      ? (this.#tfa = new PVEUseridUsersAccessTfa(this.#client, this.#userid))
-      : this.#tfa;
-  }
-  #unlockTfa;
-  /**
-   * Get UseridUsersAccessUnlockTfa
-   * @returns {PVEUseridUsersAccessUnlockTfa}
-   */
-  get unlockTfa() {
-    return this.#unlockTfa == null
-      ? (this.#unlockTfa = new PVEUseridUsersAccessUnlockTfa(this.#client, this.#userid))
-      : this.#unlockTfa;
-  }
-  #token;
-  /**
-   * Get UseridUsersAccessToken
-   * @returns {PVEUseridUsersAccessToken}
-   */
-  get token() {
-    return this.#token == null
-      ? (this.#token = new PVEUseridUsersAccessToken(this.#client, this.#userid))
-      : this.#token;
-  }
-
-  /**
-   * Delete user.
-   * @returns {Promise<Result>}
-   */
-  async deleteUser() {
-    return await this.#client.delete(`/access/users/${encodeURIComponent(this.#userid)}`);
-  }
-  /**
-   * Get user configuration.
-   * @returns {Promise<Result>}
-   */
-  async readUser() {
-    return await this.#client.get(`/access/users/${encodeURIComponent(this.#userid)}`);
-  }
-  /**
-   * Update user configuration.
-   * @param {boolean} [append]
-   * @param {string} [comment]
-   * @param {string} [email]
-   * @param {boolean} [enable] Enable the account (default). You can set this to '0' to disable the account
-   * @param {number} [expire] Account expiration date (seconds since epoch). '0' means no expiration date.
-   * @param {string} [firstname]
-   * @param {string} [groups]
-   * @param {string} [keys] Keys for two factor auth (yubico).
-   * @param {string} [lastname]
-   * @returns {Promise<Result>}
-   */
-  async updateUser(append, comment, email, enable, expire, firstname, groups, keys, lastname) {
-    const parameters = {
-      append: append,
-      comment: comment,
-      email: email,
-      enable: enable,
-      expire: expire,
-      firstname: firstname,
-      groups: groups,
-      keys: keys,
-      lastname: lastname,
-    };
-    return await this.#client.set(`/access/users/${encodeURIComponent(this.#userid)}`, parameters);
-  }
-}
-/**
- * Class PVEUseridUsersAccessTfa
- */
-class PVEUseridUsersAccessTfa {
-  #userid;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, userid) {
-    this.#client = client;
-    this.#userid = userid;
-  }
-
-  /**
-   * Get user TFA types (Personal and Realm).
-   * @param {boolean} [multiple] Request all entries as an array.
-   * @returns {Promise<Result>}
-   */
-  async readUserTfaType(multiple) {
-    const parameters = { multiple: multiple };
-    return await this.#client.get(
-      `/access/users/${encodeURIComponent(this.#userid)}/tfa`,
-      parameters
-    );
-  }
-}
-
-/**
- * Class PVEUseridUsersAccessUnlockTfa
- */
-class PVEUseridUsersAccessUnlockTfa {
-  #userid;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, userid) {
-    this.#client = client;
-    this.#userid = userid;
-  }
-
-  /**
-   * Unlock a user's TFA authentication.
-   * @returns {Promise<Result>}
-   */
-  async unlockTfa() {
-    return await this.#client.set(`/access/users/${encodeURIComponent(this.#userid)}/unlock-tfa`);
-  }
-}
-
-/**
- * Class PVEUseridUsersAccessToken
- */
-class PVEUseridUsersAccessToken {
-  #userid;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, userid) {
-    this.#client = client;
-    this.#userid = userid;
-  }
-
-  /**
-   * Get ItemTokenUseridUsersAccessTokenid
-   * @param tokenid
-   * @returns {PVEItemTokenUseridUsersAccessTokenid}
-   */
-  get(tokenid) {
-    return new PVEItemTokenUseridUsersAccessTokenid(this.#client, this.#userid, tokenid);
-  }
-
-  /**
-   * Get user API tokens.
-   * @returns {Promise<Result>}
-   */
-  async tokenIndex() {
-    return await this.#client.get(`/access/users/${encodeURIComponent(this.#userid)}/token`);
-  }
-}
-/**
- * Class PVEItemTokenUseridUsersAccessTokenid
- */
-class PVEItemTokenUseridUsersAccessTokenid {
-  #userid;
-  #tokenid;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, userid, tokenid) {
-    this.#client = client;
-    this.#userid = userid;
-    this.#tokenid = tokenid;
-  }
-
-  /**
-   * Remove API token for a specific user.
-   * @returns {Promise<Result>}
-   */
-  async removeToken() {
-    return await this.#client.delete(
-      `/access/users/${encodeURIComponent(this.#userid)}/token/${encodeURIComponent(this.#tokenid)}`
-    );
-  }
-  /**
-   * Get specific API token information.
-   * @returns {Promise<Result>}
-   */
-  async readToken() {
-    return await this.#client.get(
-      `/access/users/${encodeURIComponent(this.#userid)}/token/${encodeURIComponent(this.#tokenid)}`
-    );
-  }
-  /**
-   * Generate a new API token for a specific user. NOTE: returns API token value, which needs to be stored as it cannot be retrieved afterwards!
-   * @param {string} [comment]
-   * @param {number} [expire] API token expiration date (seconds since epoch). '0' means no expiration date.
-   * @param {boolean} [privsep] Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
-   * @returns {Promise<Result>}
-   */
-  async generateToken(comment, expire, privsep) {
-    const parameters = { comment: comment, expire: expire, privsep: privsep };
-    return await this.#client.create(
-      `/access/users/${encodeURIComponent(this.#userid)}/token/${encodeURIComponent(this.#tokenid)}`,
-      parameters
-    );
-  }
-  /**
-   * Update API token for a specific user. NOTE: when 'regenerate' is set, the returned token value needs to be stored as it cannot be retrieved afterwards!
-   * @param {string} [comment]
-   * @param {string} [delete_] A list of settings you want to delete.
-   * @param {number} [expire] API token expiration date (seconds since epoch). '0' means no expiration date.
-   * @param {boolean} [privsep] Restrict API token privileges with separate ACLs (default), or give full privileges of corresponding user.
-   * @param {boolean} [regenerate] Regenerate the token's secret value. All users of the previous secret will lose access after this operation.
-   * @returns {Promise<Result>}
-   */
-  async updateTokenInfo(comment, delete_, expire, privsep, regenerate) {
-    const parameters = {
-      comment: comment,
-      delete: delete_,
-      expire: expire,
-      privsep: privsep,
-      regenerate: regenerate,
-    };
-    return await this.#client.set(
-      `/access/users/${encodeURIComponent(this.#userid)}/token/${encodeURIComponent(this.#tokenid)}`,
-      parameters
-    );
-  }
-}
-
-/**
- * Class PVEAccessGroups
- */
-class PVEAccessGroups {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * Get ItemGroupsAccessGroupid
-   * @param groupid
-   * @returns {PVEItemGroupsAccessGroupid}
-   */
-  get(groupid) {
-    return new PVEItemGroupsAccessGroupid(this.#client, groupid);
-  }
-
-  /**
-   * Group index.
-   * @returns {Promise<Result>}
-   */
-  async index() {
-    return await this.#client.get(`/access/groups`);
-  }
-  /**
-   * Create new group.
-   * @param {string} groupid
-   * @param {string} [comment]
-   * @returns {Promise<Result>}
-   */
-  async createGroup(groupid, comment) {
-    const parameters = { groupid: groupid, comment: comment };
-    return await this.#client.create(`/access/groups`, parameters);
-  }
-}
-/**
- * Class PVEItemGroupsAccessGroupid
- */
-class PVEItemGroupsAccessGroupid {
-  #groupid;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, groupid) {
-    this.#client = client;
-    this.#groupid = groupid;
-  }
-
-  /**
-   * Delete group.
-   * @returns {Promise<Result>}
-   */
-  async deleteGroup() {
-    return await this.#client.delete(`/access/groups/${encodeURIComponent(this.#groupid)}`);
-  }
-  /**
-   * Get group configuration.
-   * @returns {Promise<Result>}
-   */
-  async readGroup() {
-    return await this.#client.get(`/access/groups/${encodeURIComponent(this.#groupid)}`);
-  }
-  /**
-   * Update group data.
-   * @param {string} [comment]
-   * @returns {Promise<Result>}
-   */
-  async updateGroup(comment) {
-    const parameters = { comment: comment };
-    return await this.#client.set(
-      `/access/groups/${encodeURIComponent(this.#groupid)}`,
-      parameters
-    );
-  }
-}
-
-/**
- * Class PVEAccessRoles
- */
-class PVEAccessRoles {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * Get ItemRolesAccessRoleid
-   * @param roleid
-   * @returns {PVEItemRolesAccessRoleid}
-   */
-  get(roleid) {
-    return new PVEItemRolesAccessRoleid(this.#client, roleid);
-  }
-
-  /**
-   * Role index.
-   * @returns {Promise<Result>}
-   */
-  async index() {
-    return await this.#client.get(`/access/roles`);
-  }
-  /**
-   * Create new role.
-   * @param {string} roleid
-   * @param {string} [privs]
-   * @returns {Promise<Result>}
-   */
-  async createRole(roleid, privs) {
-    const parameters = { roleid: roleid, privs: privs };
-    return await this.#client.create(`/access/roles`, parameters);
-  }
-}
-/**
- * Class PVEItemRolesAccessRoleid
- */
-class PVEItemRolesAccessRoleid {
-  #roleid;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, roleid) {
-    this.#client = client;
-    this.#roleid = roleid;
-  }
-
-  /**
-   * Delete role.
-   * @returns {Promise<Result>}
-   */
-  async deleteRole() {
-    return await this.#client.delete(`/access/roles/${encodeURIComponent(this.#roleid)}`);
-  }
-  /**
-   * Get role configuration.
-   * @returns {Promise<Result>}
-   */
-  async readRole() {
-    return await this.#client.get(`/access/roles/${encodeURIComponent(this.#roleid)}`);
-  }
-  /**
-   * Update an existing role.
-   * @param {boolean} [append]
-   * @param {string} [privs]
-   * @returns {Promise<Result>}
-   */
-  async updateRole(append, privs) {
-    const parameters = { append: append, privs: privs };
-    return await this.#client.set(`/access/roles/${encodeURIComponent(this.#roleid)}`, parameters);
-  }
-}
-
-/**
- * Class PVEAccessAcl
- */
-class PVEAccessAcl {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * Get Access Control List (ACLs).
-   * @returns {Promise<Result>}
-   */
-  async readAcl() {
-    return await this.#client.get(`/access/acl`);
-  }
-  /**
-   * Update Access Control List (add or remove permissions).
-   * @param {string} path Access control path
-   * @param {string} roles List of roles.
-   * @param {boolean} [delete_] Remove permissions (instead of adding it).
-   * @param {string} [groups] List of groups.
-   * @param {boolean} [propagate] Allow to propagate (inherit) permissions.
-   * @param {string} [tokens] List of API tokens.
-   * @param {string} [users] List of users.
-   * @returns {Promise<Result>}
-   */
-  async updateAcl(path, roles, delete_, groups, propagate, tokens, users) {
-    const parameters = {
-      path: path,
-      roles: roles,
-      delete: delete_,
-      groups: groups,
-      propagate: propagate,
-      tokens: tokens,
-      users: users,
-    };
-    return await this.#client.set(`/access/acl`, parameters);
-  }
-}
-
-/**
- * Class PVEAccessDomains
- */
-class PVEAccessDomains {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * Get ItemDomainsAccessRealm
-   * @param realm
-   * @returns {PVEItemDomainsAccessRealm}
-   */
-  get(realm) {
-    return new PVEItemDomainsAccessRealm(this.#client, realm);
-  }
-
-  /**
-   * Authentication domain index.
-   * @returns {Promise<Result>}
-   */
-  async index() {
-    return await this.#client.get(`/access/domains`);
-  }
-  /**
-   * Add an authentication server.
-   * @param {string} realm Authentication domain ID
-   * @param {string} type Realm type.
-   *   Enum: ad,ldap,openid,pam,pve
-   * @param {string} [acr_values] Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
-   * @param {string} [audiences] A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
-   * @param {boolean} [autocreate] Automatically create users if they do not exist.
-   * @param {string} [base_dn] LDAP base domain name
-   * @param {string} [bind_dn] LDAP bind domain name
-   * @param {string} [capath] Path to the CA certificate store
-   * @param {boolean} [case_sensitive] username is case-sensitive
-   * @param {string} [cert] Path to the client certificate
-   * @param {string} [certkey] Path to the client certificate key
-   * @param {boolean} [check_connection] Check bind connection to the server.
-   * @param {string} [client_id] OpenID Client ID
-   * @param {string} [client_key] OpenID Client Key
-   * @param {string} [comment] Description.
-   * @param {boolean} [default_] Use this as default realm
-   * @param {string} [domain] AD domain name
-   * @param {string} [filter] LDAP filter for user sync.
-   * @param {string} [group_classes] The objectclasses for groups.
-   * @param {string} [group_dn] LDAP base domain name for group sync. If not set, the base_dn will be used.
-   * @param {string} [group_filter] LDAP filter for group sync.
-   * @param {string} [group_name_attr] LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
-   * @param {boolean} [groups_autocreate] Automatically create groups if they do not exist.
-   * @param {string} [groups_claim] OpenID claim used to retrieve groups with.
-   * @param {boolean} [groups_overwrite] All groups will be overwritten for the user on login.
-   * @param {string} [issuer_url] OpenID Issuer Url
-   * @param {string} [mode] LDAP protocol mode.
-   *   Enum: ldap,ldaps,ldap+starttls
-   * @param {string} [password] LDAP bind password. Will be stored in '/etc/pve/priv/realm/&lt;REALM&gt;.pw'.
-   * @param {number} [port] Server port.
-   * @param {string} [prompt] Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
-   * @param {boolean} [query_userinfo] Enables querying the userinfo endpoint for claims values.
-   * @param {string} [scopes] Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
-   * @param {boolean} [secure] Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
-   * @param {string} [server1] Server IP address (or DNS name)
-   * @param {string} [server2] Fallback Server IP address (or DNS name)
-   * @param {string} [sslversion] LDAPS TLS/SSL version. It's not recommended to use version older than 1.2!
-   *   Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
-   * @param {string} [sync_defaults_options] The default options for behavior of synchronizations.
-   * @param {string} [sync_attributes] Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
-   * @param {string} [tfa] Use Two-factor authentication.
-   * @param {string} [user_attr] LDAP user attribute name
-   * @param {string} [user_classes] The objectclasses for users.
-   * @param {string} [username_claim] OpenID claim used to generate the unique username.
-   * @param {boolean} [verify] Verify the server's SSL certificate
-   * @returns {Promise<Result>}
-   */
-  async create(
-    realm,
-    type,
-    acr_values,
-    audiences,
-    autocreate,
-    base_dn,
-    bind_dn,
-    capath,
-    case_sensitive,
-    cert,
-    certkey,
-    check_connection,
-    client_id,
-    client_key,
-    comment,
-    default_,
-    domain,
-    filter,
-    group_classes,
-    group_dn,
-    group_filter,
-    group_name_attr,
-    groups_autocreate,
-    groups_claim,
-    groups_overwrite,
-    issuer_url,
-    mode,
-    password,
-    port,
-    prompt,
-    query_userinfo,
-    scopes,
-    secure,
-    server1,
-    server2,
-    sslversion,
-    sync_defaults_options,
-    sync_attributes,
-    tfa,
-    user_attr,
-    user_classes,
-    username_claim,
-    verify
-  ) {
-    const parameters = {
-      realm: realm,
-      type: type,
-      "acr-values": acr_values,
-      audiences: audiences,
-      autocreate: autocreate,
-      base_dn: base_dn,
-      bind_dn: bind_dn,
-      capath: capath,
-      "case-sensitive": case_sensitive,
-      cert: cert,
-      certkey: certkey,
-      "check-connection": check_connection,
-      "client-id": client_id,
-      "client-key": client_key,
-      comment: comment,
-      default: default_,
-      domain: domain,
-      filter: filter,
-      group_classes: group_classes,
-      group_dn: group_dn,
-      group_filter: group_filter,
-      group_name_attr: group_name_attr,
-      "groups-autocreate": groups_autocreate,
-      "groups-claim": groups_claim,
-      "groups-overwrite": groups_overwrite,
-      "issuer-url": issuer_url,
-      mode: mode,
-      password: password,
-      port: port,
-      prompt: prompt,
-      "query-userinfo": query_userinfo,
-      scopes: scopes,
-      secure: secure,
-      server1: server1,
-      server2: server2,
-      sslversion: sslversion,
-      "sync-defaults-options": sync_defaults_options,
-      sync_attributes: sync_attributes,
-      tfa: tfa,
-      user_attr: user_attr,
-      user_classes: user_classes,
-      "username-claim": username_claim,
-      verify: verify,
-    };
-    return await this.#client.create(`/access/domains`, parameters);
-  }
-}
-/**
- * Class PVEItemDomainsAccessRealm
- */
-class PVEItemDomainsAccessRealm {
-  #realm;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, realm) {
-    this.#client = client;
-    this.#realm = realm;
-  }
-
-  #sync;
-  /**
-   * Get RealmDomainsAccessSync
-   * @returns {PVERealmDomainsAccessSync}
-   */
-  get sync() {
-    return this.#sync == null
-      ? (this.#sync = new PVERealmDomainsAccessSync(this.#client, this.#realm))
-      : this.#sync;
-  }
-
-  /**
-   * Delete an authentication server.
-   * @returns {Promise<Result>}
-   */
-  async delete_() {
-    return await this.#client.delete(`/access/domains/${encodeURIComponent(this.#realm)}`);
-  }
-  /**
-   * Get auth server configuration.
-   * @returns {Promise<Result>}
-   */
-  async read() {
-    return await this.#client.get(`/access/domains/${encodeURIComponent(this.#realm)}`);
-  }
-  /**
-   * Update authentication server settings.
-   * @param {string} [acr_values] Specifies the Authentication Context Class Reference values that theAuthorization Server is being requested to use for the Auth Request.
-   * @param {string} [audiences] A list of audiences that the OpenID Issuer may include that are accepted in addition to 'client-id'.
-   * @param {boolean} [autocreate] Automatically create users if they do not exist.
-   * @param {string} [base_dn] LDAP base domain name
-   * @param {string} [bind_dn] LDAP bind domain name
-   * @param {string} [capath] Path to the CA certificate store
-   * @param {boolean} [case_sensitive] username is case-sensitive
-   * @param {string} [cert] Path to the client certificate
-   * @param {string} [certkey] Path to the client certificate key
-   * @param {boolean} [check_connection] Check bind connection to the server.
-   * @param {string} [client_id] OpenID Client ID
-   * @param {string} [client_key] OpenID Client Key
-   * @param {string} [comment] Description.
-   * @param {boolean} [default_] Use this as default realm
-   * @param {string} [delete_] A list of settings you want to delete.
-   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
-   * @param {string} [domain] AD domain name
-   * @param {string} [filter] LDAP filter for user sync.
-   * @param {string} [group_classes] The objectclasses for groups.
-   * @param {string} [group_dn] LDAP base domain name for group sync. If not set, the base_dn will be used.
-   * @param {string} [group_filter] LDAP filter for group sync.
-   * @param {string} [group_name_attr] LDAP attribute representing a groups name. If not set or found, the first value of the DN will be used as name.
-   * @param {boolean} [groups_autocreate] Automatically create groups if they do not exist.
-   * @param {string} [groups_claim] OpenID claim used to retrieve groups with.
-   * @param {boolean} [groups_overwrite] All groups will be overwritten for the user on login.
-   * @param {string} [issuer_url] OpenID Issuer Url
-   * @param {string} [mode] LDAP protocol mode.
-   *   Enum: ldap,ldaps,ldap+starttls
-   * @param {string} [password] LDAP bind password. Will be stored in '/etc/pve/priv/realm/&lt;REALM&gt;.pw'.
-   * @param {number} [port] Server port.
-   * @param {string} [prompt] Specifies whether the Authorization Server prompts the End-User for reauthentication and consent.
-   * @param {boolean} [query_userinfo] Enables querying the userinfo endpoint for claims values.
-   * @param {string} [scopes] Specifies the scopes (user details) that should be authorized and returned, for example 'email' or 'profile'.
-   * @param {boolean} [secure] Use secure LDAPS protocol. DEPRECATED: use 'mode' instead.
-   * @param {string} [server1] Server IP address (or DNS name)
-   * @param {string} [server2] Fallback Server IP address (or DNS name)
-   * @param {string} [sslversion] LDAPS TLS/SSL version. It's not recommended to use version older than 1.2!
-   *   Enum: tlsv1,tlsv1_1,tlsv1_2,tlsv1_3
-   * @param {string} [sync_defaults_options] The default options for behavior of synchronizations.
-   * @param {string} [sync_attributes] Comma separated list of key=value pairs for specifying which LDAP attributes map to which PVE user field. For example, to map the LDAP attribute 'mail' to PVEs 'email', write  'email=mail'. By default, each PVE user field is represented  by an LDAP attribute of the same name.
-   * @param {string} [tfa] Use Two-factor authentication.
-   * @param {string} [user_attr] LDAP user attribute name
-   * @param {string} [user_classes] The objectclasses for users.
-   * @param {boolean} [verify] Verify the server's SSL certificate
-   * @returns {Promise<Result>}
-   */
-  async update(
-    acr_values,
-    audiences,
-    autocreate,
-    base_dn,
-    bind_dn,
-    capath,
-    case_sensitive,
-    cert,
-    certkey,
-    check_connection,
-    client_id,
-    client_key,
-    comment,
-    default_,
-    delete_,
-    digest,
-    domain,
-    filter,
-    group_classes,
-    group_dn,
-    group_filter,
-    group_name_attr,
-    groups_autocreate,
-    groups_claim,
-    groups_overwrite,
-    issuer_url,
-    mode,
-    password,
-    port,
-    prompt,
-    query_userinfo,
-    scopes,
-    secure,
-    server1,
-    server2,
-    sslversion,
-    sync_defaults_options,
-    sync_attributes,
-    tfa,
-    user_attr,
-    user_classes,
-    verify
-  ) {
-    const parameters = {
-      "acr-values": acr_values,
-      audiences: audiences,
-      autocreate: autocreate,
-      base_dn: base_dn,
-      bind_dn: bind_dn,
-      capath: capath,
-      "case-sensitive": case_sensitive,
-      cert: cert,
-      certkey: certkey,
-      "check-connection": check_connection,
-      "client-id": client_id,
-      "client-key": client_key,
-      comment: comment,
-      default: default_,
-      delete: delete_,
-      digest: digest,
-      domain: domain,
-      filter: filter,
-      group_classes: group_classes,
-      group_dn: group_dn,
-      group_filter: group_filter,
-      group_name_attr: group_name_attr,
-      "groups-autocreate": groups_autocreate,
-      "groups-claim": groups_claim,
-      "groups-overwrite": groups_overwrite,
-      "issuer-url": issuer_url,
-      mode: mode,
-      password: password,
-      port: port,
-      prompt: prompt,
-      "query-userinfo": query_userinfo,
-      scopes: scopes,
-      secure: secure,
-      server1: server1,
-      server2: server2,
-      sslversion: sslversion,
-      "sync-defaults-options": sync_defaults_options,
-      sync_attributes: sync_attributes,
-      tfa: tfa,
-      user_attr: user_attr,
-      user_classes: user_classes,
-      verify: verify,
-    };
-    return await this.#client.set(`/access/domains/${encodeURIComponent(this.#realm)}`, parameters);
-  }
-}
-/**
- * Class PVERealmDomainsAccessSync
- */
-class PVERealmDomainsAccessSync {
-  #realm;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, realm) {
-    this.#client = client;
-    this.#realm = realm;
-  }
-
-  /**
-   * Syncs users and/or groups from the configured LDAP to user.cfg. NOTE: Synced groups will have the name 'name-$realm', so make sure those groups do not exist to prevent overwriting.
-   * @param {boolean} [dry_run] If set, does not write anything.
-   * @param {boolean} [enable_new] Enable newly synced users immediately.
-   * @param {boolean} [full] DEPRECATED: use 'remove-vanished' instead. If set, uses the LDAP Directory as source of truth, deleting users or groups not returned from the sync and removing all locally modified properties of synced users. If not set, only syncs information which is present in the synced data, and does not delete or modify anything else.
-   * @param {boolean} [purge] DEPRECATED: use 'remove-vanished' instead. Remove ACLs for users or groups which were removed from the config during a sync.
-   * @param {string} [remove_vanished] A semicolon-separated list of things to remove when they or the user vanishes during a sync. The following values are possible: 'entry' removes the user/group when not returned from the sync. 'properties' removes the set properties on existing user/group that do not appear in the source (even custom ones). 'acl' removes acls when the user/group is not returned from the sync. Instead of a list it also can be 'none' (the default).
-   * @param {string} [scope] Select what to sync.
-   *   Enum: users,groups,both
-   * @returns {Promise<Result>}
-   */
-  async sync(dry_run, enable_new, full, purge, remove_vanished, scope) {
-    const parameters = {
-      "dry-run": dry_run,
-      "enable-new": enable_new,
-      full: full,
-      purge: purge,
-      "remove-vanished": remove_vanished,
-      scope: scope,
-    };
-    return await this.#client.create(
-      `/access/domains/${encodeURIComponent(this.#realm)}/sync`,
-      parameters
-    );
-  }
-}
-
-/**
- * Class PVEAccessOpenid
- */
-class PVEAccessOpenid {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  #authUrl;
-  /**
-   * Get OpenidAccessAuthUrl
-   * @returns {PVEOpenidAccessAuthUrl}
-   */
-  get authUrl() {
-    return this.#authUrl == null
-      ? (this.#authUrl = new PVEOpenidAccessAuthUrl(this.#client))
-      : this.#authUrl;
-  }
-  #login;
-  /**
-   * Get OpenidAccessLogin
-   * @returns {PVEOpenidAccessLogin}
-   */
-  get login() {
-    return this.#login == null
-      ? (this.#login = new PVEOpenidAccessLogin(this.#client))
-      : this.#login;
+  get plugin() {
+    return this.#plugin == null
+      ? (this.#plugin = new PVEStoragePluginsPlugin(this.#client))
+      : this.#plugin;
   }
 
   /**
@@ -23367,13 +25051,13 @@ class PVEAccessOpenid {
    * @returns {Promise<Result>}
    */
   async index() {
-    return await this.#client.get(`/access/openid`);
+    return await this.#client.get(`/plugins/storage`);
   }
 }
 /**
- * Class PVEOpenidAccessAuthUrl
+ * Class PVEStoragePluginsPlugin
  */
-class PVEOpenidAccessAuthUrl {
+class PVEStoragePluginsPlugin {
   /** @type {PveClient} */
   #client;
 
@@ -23382,298 +25066,44 @@ class PVEOpenidAccessAuthUrl {
   }
 
   /**
-   * Get the OpenId Authorization Url for the specified realm.
-   * @param {string} realm Authentication domain ID
-   * @param {string} redirect_url Redirection Url. The client should set this to the used server url (location.origin).
-   * @returns {Promise<Result>}
+   * Get ItemPluginStoragePluginsType
+   * @param type
+   * @returns {PVEItemPluginStoragePluginsType}
    */
-  async authUrl(realm, redirect_url) {
-    const parameters = { realm: realm, "redirect-url": redirect_url };
-    return await this.#client.create(`/access/openid/auth-url`, parameters);
-  }
-}
-
-/**
- * Class PVEOpenidAccessLogin
- */
-class PVEOpenidAccessLogin {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
+  get(type) {
+    return new PVEItemPluginStoragePluginsType(this.#client, type);
   }
 
   /**
-   * Verify OpenID authorization code and create a ticket.
-   * @param {string} code OpenId authorization code.
-   * @param {string} redirect_url Redirection Url. The client should set this to the used server url (location.origin).
-   * @param {string} state OpenId state.
+   * List all available storage plugins and their metadata.
+   * @param {string} [origin] Only list plugins of this origin.
+   *   Enum: builtin,custom
    * @returns {Promise<Result>}
    */
-  async login(code, redirect_url, state) {
-    const parameters = { code: code, "redirect-url": redirect_url, state: state };
-    return await this.#client.create(`/access/openid/login`, parameters);
-  }
-}
-
-/**
- * Class PVEAccessTfa
- */
-class PVEAccessTfa {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * Get ItemTfaAccessUserid
-   * @param userid
-   * @returns {PVEItemTfaAccessUserid}
-   */
-  get(userid) {
-    return new PVEItemTfaAccessUserid(this.#client, userid);
-  }
-
-  /**
-   * List TFA configurations of users.
-   * @returns {Promise<Result>}
-   */
-  async listTfa() {
-    return await this.#client.get(`/access/tfa`);
+  async index(origin) {
+    const parameters = { origin: origin };
+    return await this.#client.get(`/plugins/storage/plugin`, parameters);
   }
 }
 /**
- * Class PVEItemTfaAccessUserid
+ * Class PVEItemPluginStoragePluginsType
  */
-class PVEItemTfaAccessUserid {
-  #userid;
+class PVEItemPluginStoragePluginsType {
+  #type;
   /** @type {PveClient} */
   #client;
 
-  constructor(client, userid) {
+  constructor(client, type) {
     this.#client = client;
-    this.#userid = userid;
+    this.#type = type;
   }
 
   /**
-   * Get ItemUseridTfaAccessId
-   * @param id
-   * @returns {PVEItemUseridTfaAccessId}
-   */
-  get(id) {
-    return new PVEItemUseridTfaAccessId(this.#client, this.#userid, id);
-  }
-
-  /**
-   * List TFA configurations of users.
+   * Fetch metadata of a storage plugin.
    * @returns {Promise<Result>}
    */
-  async listUserTfa() {
-    return await this.#client.get(`/access/tfa/${encodeURIComponent(this.#userid)}`);
-  }
-  /**
-   * Add a TFA entry for a user.
-   * @param {string} type TFA Entry Type.
-   *   Enum: totp,u2f,webauthn,recovery,yubico
-   * @param {string} [challenge] When responding to a u2f challenge: the original challenge string
-   * @param {string} [description] A description to distinguish multiple entries from one another
-   * @param {string} [password] The current password of the user performing the change.
-   * @param {string} [totp] A totp URI.
-   * @param {string} [value] The current value for the provided totp URI, or a Webauthn/U2F challenge response
-   * @returns {Promise<Result>}
-   */
-  async addTfaEntry(type, challenge, description, password, totp, value) {
-    const parameters = {
-      type: type,
-      challenge: challenge,
-      description: description,
-      password: password,
-      totp: totp,
-      value: value,
-    };
-    return await this.#client.create(`/access/tfa/${encodeURIComponent(this.#userid)}`, parameters);
-  }
-}
-/**
- * Class PVEItemUseridTfaAccessId
- */
-class PVEItemUseridTfaAccessId {
-  #userid;
-  #id;
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client, userid, id) {
-    this.#client = client;
-    this.#userid = userid;
-    this.#id = id;
-  }
-
-  /**
-   * Delete a TFA entry by ID.
-   * @param {string} [password] The current password of the user performing the change.
-   * @returns {Promise<Result>}
-   */
-  async deleteTfa(password) {
-    const parameters = { password: password };
-    return await this.#client.delete(
-      `/access/tfa/${encodeURIComponent(this.#userid)}/${encodeURIComponent(this.#id)}`,
-      parameters
-    );
-  }
-  /**
-   * Fetch a requested TFA entry if present.
-   * @returns {Promise<Result>}
-   */
-  async getTfaEntry() {
-    return await this.#client.get(
-      `/access/tfa/${encodeURIComponent(this.#userid)}/${encodeURIComponent(this.#id)}`
-    );
-  }
-  /**
-   * Add a TFA entry for a user.
-   * @param {string} [description] A description to distinguish multiple entries from one another
-   * @param {boolean} [enable] Whether the entry should be enabled for login.
-   * @param {string} [password] The current password of the user performing the change.
-   * @returns {Promise<Result>}
-   */
-  async updateTfaEntry(description, enable, password) {
-    const parameters = { description: description, enable: enable, password: password };
-    return await this.#client.set(
-      `/access/tfa/${encodeURIComponent(this.#userid)}/${encodeURIComponent(this.#id)}`,
-      parameters
-    );
-  }
-}
-
-/**
- * Class PVEAccessTicket
- */
-class PVEAccessTicket {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * Dummy. Useful for formatters which want to provide a login page.
-   * @returns {Promise<Result>}
-   */
-  async getTicket() {
-    return await this.#client.get(`/access/ticket`);
-  }
-  /**
-   * Create or verify authentication ticket.
-   * @param {string} password The secret password. This can also be a valid ticket.
-   * @param {string} username User name
-   * @param {boolean} [new_format] This parameter is now ignored and assumed to be 1.
-   * @param {string} [otp] One-time password for Two-factor authentication.
-   * @param {string} [path] Verify ticket, and check if user have access 'privs' on 'path'
-   * @param {string} [privs] Verify ticket, and check if user have access 'privs' on 'path'
-   * @param {string} [realm] You can optionally pass the realm using this parameter. Normally the realm is simply added to the username &lt;username&gt;@&lt;realm&gt;.
-   * @param {string} [tfa_challenge] The signed TFA challenge string the user wants to respond to.
-   * @returns {Promise<Result>}
-   */
-  async createTicket(password, username, new_format, otp, path, privs, realm, tfa_challenge) {
-    const parameters = {
-      password: password,
-      username: username,
-      "new-format": new_format,
-      otp: otp,
-      path: path,
-      privs: privs,
-      realm: realm,
-      "tfa-challenge": tfa_challenge,
-    };
-    return await this.#client.create(`/access/ticket`, parameters);
-  }
-}
-
-/**
- * Class PVEAccessVncticket
- */
-class PVEAccessVncticket {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * verify VNC authentication ticket.
-   * @param {string} authid UserId or token
-   * @param {string} path Verify ticket, and check if user have access 'privs' on 'path'
-   * @param {string} privs Verify ticket, and check if user have access 'privs' on 'path'
-   * @param {string} vncticket The VNC ticket.
-   * @param {number} [port] Verify that the ticket is valid for this port.
-   * @returns {Promise<Result>}
-   */
-  async verifyVncTicket(authid, path, privs, vncticket, port) {
-    const parameters = {
-      authid: authid,
-      path: path,
-      privs: privs,
-      vncticket: vncticket,
-      port: port,
-    };
-    return await this.#client.create(`/access/vncticket`, parameters);
-  }
-}
-
-/**
- * Class PVEAccessPassword
- */
-class PVEAccessPassword {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * Change user password.
-   * @param {string} password The new password.
-   * @param {string} userid Full User ID, in the `name@realm` format.
-   * @param {string} [confirmation_password] The current password of the user performing the change.
-   * @returns {Promise<Result>}
-   */
-  async changePassword(password, userid, confirmation_password) {
-    const parameters = {
-      password: password,
-      userid: userid,
-      "confirmation-password": confirmation_password,
-    };
-    return await this.#client.set(`/access/password`, parameters);
-  }
-}
-
-/**
- * Class PVEAccessPermissions
- */
-class PVEAccessPermissions {
-  /** @type {PveClient} */
-  #client;
-
-  constructor(client) {
-    this.#client = client;
-  }
-
-  /**
-   * Retrieve effective permissions of given user/token.
-   * @param {string} [path] Only dump this specific path, not the whole tree.
-   * @param {string} [userid] User ID or full API token ID
-   * @returns {Promise<Result>}
-   */
-  async permissions(path, userid) {
-    const parameters = { path: path, userid: userid };
-    return await this.#client.get(`/access/permissions`, parameters);
+  async info() {
+    return await this.#client.get(`/plugins/storage/plugin/${encodeURIComponent(this.#type)}`);
   }
 }
 
@@ -23710,11 +25140,14 @@ class PVEPools {
    * List pools or get pool configuration.
    * @param {string} [poolid]
    * @param {string} [type]
-   *   Enum: qemu,lxc,storage
+   *   Enum: qemu,lxc,storage,network
    * @returns {Promise<Result>}
    */
   async index(poolid, type) {
-    const parameters = { poolid: poolid, type: type };
+    const parameters = {
+      poolid: poolid,
+      type: type,
+    };
     return await this.#client.get(`/pools`, parameters);
   }
   /**
@@ -23724,7 +25157,10 @@ class PVEPools {
    * @returns {Promise<Result>}
    */
   async createPool(poolid, comment) {
-    const parameters = { poolid: poolid, comment: comment };
+    const parameters = {
+      poolid: poolid,
+      comment: comment,
+    };
     return await this.#client.create(`/pools`, parameters);
   }
   /**
@@ -23732,17 +25168,19 @@ class PVEPools {
    * @param {string} poolid
    * @param {boolean} [allow_move] Allow adding a guest even if already in another pool. The guest will be removed from its current pool and added to this one.
    * @param {string} [comment]
-   * @param {boolean} [delete_] Remove the passed VMIDs and/or storage IDs instead of adding them.
+   * @param {boolean} [delete_] Remove the passed VMIDs, storage IDs and/or network resources instead of adding them.
+   * @param {string} [network] List of network resources to add or remove from this pool. 'vnet/&lt;zone&gt;/&lt;vnet&gt;' allows network devices on the VNet without VLAN tag or trunks, a trailing '/&lt;tag&gt;' allows that VLAN tag, and '/*' allows the VNet with or without any VLAN tag. This only controls the network device configuration, a device without VLAN tag can still carry tagged guest traffic on a VLAN-aware VNet.
    * @param {string} [storage] List of storage IDs to add or remove from this pool.
    * @param {string} [vms] List of guest VMIDs to add or remove from this pool.
    * @returns {Promise<Result>}
    */
-  async updatePool(poolid, allow_move, comment, delete_, storage, vms) {
+  async updatePool(poolid, allow_move, comment, delete_, network, storage, vms) {
     const parameters = {
       poolid: poolid,
       "allow-move": allow_move,
       comment: comment,
       delete: delete_,
+      network: network,
       storage: storage,
       vms: vms,
     };
@@ -23772,7 +25210,7 @@ class PVEItemPoolsPoolid {
   /**
    * Get pool configuration (deprecated, no support for nested pools, use 'GET /pools/?poolid={poolid}').
    * @param {string} [type]
-   *   Enum: qemu,lxc,storage
+   *   Enum: qemu,lxc,storage,network
    * @returns {Promise<Result>}
    */
   async readPool(type) {
@@ -23783,20 +25221,471 @@ class PVEItemPoolsPoolid {
    * Update pool data (deprecated, no support for nested pools - use 'PUT /pools/?poolid={poolid}' instead).
    * @param {boolean} [allow_move] Allow adding a guest even if already in another pool. The guest will be removed from its current pool and added to this one.
    * @param {string} [comment]
-   * @param {boolean} [delete_] Remove the passed VMIDs and/or storage IDs instead of adding them.
+   * @param {boolean} [delete_] Remove the passed VMIDs, storage IDs and/or network resources instead of adding them.
+   * @param {string} [network] List of network resources to add or remove from this pool. 'vnet/&lt;zone&gt;/&lt;vnet&gt;' allows network devices on the VNet without VLAN tag or trunks, a trailing '/&lt;tag&gt;' allows that VLAN tag, and '/*' allows the VNet with or without any VLAN tag. This only controls the network device configuration, a device without VLAN tag can still carry tagged guest traffic on a VLAN-aware VNet.
    * @param {string} [storage] List of storage IDs to add or remove from this pool.
    * @param {string} [vms] List of guest VMIDs to add or remove from this pool.
    * @returns {Promise<Result>}
    */
-  async updatePoolDeprecated(allow_move, comment, delete_, storage, vms) {
+  async updatePoolDeprecated(allow_move, comment, delete_, network, storage, vms) {
     const parameters = {
       "allow-move": allow_move,
       comment: comment,
       delete: delete_,
+      network: network,
       storage: storage,
       vms: vms,
     };
     return await this.#client.set(`/pools/${encodeURIComponent(this.#poolid)}`, parameters);
+  }
+}
+
+/**
+ * Class PVEStorage
+ */
+class PVEStorage {
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client) {
+    this.#client = client;
+  }
+
+  /**
+   * Get ItemStorageStorage
+   * @param storage
+   * @returns {PVEItemStorageStorage}
+   */
+  get(storage) {
+    return new PVEItemStorageStorage(this.#client, storage);
+  }
+
+  /**
+   * Storage index.
+   * @param {string} [type] Only list storage of specific type
+   *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+   * @returns {Promise<Result>}
+   */
+  async index(type) {
+    const parameters = { type: type };
+    return await this.#client.get(`/storage`, parameters);
+  }
+  /**
+   * Create a new storage.
+   * @param {string} storage The storage identifier.
+   * @param {string} type Storage type.
+   *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+   * @param {string} [content] Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs. A storage can instead be restricted to some of their volume types: 'vm-vol' for the disks of VMs, 'vm-state' for the saved states of VMs, and 'ct-vol' for the volumes of Containers.
+   * @param {boolean} [create_base_path] Create the base directory if it doesn't exist.
+   * @param {boolean} [create_subdirs] Populate the base directory with the default structure.
+   * @param {boolean} [disable] Flag to disable the storage.
+   * @param {string} [format] Default image format.
+   *   Enum: raw,qcow2,subvol,vmdk
+   * @param {string} [is_mountpoint] Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
+   * @param {number} [max_protected_backups] Maximal number of protected backups per guest. Use '-1' for unlimited.
+   * @param {boolean} [mkdir] Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
+   * @param {boolean} [nocow] Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
+   * @param {string} [nodes] List of nodes for which the storage configuration applies.
+   * @param {string} [path] Path of the storage in the local file system, for example its base directory or mount point.
+   * @param {string} [preallocation] Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off.
+   *   Enum: off,metadata,falloc,full
+   * @param {string} [prune_backups] The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
+   * @param {boolean} [shared] Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
+   * @param {string} [bwlimit] Set I/O bandwidth limit for various operations (in KiB/s).
+   * @param {string} [content_dirs] Overrides for default content type directories.
+   * @param {string} [fs_name] The name or identifier of the filesystem.
+   * @param {boolean} [fuse] Mount the filesystem through FUSE.
+   * @param {string} [keyring] Client keyring contents (for external clusters).
+   * @param {string} [monhost] IP addresses of monitors (for external clusters).
+   * @param {string} [options] Comma-separated list of mount options. See 'man nfs', 'man mount.cifs', or 'man mount.ceph' for more information.
+   * @param {string} [subdir] Subdir to mount.
+   * @param {string} [username] The username for authentication. For RBD and CephFS, the Ceph client ID without the 'client.' prefix.
+   * @param {string} [domain] The name of the user domain (workgroup) to use.
+   * @param {string} [password] The password used for authentication.
+   * @param {string} [server] IP address or hostname of the server.
+   * @param {string} [share] The name of the share to use.
+   * @param {string} [smbversion] SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server.
+   *   Enum: default,2.0,2.1,3,3.0,3.11
+   * @param {boolean} [snapshot_as_volume_chain] Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
+   * @param {number} [port] Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
+   * @param {boolean} [skip_cert_verification] Disable TLS certificate verification, only enable on fully trusted networks!
+   * @param {boolean} [managed_multipath] Manage multipath access to the storage's LUNs and include them in the cluster-wide path-health monitoring.
+   * @param {string} [portal] iSCSI portal (IP or hostname, optionally with port).
+   * @param {string} [target] iSCSI target name (an iSCSI Qualified Name - IQN).
+   * @param {string} [base] Volume ID of the base volume (automatically activated).
+   * @param {string} [on_volume_remove] Optional actions when removing LVs.
+   * @param {boolean} [saferemove] Zero-out data when removing LVs.
+   * @param {number} [saferemove_stepsize] Wipe step size in MiB. It will be capped to the maximum supported by the storage.
+   *   Enum: 1,2,4,8,16,32
+   * @param {string} [saferemove_throughput] Wipe throughput in bytes per second (optional suffix: k, m, or g).
+   * @param {boolean} [tagged_only] Only list logical volumes tagged with 'pve-vm-ID'.
+   * @param {string} [vgname] LVM volume group name.
+   * @param {string} [thinpool] Name of the LVM thin pool logical volume.
+   * @param {string} [export_] Path exported by the NFS server (e.g., /srv/nfs).
+   * @param {number} [fast_io_fail_tmo] Seconds before I/O through a reconnecting path fails. -1 disables this timeout; I/O can remain queued while paths reconnect.
+   * @param {string} [portals] TCP portals of the NVMe subsystem, as IPv4 or bracketed IPv6 addresses with an optional port (default 4420).
+   * @param {string} [subsysnqn] The NQN of the NVMe subsystem.
+   * @param {string} [datastore] Proxmox Backup Server datastore name.
+   * @param {string} [encryption_key] Encryption key. Use 'autogen' to generate one automatically without passphrase.
+   * @param {string} [fingerprint] Certificate SHA 256 fingerprint.
+   * @param {string} [master_pubkey] Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
+   * @param {string} [namespace] The namespace used for grouping, isolation, or partitioning purposes.
+   * @param {string} [data_pool] Data pool name for erasure-coded images.
+   * @param {boolean} [krbd] Always access rbd through krbd kernel module.
+   * @param {string} [pool] Name of the pool that stores images.
+   * @param {string} [blocksize] ZFS block size.
+   * @param {string} [comstar_hg] Host group for COMSTAR views.
+   * @param {string} [comstar_tg] Target group for COMSTAR views.
+   * @param {string} [iscsiprovider] The iSCSI target implementation used on the remote machine.
+   * @param {string} [lio_tpg] Target portal group for Linux LIO targets.
+   * @param {boolean} [nowritecache] Disable write caching on the iSCSI target.
+   * @param {boolean} [sparse] Use sparse (thin-provisioned) volumes.
+   * @param {string} [zfs_base_path] Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
+   * @param {string} [mountpoint] Path to the directory where the storage is mounted.
+   * @returns {Promise<Result>}
+   */
+  async create(
+    storage,
+    type,
+    content,
+    create_base_path,
+    create_subdirs,
+    disable,
+    format,
+    is_mountpoint,
+    max_protected_backups,
+    mkdir,
+    nocow,
+    nodes,
+    path,
+    preallocation,
+    prune_backups,
+    shared,
+    bwlimit,
+    content_dirs,
+    fs_name,
+    fuse,
+    keyring,
+    monhost,
+    options,
+    subdir,
+    username,
+    domain,
+    password,
+    server,
+    share,
+    smbversion,
+    snapshot_as_volume_chain,
+    port,
+    skip_cert_verification,
+    managed_multipath,
+    portal,
+    target,
+    base,
+    on_volume_remove,
+    saferemove,
+    saferemove_stepsize,
+    saferemove_throughput,
+    tagged_only,
+    vgname,
+    thinpool,
+    export_,
+    fast_io_fail_tmo,
+    portals,
+    subsysnqn,
+    datastore,
+    encryption_key,
+    fingerprint,
+    master_pubkey,
+    namespace,
+    data_pool,
+    krbd,
+    pool,
+    blocksize,
+    comstar_hg,
+    comstar_tg,
+    iscsiprovider,
+    lio_tpg,
+    nowritecache,
+    sparse,
+    zfs_base_path,
+    mountpoint
+  ) {
+    const parameters = {
+      storage: storage,
+      type: type,
+      content: content,
+      "create-base-path": create_base_path,
+      "create-subdirs": create_subdirs,
+      disable: disable,
+      format: format,
+      is_mountpoint: is_mountpoint,
+      "max-protected-backups": max_protected_backups,
+      mkdir: mkdir,
+      nocow: nocow,
+      nodes: nodes,
+      path: path,
+      preallocation: preallocation,
+      "prune-backups": prune_backups,
+      shared: shared,
+      bwlimit: bwlimit,
+      "content-dirs": content_dirs,
+      "fs-name": fs_name,
+      fuse: fuse,
+      keyring: keyring,
+      monhost: monhost,
+      options: options,
+      subdir: subdir,
+      username: username,
+      domain: domain,
+      password: password,
+      server: server,
+      share: share,
+      smbversion: smbversion,
+      "snapshot-as-volume-chain": snapshot_as_volume_chain,
+      port: port,
+      "skip-cert-verification": skip_cert_verification,
+      "managed-multipath": managed_multipath,
+      portal: portal,
+      target: target,
+      base: base,
+      "on-volume-remove": on_volume_remove,
+      saferemove: saferemove,
+      "saferemove-stepsize": saferemove_stepsize,
+      saferemove_throughput: saferemove_throughput,
+      tagged_only: tagged_only,
+      vgname: vgname,
+      thinpool: thinpool,
+      export: export_,
+      "fast-io-fail-tmo": fast_io_fail_tmo,
+      portals: portals,
+      subsysnqn: subsysnqn,
+      datastore: datastore,
+      "encryption-key": encryption_key,
+      fingerprint: fingerprint,
+      "master-pubkey": master_pubkey,
+      namespace: namespace,
+      "data-pool": data_pool,
+      krbd: krbd,
+      pool: pool,
+      blocksize: blocksize,
+      comstar_hg: comstar_hg,
+      comstar_tg: comstar_tg,
+      iscsiprovider: iscsiprovider,
+      lio_tpg: lio_tpg,
+      nowritecache: nowritecache,
+      sparse: sparse,
+      "zfs-base-path": zfs_base_path,
+      mountpoint: mountpoint,
+    };
+    return await this.#client.create(`/storage`, parameters);
+  }
+}
+/**
+ * Class PVEItemStorageStorage
+ */
+class PVEItemStorageStorage {
+  #storage;
+  /** @type {PveClient} */
+  #client;
+
+  constructor(client, storage) {
+    this.#client = client;
+    this.#storage = storage;
+  }
+
+  /**
+   * Delete storage configuration.
+   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+   * @returns {Promise<Result>}
+   */
+  async delete_(digest) {
+    const parameters = { digest: digest };
+    return await this.#client.delete(`/storage/${encodeURIComponent(this.#storage)}`, parameters);
+  }
+  /**
+   * Read storage configuration.
+   * @returns {Promise<Result>}
+   */
+  async read() {
+    return await this.#client.get(`/storage/${encodeURIComponent(this.#storage)}`);
+  }
+  /**
+   * Update storage configuration.
+   * @param {string} type Storage type.
+   *   Enum: btrfs,cephfs,cifs,dir,esxi,iscsi,iscsidirect,lvm,lvmthin,nfs,nvmeof,pbs,rbd,zfs,zfspool
+   * @param {string} [delete_] A list of settings you want to delete.
+   * @param {string} [digest] Prevent changes if current configuration file has a different digest. This can be used to prevent concurrent modifications.
+   * @param {string} [content] Allowed content types. NOTE: the value 'rootdir' is used for Containers, and value 'images' for VMs. A storage can instead be restricted to some of their volume types: 'vm-vol' for the disks of VMs, 'vm-state' for the saved states of VMs, and 'ct-vol' for the volumes of Containers.
+   * @param {boolean} [create_base_path] Create the base directory if it doesn't exist.
+   * @param {boolean} [create_subdirs] Populate the base directory with the default structure.
+   * @param {boolean} [disable] Flag to disable the storage.
+   * @param {string} [format] Default image format.
+   *   Enum: raw,qcow2,subvol,vmdk
+   * @param {string} [is_mountpoint] Assume the given path is an externally managed mountpoint and consider the storage offline if it is not mounted. Using a boolean (yes/no) value serves as a shortcut to using the target path in this field.
+   * @param {number} [max_protected_backups] Maximal number of protected backups per guest. Use '-1' for unlimited.
+   * @param {boolean} [mkdir] Create the directory if it doesn't exist and populate it with default sub-dirs. NOTE: Deprecated, use the 'create-base-path' and 'create-subdirs' options instead.
+   * @param {boolean} [nocow] Set the NOCOW flag on files. Disables data checksumming and causes data errors to be unrecoverable from while allowing direct I/O. Only use this if data does not need to be any more safe than on a single ext4 formatted disk with no underlying raid system.
+   * @param {string} [nodes] List of nodes for which the storage configuration applies.
+   * @param {string} [preallocation] Preallocation mode for raw and qcow2 images. Using 'metadata' on raw images results in preallocation=off.
+   *   Enum: off,metadata,falloc,full
+   * @param {string} [prune_backups] The retention options with shorter intervals are processed first with --keep-last being the very first one. Each option covers a specific period of time. We say that backups within this period are covered by this option. The next option does not take care of already covered backups and only considers older backups.
+   * @param {boolean} [shared] Indicate that this is a single storage with the same contents on all nodes (or all listed in the 'nodes' option). It will not make the contents of a local storage automatically accessible to other nodes, it just marks an already shared storage as such!
+   * @param {string} [bwlimit] Set I/O bandwidth limit for various operations (in KiB/s).
+   * @param {string} [content_dirs] Overrides for default content type directories.
+   * @param {string} [fs_name] The name or identifier of the filesystem.
+   * @param {boolean} [fuse] Mount the filesystem through FUSE.
+   * @param {string} [keyring] Client keyring contents (for external clusters).
+   * @param {string} [monhost] IP addresses of monitors (for external clusters).
+   * @param {string} [options] Comma-separated list of mount options. See 'man nfs', 'man mount.cifs', or 'man mount.ceph' for more information.
+   * @param {string} [subdir] Subdir to mount.
+   * @param {string} [username] The username for authentication. For RBD and CephFS, the Ceph client ID without the 'client.' prefix.
+   * @param {string} [domain] The name of the user domain (workgroup) to use.
+   * @param {string} [password] The password used for authentication.
+   * @param {string} [smbversion] SMB protocol version. 'default' if not set, negotiates the highest SMB2+ version supported by both the client and server.
+   *   Enum: default,2.0,2.1,3,3.0,3.11
+   * @param {number} [port] Use this port to connect to the storage instead of the default one (for example, with PBS or ESXi). For NFS and CIFS, use the 'options' option to configure the port via the mount options.
+   * @param {boolean} [skip_cert_verification] Disable TLS certificate verification, only enable on fully trusted networks!
+   * @param {boolean} [managed_multipath] Manage multipath access to the storage's LUNs and include them in the cluster-wide path-health monitoring.
+   * @param {string} [on_volume_remove] Optional actions when removing LVs.
+   * @param {boolean} [saferemove] Zero-out data when removing LVs.
+   * @param {number} [saferemove_stepsize] Wipe step size in MiB. It will be capped to the maximum supported by the storage.
+   *   Enum: 1,2,4,8,16,32
+   * @param {string} [saferemove_throughput] Wipe throughput in bytes per second (optional suffix: k, m, or g).
+   * @param {boolean} [snapshot_as_volume_chain] Enable support for creating storage-vendor agnostic snapshot through volume backing-chains.
+   * @param {boolean} [tagged_only] Only list logical volumes tagged with 'pve-vm-ID'.
+   * @param {number} [fast_io_fail_tmo] Seconds before I/O through a reconnecting path fails. -1 disables this timeout; I/O can remain queued while paths reconnect.
+   * @param {string} [portals] TCP portals of the NVMe subsystem, as IPv4 or bracketed IPv6 addresses with an optional port (default 4420).
+   * @param {string} [encryption_key] Encryption key. Use 'autogen' to generate one automatically without passphrase.
+   * @param {string} [fingerprint] Certificate SHA 256 fingerprint.
+   * @param {string} [master_pubkey] Base64-encoded, PEM-formatted public RSA key. Used to encrypt a copy of the encryption-key which will be added to each encrypted backup.
+   * @param {string} [namespace] The namespace used for grouping, isolation, or partitioning purposes.
+   * @param {string} [data_pool] Data pool name for erasure-coded images.
+   * @param {boolean} [krbd] Always access rbd through krbd kernel module.
+   * @param {string} [pool] Name of the pool that stores images.
+   * @param {string} [comstar_hg] Host group for COMSTAR views.
+   * @param {string} [comstar_tg] Target group for COMSTAR views.
+   * @param {string} [lio_tpg] Target portal group for Linux LIO targets.
+   * @param {boolean} [nowritecache] Disable write caching on the iSCSI target.
+   * @param {boolean} [sparse] Use sparse (thin-provisioned) volumes.
+   * @param {string} [zfs_base_path] Base path where to look for the created ZFS block devices. Set automatically during creation if not specified. Usually '/dev/zvol'.
+   * @param {string} [blocksize] ZFS block size.
+   * @param {string} [mountpoint] Path to the directory where the storage is mounted.
+   * @returns {Promise<Result>}
+   */
+  async update(
+    type,
+    delete_,
+    digest,
+    content,
+    create_base_path,
+    create_subdirs,
+    disable,
+    format,
+    is_mountpoint,
+    max_protected_backups,
+    mkdir,
+    nocow,
+    nodes,
+    preallocation,
+    prune_backups,
+    shared,
+    bwlimit,
+    content_dirs,
+    fs_name,
+    fuse,
+    keyring,
+    monhost,
+    options,
+    subdir,
+    username,
+    domain,
+    password,
+    smbversion,
+    port,
+    skip_cert_verification,
+    managed_multipath,
+    on_volume_remove,
+    saferemove,
+    saferemove_stepsize,
+    saferemove_throughput,
+    snapshot_as_volume_chain,
+    tagged_only,
+    fast_io_fail_tmo,
+    portals,
+    encryption_key,
+    fingerprint,
+    master_pubkey,
+    namespace,
+    data_pool,
+    krbd,
+    pool,
+    comstar_hg,
+    comstar_tg,
+    lio_tpg,
+    nowritecache,
+    sparse,
+    zfs_base_path,
+    blocksize,
+    mountpoint
+  ) {
+    const parameters = {
+      type: type,
+      delete: delete_,
+      digest: digest,
+      content: content,
+      "create-base-path": create_base_path,
+      "create-subdirs": create_subdirs,
+      disable: disable,
+      format: format,
+      is_mountpoint: is_mountpoint,
+      "max-protected-backups": max_protected_backups,
+      mkdir: mkdir,
+      nocow: nocow,
+      nodes: nodes,
+      preallocation: preallocation,
+      "prune-backups": prune_backups,
+      shared: shared,
+      bwlimit: bwlimit,
+      "content-dirs": content_dirs,
+      "fs-name": fs_name,
+      fuse: fuse,
+      keyring: keyring,
+      monhost: monhost,
+      options: options,
+      subdir: subdir,
+      username: username,
+      domain: domain,
+      password: password,
+      smbversion: smbversion,
+      port: port,
+      "skip-cert-verification": skip_cert_verification,
+      "managed-multipath": managed_multipath,
+      "on-volume-remove": on_volume_remove,
+      saferemove: saferemove,
+      "saferemove-stepsize": saferemove_stepsize,
+      saferemove_throughput: saferemove_throughput,
+      "snapshot-as-volume-chain": snapshot_as_volume_chain,
+      tagged_only: tagged_only,
+      "fast-io-fail-tmo": fast_io_fail_tmo,
+      portals: portals,
+      "encryption-key": encryption_key,
+      fingerprint: fingerprint,
+      "master-pubkey": master_pubkey,
+      namespace: namespace,
+      "data-pool": data_pool,
+      krbd: krbd,
+      pool: pool,
+      comstar_hg: comstar_hg,
+      comstar_tg: comstar_tg,
+      lio_tpg: lio_tpg,
+      nowritecache: nowritecache,
+      sparse: sparse,
+      "zfs-base-path": zfs_base_path,
+      blocksize: blocksize,
+      mountpoint: mountpoint,
+    };
+    return await this.#client.set(`/storage/${encodeURIComponent(this.#storage)}`, parameters);
   }
 }
 

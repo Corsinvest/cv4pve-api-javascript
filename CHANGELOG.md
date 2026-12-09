@@ -3,9 +3,48 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
-The major and minor version follow Proxmox VE (9.2.x targets Proxmox VE 9.2); the patch number can include breaking changes, listed under "Changed (breaking)".
+The major and minor version follow Proxmox VE (9.3.x targets Proxmox VE 9.3); the patch number can include breaking changes, listed under "Changed (breaking)".
 
 Versions before 9.2.1 are described in the [GitHub releases](https://github.com/Corsinvest/cv4pve-api-javascript/releases).
+
+## [9.3.0] - 2026-12-09
+
+### Added
+- Api: generated from Proxmox VE 9.3, 36 new endpoints ([#36](https://github.com/Corsinvest/cv4pve-api-javascript/pull/36)):
+  - Multipath of the cluster, `cluster.multipath`: `overrides` (`readOverrides`, `setOverrides`) and `wwid` (`wwidIndex`, `addWwid`, `get(wwid)` with `readWwid`, `updateWwid`, `removeWwid`)
+  - SAN: `cluster.san.status` and, on a node, `nodes.get(node).san` with `iscsi.status`, `iscsi.target`, `nvmeof.status`, `nvmeof.controller` (`get(controller).disconnect`) and `luns`
+  - NVMe over Fabrics scan, `nodes.get(node).scan.nvmeof.nvmeofscan(portal)`
+  - Guest agent of a VM: `getCpustats`, `getDisks`, `getDiskstats`, `getLoad` under `nodes.get(node).qemu.get(vmid).agent`
+  - APT history of a node under `nodes.get(node).apt`: `history`, `termlog`, `updateChangelogs`, `installedChangelog`, `transactionChangelogs`
+  - Access log of a node, `nodes.get(node).accessLog`: `accessLog(...)` and `stats.accessLogStats(...)`
+  - Maintenance mode of a node, `nodes.get(node).maintenance.maintenanceSet(maintenance_mode)`
+  - Storage plugins, `plugins.storage.plugin`: `index(origin)` and `get(type).info()`
+- Api: new parameters at the end of the method, a call by position keeps working ([#36](https://github.com/Corsinvest/cv4pve-api-javascript/pull/36)):
+  - `getMatcher(migrate_to_expression)` of `cluster.notifications.matchers.get(name)`
+  - `zone` of `addFabric` and `updateFabric` under `cluster.sdn.fabrics.fabric`
+  - `sync_time_on_resume` of `vmResume` and of the `rollback` of a snapshot of a VM
+  - `digest` of `delete_` of `storage.get(storage)`
+- Tests: a parameter named as a reserved word is sent with the name of the API ([#36](https://github.com/Corsinvest/cv4pve-api-javascript/pull/36))
+
+### Changed (breaking)
+- The parameters of these methods changed position: Proxmox VE 9.3 adds parameters among the old ones, in alphabetical order. A call that passes them by position has to be updated ([#36](https://github.com/Corsinvest/cv4pve-api-javascript/pull/36)):
+  - `cluster.replication`: `create` and `get(id).update` have `skip_freeze_fs` before `source`
+  - `cluster.notifications.matchers`: `createMatcher` and `get(name).updateMatcher` have `expression` after `disable`
+  - `cluster.ha.resources.get(sid).migrate.migrate`: now `(resource_type, node, skip_config_check, with_conntrack_state)`, it was `(node)`
+  - `cluster.ceph.flags.setFlags`: `noautoscale` is the first parameter
+  - `cluster.sdn.vnets.get(vnet).ips`: `ipcreate` and `ipdelete` are now `(ip, mac, zone)`, `ipupdate` is now `(ip, mac, vmid, zone)`; `zone` was the second parameter
+  - `cluster.sdn.zones`: `create` and `get(zone).update` have `ct_zone`, `dedicated_vrf` after `controller` and `route` after `reversedns`
+  - `cluster.options.setOptions`: `token_policy` after `tag_style`
+  - `createVm` of `nodes.get(node).qemu` and of `nodes.get(node).lxc`: `allow_identity_mismatch` after `agent` (VM) and after `vmid` (container)
+  - `vmStart` of a VM: `sync_time_on_resume` after `stateuri`
+  - `migrateVm` of a VM and of a container: `skip_config_check` after `online` (VM) and after `restart` (container)
+  - `remoteMigrateVm` of a VM and of a container: `allow_new_uid` after `target_storage`
+  - `nodes.get(node).network`: `createNetwork` and `get(iface).updateNetwork` have `ip_forward` after `gateway6` and `vrf` at the end
+  - `pools.updatePool` and `pools.get(poolid).updatePoolDeprecated`: `network` after `delete_`
+- `storage.create` and `storage.get(storage).update`: the parameters are no longer in alphabetical order, Proxmox VE 9.3 groups them by type of storage. `update` takes the type of the storage as its first parameter, `type`. `authsupported` of `create` and `server` of `update` are removed ([#36](https://github.com/Corsinvest/cv4pve-api-javascript/pull/36))
+
+### Fixed
+- A parameter of the API named as a word reserved in strict mode made the client fail to load: `apt.history` of Proxmox VE 9.3 has a `package` parameter. Such a parameter is now generated with a final `_` (`package_`), as `delete_` and `export_`; the name sent to Proxmox VE does not change ([#36](https://github.com/Corsinvest/cv4pve-api-javascript/pull/36))
 
 ## [9.2.2] - 2026-10-05
 
