@@ -268,3 +268,14 @@ test("the journal of a node sends its filters by name", async (t) => {
   assert.equal(last().path, "/api2/json/nodes/pve01/journal");
   assert.deepEqual(last().query, { lastentries: "100", service: "pveproxy" });
 });
+
+test("a parameter named as a reserved word is sent with the name of the API", async (t) => {
+  const { client, last } = setUp(t);
+
+  // `package` is reserved in strict mode: the generated parameter is `package_`.
+  await client.nodes.get("pve01").apt.history.history(10, "pve-manager");
+
+  assert.equal(last().method, "GET");
+  assert.equal(last().path, "/api2/json/nodes/pve01/apt/history");
+  assert.deepEqual(last().query, { limit: "10", package: "pve-manager" });
+});

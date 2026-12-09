@@ -79,7 +79,7 @@ With ES modules and TypeScript: `import { PveClient } from "@corsinvest/cv4pve-a
 
 What the token needs: [Permissions](https://corsinvest.github.io/cv4pve-api-javascript/permissions/).
 
-The first two numbers of the version are the Proxmox VE version the client was generated from: 9.2.x is for Proxmox VE 9.2. Changes of each release: [CHANGELOG.md](https://github.com/Corsinvest/cv4pve-api-javascript/blob/main/CHANGELOG.md).
+The first two numbers of the version are the Proxmox VE version the client was generated from: 9.3.x is for Proxmox VE 9.3. Changes of each release: [CHANGELOG.md](https://github.com/Corsinvest/cv4pve-api-javascript/blob/main/CHANGELOG.md).
 
 ---
 
